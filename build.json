@@ -1,0 +1,95 @@
+{
+  "version": "1.2.4-build.1",
+  "base": "b467a8438dc92c21ba7b08a67d011add2fa20c5c",
+  "seen": {
+    "main": "b467a8438dc92c21ba7b08a67d011add2fa20c5c",
+    "25": "9288a88face44f8d41469e15ca4a6769cd81f3bc",
+    "29": "486001895d3d42698143083f7d78614458df293a",
+    "53": "eca068232ebd7a97841b0dc88f83f2fe4e739d89",
+    "57": "2a7ccb81ed220794afacb60d9ef1312c952d0be2",
+    "66": "9febb1aa64a03e980e6adb5fa7da1f883fe4e015",
+    "74": "04e460d397e62a97e0f33a287e2ba9f2d60baea7",
+    "75": "e9c0d300d976d43fb69cd4a70e099a8dea053a66",
+    "77": "8cb9034cbc77e2064d52a1afcb7be32cd23d0705",
+    "79": "6b3359641cd68d11179b94452b2a457f21c7903f",
+    "81": "f38d3023d122fa86a101a644151b47921b764341",
+    "82": "5616942912b5daaa21e4682bef1fededc504307a",
+    "83": "c775b45123e137f7a8b977a883a15d6f8b86cbe9",
+    "84": "6165e8dcd42433f88dfb9b18fc292f643910c743",
+    "85": "c31a37351819ededf14c0ddb533c0e6d3f43f247",
+    "86": "8204ad07f8afe9824b6e21097832aceda07f18c6",
+    "87": "f0ab43a17f9ff61d7cfce08d2e7a3e2087f56d21",
+    "88": "4dd1e4b6c3369e2ee0b757b5b2b6a84e2a353286"
+  },
+  "left_out": {},
+  "included": {
+    "25": {
+      "commit": "9288a88face44f8d41469e15ca4a6769cd81f3bc",
+      "title": "[Loot] Fix Lua error when the master looter clicks an item"
+    },
+    "29": {
+      "commit": "486001895d3d42698143083f7d78614458df293a",
+      "title": "[Chat] RealLinks: don't replay Battle.net whispers, fix currency link color"
+    },
+    "53": {
+      "commit": "eca068232ebd7a97841b0dc88f83f2fe4e739d89",
+      "title": "[Chat] Stop restored Battle.net names from pointing to the wrong friend"
+    },
+    "57": {
+      "commit": "2a7ccb81ed220794afacb60d9ef1312c952d0be2",
+      "title": "[UnitFrames] Stop using BIG_DEFENSIVE/EXTERNAL_DEFENSIVE aura filters (Forever ignores them)"
+    },
+    "66": {
+      "commit": "9febb1aa64a03e980e6adb5fa7da1f883fe4e015",
+      "title": "[Nameplates] Show Korean and Chinese names instead of boxes"
+    },
+    "74": {
+      "commit": "04e460d397e62a97e0f33a287e2ba9f2d60baea7",
+      "title": "[Skins] Update Skada skin for Skada 2.8+"
+    },
+    "75": {
+      "commit": "e9c0d300d976d43fb69cd4a70e099a8dea053a66",
+      "title": "[Chat] Fix World refresh popup position and skin"
+    },
+    "77": {
+      "commit": "8cb9034cbc77e2064d52a1afcb7be32cd23d0705",
+      "title": "[Skins] Finish the Postal / Posty Forever skin"
+    },
+    "79": {
+      "commit": "6b3359641cd68d11179b94452b2a457f21c7903f",
+      "title": "[MoveBlizzFrames] Fix windows opened on demand"
+    },
+    "81": {
+      "commit": "f38d3023d122fa86a101a644151b47921b764341",
+      "title": "[Skins] Remove repeated code in alert frames"
+    },
+    "82": {
+      "commit": "5616942912b5daaa21e4682bef1fededc504307a",
+      "title": "[Config] Remove repeated code in options window"
+    },
+    "83": {
+      "commit": "c775b45123e137f7a8b977a883a15d6f8b86cbe9",
+      "title": "[ActionBars] Share layout code of the bars"
+    },
+    "84": {
+      "commit": "6165e8dcd42433f88dfb9b18fc292f643910c743",
+      "title": "[Movers] Share code for arrows and mouse wheel"
+    },
+    "85": {
+      "commit": "c31a37351819ededf14c0ddb533c0e6d3f43f247",
+      "title": "[RaidFrames] Simplify auto layout switch"
+    },
+    "86": {
+      "commit": "8204ad07f8afe9824b6e21097832aceda07f18c6",
+      "title": "[Skins] Update Capping skin, add enemies frame"
+    },
+    "87": {
+      "commit": "f0ab43a17f9ff61d7cfce08d2e7a3e2087f56d21",
+      "title": "[ActionBars] Fix empty buttons on stance change"
+    },
+    "88": {
+      "commit": "4dd1e4b6c3369e2ee0b757b5b2b6a84e2a353286",
+      "title": "[Skins] Add NaowhForever skin"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+﻿<Bindings>
+	<Binding category="BINDING_HEADER_CHATKEY" name="RW_MESSAGE">
+		ChatKey_Chat("/rw")
+	</Binding>
+	<Binding category="BINDING_HEADER_CHATKEY" name="RAID_MESSAGE">
+		ChatKey_Chat("/ra")
+	</Binding>
+	<Binding category="BINDING_HEADER_CHATKEY" name="GUILD_MESSAGE">
+		ChatKey_Chat("/g")
+	</Binding>
+	<Binding category="BINDING_HEADER_CHATKEY" name="PARTY_MESSAGE">
+		ChatKey_Chat("/p")
+	</Binding>
+	<Binding category="BINDING_HEADER_CHATKEY" name="IC_MESSAGE">
+		ChatKey_Chat("/i")
+	</Binding>
+	<Binding category="BINDING_HEADER_CHATKEY" name="TARGET_MESSAGE">
+		ChatKey_Chat("/tt ")
+	</Binding>
+	<Binding category="BINDING_HEADER_CHATKEY" name="SAY_MESSAGE">
+		ChatKey_Chat("/s")
+	</Binding>
+	<Binding category="BINDING_HEADER_TAR_MARK_HEADER" name="TAR_MARK_1"/>
+	<Binding category="BINDING_HEADER_TAR_MARK_HEADER" name="TAR_MARK_2"/>
+	<Binding category="BINDING_HEADER_TAR_MARK_HEADER" name="TAR_MARK_3"/>
+	<Binding category="BINDING_HEADER_TAR_MARK_HEADER" name="TAR_MARK_4"/>
+	<Binding category="BINDING_HEADER_TAR_MARK_HEADER" name="TAR_MARK_5"/>
+	<Binding category="BINDING_HEADER_TAR_MARK_HEADER" name="TAR_MARK_6"/>
+	<Binding category="BINDING_HEADER_TAR_MARK_HEADER" name="TAR_MARK_7"/>
+	<Binding category="BINDING_HEADER_TAR_MARK_HEADER" name="TAR_MARK_8"/>
+	<Binding category="BINDING_HEADER_TAR_MARK_HEADER" name="TAR_MARK_0"/>
+	<Binding category="L_MISC_HEADER_QUEST" name= "QUEST_BUTTON">
+	</Binding>
+</Bindings>
