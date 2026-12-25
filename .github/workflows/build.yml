@@ -1,0 +1,315 @@
+# Test builds of ShestakUI_Forever: Wetxius's newest commits plus every open pull request,
+# published as a release that instawow can install. Only "Settings" is meant for editing.
+name: Build
+
+on:
+  schedule:
+    - cron: '4,19,34,49 * * * *' # look for changes every 15 minutes
+  push:
+    paths: [.github/workflows/build.yml] # saving this file starts a build
+  workflow_dispatch: # Actions > Build > Run workflow
+    inputs:
+      force:
+        description: Build even if nothing changed
+        type: boolean
+
+env:
+  # ==================================== Settings ====================================
+  SOURCE: Wetxius/ShestakUI_Forever
+  # Pull requests by these people go in on their own. Anyone else's waits until you add
+  # their name here, because anybody can open one. "everyone" lets all of them in.
+  AUTHORS: boktai1000 Wetxius
+  # Numbers of pull requests to leave out, for example: 57 82
+  SKIP: ''
+  # ==================================================================================
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Merge, check and publish
+        shell: python3 -Iu {0}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          FORCE: ${{ inputs.force || github.event_name == 'push' }}
+          GIT_AUTHOR_NAME: github-actions[bot]
+          GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+        run: |
+          import json, os, re, shutil, subprocess, sys, time
+          from datetime import datetime, timezone
+          from pathlib import Path
+          from posixpath import dirname, join, normpath
+
+          SOURCE, REPO, BRANCH = (os.environ[name] for name in ('SOURCE', 'GH_REPO', 'GITHUB_REF_NAME'))
+          URL, PAGE = f'https://github.com/{SOURCE}', f'https://github.com/{REPO}'
+          HERE = Path.cwd()  # this repository
+          TEMP = Path(os.environ['RUNNER_TEMP'])
+          WORK = TEMP / 'work'  # the addon, with the pull requests merged into it
+
+
+          def attempt(*cmd):
+              return subprocess.run(cmd, capture_output=True, encoding='utf-8', errors='replace')
+
+          def run(*cmd, tries=1):
+              for wait in [20] * (tries - 1) + [0]:
+                  result = attempt(*cmd)
+                  if result.returncode == 0:
+                      return result.stdout.strip()
+                  time.sleep(wait)
+              sys.exit(f'This command failed: {" ".join(map(str, cmd))}\n{result.stderr or result.stdout}')
+
+          def git(*args):
+              return run('git', '-C', WORK, '-c', 'core.quotepath=off', *args)
+
+          def link(number):
+              return f'[#{number}]({URL}/pull/{number})'
+
+          def clean(title):  # no HTML or @mentions from pull request titles
+              return title.replace('<', '&lt;').replace('@', '@\u200b')
+
+
+          # ---------------------------------------------------------------- What is there now?
+          main = run('git', '-C', TEMP, 'ls-remote', URL, 'HEAD', tries=4).split()[0]
+          fields = '{number, title, draft, commit: .head.sha, author: (.user.login // "ghost")}'
+          prs = run('gh', 'api', '--paginate', f'repos/{SOURCE}/pulls?state=open&per_page=100',
+                    '--jq', f'.[] | {fields} | tojson', tries=4)
+          prs = sorted(map(json.loads, prs.splitlines()), key=lambda pr: pr['number'])
+          titles = {str(pr['number']): clean(pr['title']) for pr in prs}
+
+          authors = re.split(r'[\s,]+', os.environ['AUTHORS'].lower())
+          skip = re.findall(r'\d+', os.environ['SKIP'])
+          seen, left_out, todo = {'main': main}, {}, []
+          for pr in prs:
+              number = str(pr['number'])
+              if number in skip:
+                  seen[number] = 'skipped'
+              elif pr['author'].lower() not in authors and 'everyone' not in authors:
+                  seen[number] = 'waiting'
+                  left_out[number] = f"opened by {pr['author']}, who is not in the AUTHORS setting"
+              else:
+                  seen[number] = pr['commit']
+                  todo.append(pr)
+
+          state = HERE / 'build.json'
+          last = json.loads(state.read_text('utf-8')) if state.exists() else {}
+          if last.get('seen') == seen and os.environ['FORCE'] != 'true':
+              # If the release itself is missing (GitHub hiccup last time), build it again.
+              if 'not found' not in attempt('gh', 'release', 'view', last['version']).stderr:
+                  print(f"Nothing new since {last['version']}.")
+                  sys.exit()
+
+
+          # ------------------------------------------------------------------ Merge and check
+          attempt('sudo', 'apt-get', 'update', '-qq')
+          run('sudo', 'apt-get', 'install', '-qq', 'lua5.1', tries=3)
+          run('git', 'clone', '-q', URL, WORK, tries=3)
+          run('git', '-C', WORK, 'fetch', '-q', 'origin', main, *(pr['commit'] for pr in todo), tries=3)
+
+          def read(path):
+              return (WORK / path).read_text('utf-8-sig', errors='replace')
+
+          lua_errors = {}  # by file content, so every version of a file is checked only once
+
+          def check():
+              """Looks at the code in WORK: Lua errors, other problems, Lua files the game never loads."""
+              files, errors, others, loaded = {}, {}, {}, set()
+              for entry in filter(None, git('ls-tree', '-rz', 'HEAD').split('\0')):
+                  info, path = entry.split('\t', 1)
+                  mode, _, blob = info.split()
+                  if not mode.startswith('100'):
+                      others[path] = f'`{path}` is a link instead of a file'
+                      continue
+                  if path.lower() in files:
+                      others[path] = f'`{path}` and `{files[path.lower()]}` are the same file for Windows'
+                  files[path.lower()] = path
+                  if path.lower().endswith('.lua'):
+                      if blob not in lua_errors:
+                          code = (WORK / path).read_bytes().removeprefix(b'\xef\xbb\xbf')
+                          result = subprocess.run(['luac5.1', '-p', '-'], input=code, capture_output=True)
+                          lua_errors[blob] = result.stderr.decode('utf-8', 'replace').strip()
+                      if lua_errors[blob]:
+                          errors[path] = f"`{path}` has a Lua error in {lua_errors[blob].replace('luac5.1: stdin:', 'line ')}"
+
+              def load(parent, name):
+                  name = name.strip().replace('\\', '/')
+                  path = files.get(normpath(join(dirname(parent), name)).lower())
+                  if not path:
+                      others[f'{parent} {name}'] = f'`{parent}` lists `{name}`, which does not exist'
+                  elif path not in loaded:
+                      loaded.add(path)
+                      if path.lower().endswith('.xml'):
+                          text = re.sub(r'(?s)<!--.*?-->', '', read(path))
+                          for file in re.findall(r'''(?i)<(?:script|include)\s[^>]*?file\s*=\s*["']([^"']+)''', text):
+                              load(path, file)
+
+              for path in list(files.values()):
+                  if re.fullmatch(r'([^/]+)/\1(_\w+)?\.toc', path):
+                      for line in map(str.strip, read(path).splitlines()):
+                          if line and line[0] != '#' and '[' not in line:
+                              load(path, line)
+              return errors, others, {file for file in files.values() if file.lower().endswith('.lua')} - loaded
+
+          # Start from the newest commit on main. If it has a Lua error, from the last one without.
+          for base in git('rev-list', '--first-parent', '-n', '30', main).split():
+              git('checkout', '-q', '--detach', base)
+              errors, others, unused = check()
+              if not errors:
+                  break
+              left_out.setdefault('main', '; '.join(errors.values()))
+          else:
+              sys.exit(f"The 30 newest commits on main all have a Lua error: {left_out['main']}")
+          if base != main:
+              left_out['main'] = f"commits after {base[:7]}: {left_out['main']}"
+          unused_on_main = unused
+
+          def conflict(a, b):
+              return attempt('git', '-C', WORK, 'merge-tree', '--write-tree', a, b).returncode == 1
+
+          included = []
+          for pr in todo:
+              start = git('rev-parse', 'HEAD')
+              merge = attempt('git', '-C', WORK, 'merge', '-q', '--no-ff', '-m', f"PR {pr['number']}", pr['commit'])
+              if merge.returncode:
+                  files = ', '.join(f'`{file}`' for file in git('diff', '--name-only', '--diff-filter=U').splitlines())
+                  if not files:
+                      why = [f'could not be merged: {(merge.stderr or merge.stdout).strip()}']
+                  elif conflict(base, pr['commit']):
+                      why = [f'conflicts with the newest code on main in {files}']
+                  else:
+                      rivals = [link(other['number']) for other in included if conflict(other['commit'], pr['commit'])]
+                      why = [f"conflicts with {', '.join(rivals) or 'other pull requests'} in {files}"]
+              else:
+                  found = check()
+                  why = [text for new, old in zip(found, (errors, others)) for key, text in new.items() if key not in old]
+              if why:
+                  git('reset', '-q', '--hard', start)
+                  left_out[str(pr['number'])] = '; '.join(why)
+                  print(f"PR {pr['number']} left out: {'; '.join(why)}")
+              else:
+                  errors, others, unused = found
+                  included.append(pr)
+                  print(f"PR {pr['number']} merged")
+
+
+          # -------------------------------------------------- Put the build into this repository
+          tocs = [toc for toc in sorted(WORK.glob('*/*.toc')) if toc.stem == toc.parent.name]
+          folders = [toc.parent.name for toc in tocs]
+
+          def field(name):
+              found = re.search(rf'(?m)^## {name}:(.*)$', read(tocs[0]))
+              return found[1].strip() if found else ''
+
+          tags = run('git', 'ls-remote', '--tags', 'origin', tries=4)
+          build = 1 + max(map(int, re.findall(r'(?m)-build\.(\d+)$', tags)), default=0)
+          version = f"{re.sub(r'[^\w.]', '', field('Version')) or '0'}-build.{build}"
+          file = f'{SOURCE.split("/")[1]}-{version}.zip'
+
+          for toc in HERE.glob('*/*.toc'):
+              shutil.rmtree(toc.parent, ignore_errors=True)
+          for toc in tocs:  # the game shows this version at login and in the options window
+              toc.write_bytes(re.sub(rb'(?m)^(## Version:)[^\r\n]*', rb'\1 ' + version.encode(), toc.read_bytes()))
+              shutil.copytree(toc.parent, HERE / toc.parent.name, symlinks=True)
+
+          count = f"{len(included)} PR{'' if len(included) == 1 else 's'}"
+          notes = [f'`main` at [{base[:7]}]({URL}/commit/{base}) + {count}']
+          if left_out:
+              notes += ['', '**Left out**']
+              notes += [f'- {link(n)} {titles[n]}: {why}' if n in titles else f'- `main`, {why}' for n, why in left_out.items()]
+          if 'skipped' in seen.values():
+              notes += ['', f"Left out by the SKIP setting: {', '.join(link(n) for n in seen if seen[n] == 'skipped')}"]
+
+          changes, before = [], last.get('included', {})
+          now = {str(pr['number']): pr['commit'] for pr in reversed(included)}
+          for n, commit in now.items():
+              if n not in before:
+                  changes.append(f'- New: {link(n)} {titles[n]}')
+              elif before[n]['commit'] != commit:
+                  changes.append(f'- Updated: {link(n)} {titles[n]}')
+          for n, pr in before.items():
+              if n not in seen:
+                  merged = run('gh', 'api', f'repos/{SOURCE}/pulls/{n}', '--jq', '.merged', tries=4) == 'true'
+                  changes.append(f"- {'Merged into main' if merged else 'Closed, no longer in the build'}: {link(n)} {pr['title']}")
+          if last and last['base'] != base:
+              log = attempt('git', '-C', WORK, 'log', '--first-parent', '--format=%h %s', f"{last['base']}..{base}")
+              lines = log.stdout.splitlines()
+              changes += [f'- `main`: {clean(line)}' for line in lines[:15]]
+              changes += [f'- `main`: {len(lines) - 15} more commits'] if len(lines) > 15 else []
+          if last and changes:
+              notes += ['', f"**Changed since {last['version']}**", *changes]
+
+          notes += ['', '**In this build**'] if included else []
+          for pr in reversed(included):
+              notes.append(f"- {link(pr['number'])} {clean(pr['title'])} (`{pr['commit'][:7]}`{', draft' if pr['draft'] else ''})")
+          remarks = [*others.values(), *(f'no .toc or .xml file lists `{f}`, so the game does not load it' for f in sorted(unused - unused_on_main))]
+          notes = '\n'.join(notes + [f'\nNote: {remark}.' for remark in remarks]) + '\n'
+
+          (HERE / 'README.md').write_text(f'''\
+          # ShestakUI_Forever: automatic test builds
+
+          [Wetxius's ShestakUI_Forever]({URL}) at its newest commit, plus the open pull requests. GitHub makes a new build by itself when one of them changes.
+
+          **Unofficial.** Every build is checked for Lua syntax errors and missing files, but nobody has run it in game. If something breaks, compare with the [official release]({URL}/releases) before you report it to Wetxius.
+
+          ## Newest build: {version}
+
+          [**Download**]({PAGE}/releases/download/{version}/{file}) · {datetime.now(timezone.utc):%b %d, %Y, %H:%M} UTC · [all builds]({PAGE}/releases)
+
+          {notes}
+          ## Install and update
+
+          - instawow: `instawow install github:{REPO}`, from then on `instawow update`
+          - By hand: unzip both folders into `_forever_\\Interface\\AddOns`
+
+          ## Settings
+
+          - **Build right now:** [Actions]({PAGE}/actions/workflows/build.yml) > Run workflow
+          - **Leave a pull request out, or let someone else's in:** [edit build.yml]({PAGE}/edit/{BRANCH}/.github/workflows/build.yml), section "Settings"
+
+          Don't edit the other files here, the next build overwrites them.
+          ''', 'utf-8')
+          state.write_text(json.dumps({
+              'version': version, 'base': base, 'seen': seen, 'left_out': left_out,
+              'included': {str(pr['number']): {'commit': pr['commit'], 'title': clean(pr['title'])} for pr in included},
+          }, indent=2, ensure_ascii=False) + '\n', 'utf-8')
+
+
+          # -------------------------------------------------------------------------- Publish
+          run('git', 'add', '-A')
+          run('git', 'commit', '-q', '-m', f'Build {version} ({base[:7]} + {count})',
+              '-m', f"Pull requests: {', '.join(reversed(now)) or 'none'}")
+          run('git', 'tag', version)
+          run('git', 'archive', '--format=zip', '-o', TEMP / file, 'HEAD', *folders)
+          (TEMP / 'notes.md').write_text(notes, 'utf-8')
+          (TEMP / 'release.json').write_text(json.dumps({'releases': [{  # tells addon managers which game it is for
+              'name': folders[0], 'version': version, 'filename': file, 'nolib': False,
+              'metadata': [{'flavor': 'forever', 'interface': int(i)} for i in re.findall(r'\d+', field('Interface'))],
+          }]}, indent=2) + '\n', 'utf-8')
+          run('git', 'push', '-q', '--atomic', 'origin', f'HEAD:refs/heads/{BRANCH}', f'refs/tags/{version}')
+          run('gh', 'release', 'create', version, TEMP / file, TEMP / 'release.json', '--verify-tag', '--latest',
+              '--title', f"{version}: {base[:7]} + {count}{f' ({len(left_out)} left out)' if left_out else ''}",
+              '--notes-file', TEMP / 'notes.md')
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as summary:
+              summary.write(f'## {version}\n\n{notes}')
+          print(f'Published {PAGE}/releases/tag/{version}')
+
+          # When something new was left out, end as "failed" once: that makes GitHub send an email.
+          alerts = [f"{f'PR {n}' if n in titles else 'main'}: {why}" for n, why in left_out.items()
+                    if n not in last.get('left_out', {})]
+          if alerts:
+              message = '\n'.join(alerts).replace('%', '%25').replace('\n', '%0A')
+              print(f'::error title={version} is published, but something was left out::{message}')
+              sys.exit(1)
