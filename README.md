@@ -4,15 +4,14 @@
 
 **Unofficial.** Every build is checked for Lua syntax errors and missing files, but nobody has run it in game. If something breaks, compare with the [official release](https://github.com/Wetxius/ShestakUI_Forever/releases) before you report it to Wetxius.
 
-## Newest build: 1.2.4-build.2
+## Newest build: 1.2.4-build.3
 
-[**Download**](https://github.com/boktai1000/ShestakUI_Forever-builds/releases/download/1.2.4-build.2/ShestakUI_Forever-1.2.4-build.2.zip) · Dec 25, 2026, 10:11 UTC · [all builds](https://github.com/boktai1000/ShestakUI_Forever-builds/releases)
+[**Download**](https://github.com/boktai1000/ShestakUI_Forever-builds/releases/download/1.2.4-build.3/ShestakUI_Forever-1.2.4-build.3.zip) · Dec 25, 2026, 17:15 UTC · [all builds](https://github.com/boktai1000/ShestakUI_Forever-builds/releases)
 
-`main` at [c57c7f2](https://github.com/Wetxius/ShestakUI_Forever/commit/c57c7f2694ba981f6f682b4b244d3199bb923bd4) + 16 PRs
+`main` at [4dd6f31](https://github.com/Wetxius/ShestakUI_Forever/commit/4dd6f317919274b4c843dae04c8ed58af4f9f83d) + 16 PRs
 
-**Changed since 1.2.4-build.1**
-- Closed, no longer in the build: [#66](https://github.com/Wetxius/ShestakUI_Forever/pull/66) [Nameplates] Show Korean and Chinese names instead of boxes
-- `main`: c57c7f2 Added font object to resolve problem with asian letter.
+**Changed since 1.2.4-build.2**
+- `main`: 4dd6f31 Move font object.
 
 **In this build**
 - [#88](https://github.com/Wetxius/ShestakUI_Forever/pull/88) [Skins] Add NaowhForever skin (`4dd1e4b`, draft)
