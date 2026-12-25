@@ -4,11 +4,15 @@
 
 **Unofficial.** Every build is checked for Lua syntax errors and missing files, but nobody has run it in game. If something breaks, compare with the [official release](https://github.com/Wetxius/ShestakUI_Forever/releases) before you report it to Wetxius.
 
-## Newest build: 1.2.4-build.1
+## Newest build: 1.2.4-build.2
 
-[**Download**](https://github.com/boktai1000/ShestakUI_Forever-builds/releases/download/1.2.4-build.1/ShestakUI_Forever-1.2.4-build.1.zip) · Dec 25, 2026, 02:51 UTC · [all builds](https://github.com/boktai1000/ShestakUI_Forever-builds/releases)
+[**Download**](https://github.com/boktai1000/ShestakUI_Forever-builds/releases/download/1.2.4-build.2/ShestakUI_Forever-1.2.4-build.2.zip) · Dec 25, 2026, 10:11 UTC · [all builds](https://github.com/boktai1000/ShestakUI_Forever-builds/releases)
 
-`main` at [b467a84](https://github.com/Wetxius/ShestakUI_Forever/commit/b467a8438dc92c21ba7b08a67d011add2fa20c5c) + 17 PRs
+`main` at [c57c7f2](https://github.com/Wetxius/ShestakUI_Forever/commit/c57c7f2694ba981f6f682b4b244d3199bb923bd4) + 16 PRs
+
+**Changed since 1.2.4-build.1**
+- Closed, no longer in the build: [#66](https://github.com/Wetxius/ShestakUI_Forever/pull/66) [Nameplates] Show Korean and Chinese names instead of boxes
+- `main`: c57c7f2 Added font object to resolve problem with asian letter.
 
 **In this build**
 - [#88](https://github.com/Wetxius/ShestakUI_Forever/pull/88) [Skins] Add NaowhForever skin (`4dd1e4b`, draft)
@@ -23,7 +27,6 @@
 - [#77](https://github.com/Wetxius/ShestakUI_Forever/pull/77) [Skins] Finish the Postal / Posty Forever skin (`8cb9034`)
 - [#75](https://github.com/Wetxius/ShestakUI_Forever/pull/75) [Chat] Fix World refresh popup position and skin (`e9c0d30`)
 - [#74](https://github.com/Wetxius/ShestakUI_Forever/pull/74) [Skins] Update Skada skin for Skada 2.8+ (`04e460d`)
-- [#66](https://github.com/Wetxius/ShestakUI_Forever/pull/66) [Nameplates] Show Korean and Chinese names instead of boxes (`9febb1a`)
 - [#57](https://github.com/Wetxius/ShestakUI_Forever/pull/57) [UnitFrames] Stop using BIG_DEFENSIVE/EXTERNAL_DEFENSIVE aura filters (Forever ignores them) (`2a7ccb8`)
 - [#53](https://github.com/Wetxius/ShestakUI_Forever/pull/53) [Chat] Stop restored Battle.net names from pointing to the wrong friend (`eca0682`)
 - [#29](https://github.com/Wetxius/ShestakUI_Forever/pull/29) [Chat] RealLinks: don't replay Battle.net whispers, fix currency link color (`4860018`)

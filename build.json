@@ -1,13 +1,12 @@
 {
-  "version": "1.2.4-build.1",
-  "base": "b467a8438dc92c21ba7b08a67d011add2fa20c5c",
+  "version": "1.2.4-build.2",
+  "base": "c57c7f2694ba981f6f682b4b244d3199bb923bd4",
   "seen": {
-    "main": "b467a8438dc92c21ba7b08a67d011add2fa20c5c",
+    "main": "c57c7f2694ba981f6f682b4b244d3199bb923bd4",
     "25": "9288a88face44f8d41469e15ca4a6769cd81f3bc",
     "29": "486001895d3d42698143083f7d78614458df293a",
     "53": "eca068232ebd7a97841b0dc88f83f2fe4e739d89",
     "57": "2a7ccb81ed220794afacb60d9ef1312c952d0be2",
-    "66": "9febb1aa64a03e980e6adb5fa7da1f883fe4e015",
     "74": "04e460d397e62a97e0f33a287e2ba9f2d60baea7",
     "75": "e9c0d300d976d43fb69cd4a70e099a8dea053a66",
     "77": "8cb9034cbc77e2064d52a1afcb7be32cd23d0705",
@@ -38,10 +37,6 @@
     "57": {
       "commit": "2a7ccb81ed220794afacb60d9ef1312c952d0be2",
       "title": "[UnitFrames] Stop using BIG_DEFENSIVE/EXTERNAL_DEFENSIVE aura filters (Forever ignores them)"
-    },
-    "66": {
-      "commit": "9febb1aa64a03e980e6adb5fa7da1f883fe4e015",
-      "title": "[Nameplates] Show Korean and Chinese names instead of boxes"
     },
     "74": {
       "commit": "04e460d397e62a97e0f33a287e2ba9f2d60baea7",
