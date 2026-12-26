@@ -4,14 +4,14 @@
 
 **Unofficial.** Every build is checked for Lua syntax errors and missing files, but nobody has run it in game. If something breaks, compare with the [official release](https://github.com/Wetxius/ShestakUI_Forever/releases) before you report it to Wetxius.
 
-## Newest build: 1.2.4-build.3
+## Newest build: 1.2.4-build.4
 
-[**Download**](https://github.com/boktai1000/ShestakUI_Forever-builds/releases/download/1.2.4-build.3/ShestakUI_Forever-1.2.4-build.3.zip) · Dec 25, 2026, 17:15 UTC · [all builds](https://github.com/boktai1000/ShestakUI_Forever-builds/releases)
+[**Download**](https://github.com/boktai1000/ShestakUI_Forever-builds/releases/download/1.2.4-build.4/ShestakUI_Forever-1.2.4-build.4.zip) · Dec 26, 2026, 08:44 UTC · [all builds](https://github.com/boktai1000/ShestakUI_Forever-builds/releases)
 
-`main` at [4dd6f31](https://github.com/Wetxius/ShestakUI_Forever/commit/4dd6f317919274b4c843dae04c8ed58af4f9f83d) + 16 PRs
+`main` at [681d025](https://github.com/Wetxius/ShestakUI_Forever/commit/681d025a524dc247de015619ecffb03f6c8fb9e1) + 16 PRs
 
-**Changed since 1.2.4-build.2**
-- `main`: 4dd6f31 Move font object.
+**Changed since 1.2.4-build.3**
+- `main`: 681d025 Move aggro_border on second page.
 
 **In this build**
 - [#88](https://github.com/Wetxius/ShestakUI_Forever/pull/88) [Skins] Add NaowhForever skin (`4dd1e4b`, draft)
