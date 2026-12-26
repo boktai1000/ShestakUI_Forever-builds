@@ -262,22 +262,21 @@ local function Shared(self, unit)
 		T.CreateAuraWatch(self, unit)
 
 		-- Defensive buffs
-		-- Forever doesn't apply EXTERNAL_DEFENSIVE (any buff passes, so it showed a random buff)
-		-- self.Auras = self:CreateAurasElement({
-			-- initialAnchor = "TOPRIGHT",
-			-- growthX = "LEFT"
-		-- })
-		-- self.Auras:SetPoint("LEFT", self, 0, 2)
-		-- self.Auras.showCount = true
-		-- self.Auras.elementSpacing = T.Scale(3)
-		-- self.Auras.size = 7 * C.raidframe.icon_multiplier
-		-- self.Auras.disableMouse = true
-		-- self.Auras.sortDirection = AuraContainerSortDirection.Reverse
-		-- self.Auras.PostCreateButton = T.CreateRaidBuffIcon
+		self.Auras = self:CreateAurasElement({
+			initialAnchor = "TOPRIGHT",
+			growthX = "LEFT"
+		})
+		self.Auras:SetPoint("LEFT", self, 0, 2)
+		self.Auras.showCount = true
+		self.Auras.elementSpacing = T.Scale(3)
+		self.Auras.size = 7 * C.raidframe.icon_multiplier
+		self.Auras.disableMouse = true
+		self.Auras.sortDirection = AuraContainerSortDirection.Reverse
+		self.Auras.PostCreateButton = T.CreateRaidBuffIcon
 
-		-- self.Auras:AddGroup("HELPFUL|EXTERNAL_DEFENSIVE", {
-			-- maxFrameCount = 1
-		-- })
+		self.Auras:AddGroup("HELPFUL|EXTERNAL_DEFENSIVE", {
+			maxFrameCount = 1
+		})
 	end
 
 	-- Raid Debuffs

@@ -1474,7 +1474,6 @@ do
 		{"flyout_button"},
 		{"macro_toolkit"},
 		{"my_role_play"},
-		{"naowh_forever"},
 		{"opie"},
 		{"plater"},
 		{"postal"},
