@@ -1,5 +1,5 @@
-# Test builds of ShestakUI_Forever: Wetxius's newest commits plus every open pull request,
-# published as a release that instawow can install. Only "Settings" is meant for editing.
+# Test builds of ShestakUI_Forever: Wetxius's newest commits, every open pull request and what
+# ALSO names, published as a release that instawow can install. Only "Settings" is meant for editing.
 name: Build
 
 on:
@@ -21,6 +21,10 @@ env:
   AUTHORS: boktai1000 Wetxius
   # Numbers of pull requests to leave out, for example: 57 82
   SKIP: ''
+  # What goes in without an open pull request: numbers of closed ones, and names of branches in
+  # FORK. Open pull requests can be listed too: then they stay in when they are closed.
+  ALSO: 29 53 73 75 87 fix/raid-clicks-in-combat fix/target-auras-range
+  FORK: boktai1000/ShestakUI_Forever
   # ==================================================================================
 
 permissions:
@@ -53,9 +57,10 @@ jobs:
           from datetime import datetime, timezone
           from pathlib import Path
           from posixpath import dirname, join, normpath
+          from urllib.parse import quote
 
-          SOURCE, REPO, BRANCH = (os.environ[name] for name in ('SOURCE', 'GH_REPO', 'GITHUB_REF_NAME'))
-          URL, PAGE = f'https://github.com/{SOURCE}', f'https://github.com/{REPO}'
+          SOURCE, FORK, REPO, BRANCH = (os.environ[name] for name in ('SOURCE', 'FORK', 'GH_REPO', 'GITHUB_REF_NAME'))
+          URL, PAGE, FORK_URL = (f'https://github.com/{repo}' for repo in (SOURCE, REPO, FORK))
           HERE = Path.cwd()  # this repository
           TEMP = Path(os.environ['RUNNER_TEMP'])
           WORK = TEMP / 'work'  # the addon, with the pull requests merged into it
@@ -75,8 +80,12 @@ jobs:
           def git(*args):
               return run('git', '-C', WORK, '-c', 'core.quotepath=off', *args)
 
-          def link(number):
-              return f'[#{number}]({URL}/pull/{number})'
+          # A pull request is known by its number, a branch by its name.
+          def link(key):
+              return f'[#{key}]({URL}/pull/{key})' if key.isdigit() else f'[{key}]({FORK_URL}/tree/{key})'
+
+          def label(key):
+              return key if key == 'main' else f"{'PR' if key.isdigit() else 'Branch'} {key}"
 
           def clean(title):  # no HTML or @mentions from pull request titles
               return title.replace('<', '&lt;').replace('@', '@\u200b')
@@ -84,24 +93,60 @@ jobs:
 
           # ---------------------------------------------------------------- What is there now?
           main = run('git', '-C', TEMP, 'ls-remote', URL, 'HEAD', tries=4).split()[0]
-          fields = '{number, title, draft, commit: .head.sha, author: (.user.login // "ghost")}'
-          prs = run('gh', 'api', '--paginate', f'repos/{SOURCE}/pulls?state=open&per_page=100',
-                    '--jq', f'.[] | {fields} | tojson', tries=4)
-          prs = sorted(map(json.loads, prs.splitlines()), key=lambda pr: pr['number'])
-          titles = {str(pr['number']): clean(pr['title']) for pr in prs}
+          fields = '''{key: (.number | tostring), title, commit: .head.sha, head: (.head.label // ""), author: (.user.login // "ghost"),
+                       state: (if .merged_at then "merged" elif .state == "closed" then "closed" elif .draft then "draft" else "open" end)}'''
 
+          def pulls(query):
+              found = run('gh', 'api', '--paginate', f'repos/{SOURCE}/pulls?per_page=100&{query}',
+                          '--jq', f'.[] | {fields} | tojson', tries=4)
+              return sorted(map(json.loads, found.splitlines()), key=lambda pr: int(pr['key']))
+
+          prs = pulls('state=open')
           authors = re.split(r'[\s,]+', os.environ['AUTHORS'].lower())
           skip = re.findall(r'\d+', os.environ['SKIP'])
-          seen, left_out, todo = {'main': main}, {}, []
+          also = list(dict.fromkeys(filter(None, re.split(r'[\s,]+', os.environ['ALSO']))))
+          seen, left_out, done = {'main': main}, {}, []
+
+          # Closed pull requests from ALSO. Merged ones are part of main already.
+          numbers = [key for key in also if key.isdigit() and key not in {pr['key'] for pr in prs}]
+          if numbers:
+              closed = {pr['key']: pr for pr in pulls('state=closed')}
+              for key in numbers:
+                  if key not in closed:
+                      seen[key], left_out[key] = 'missing', 'the ALSO setting names it, but there is no such pull request'
+                  elif closed[key]['state'] == 'merged':
+                      done.append(key)
+                  else:
+                      prs.append(closed[key])
+              prs.sort(key=lambda pr: int(pr['key']))
+
+          # Branches from ALSO. When a branch has an open pull request, that one counts.
+          names = [key for key in also if not key.isdigit()]
+          if names:
+              refs = run('git', '-C', TEMP, 'ls-remote', FORK_URL, *(f'refs/heads/{name}' for name in names), tries=4)
+              heads = {ref.removeprefix('refs/heads/'): commit for commit, ref in map(str.split, refs.splitlines())}
+              for name in names:
+                  head = f"{FORK.split('/')[0]}:{name}"
+                  if any(pr['head'].lower() == head.lower() for pr in prs):
+                      continue
+                  if any(pr['state'] == 'merged' and pr['commit'] == heads.get(name, pr['commit'])
+                         for pr in pulls(f'state=closed&head={quote(head)}')):
+                      done.append(name)
+                  elif name not in heads:
+                      seen[name], left_out[name] = 'missing', f'the ALSO setting names it, but there is no such branch in {FORK}'
+                  else:
+                      prs.append({'key': name, 'title': '', 'commit': heads[name], 'head': head, 'state': 'no pull request'})
+
+          titles, todo = {pr['key']: clean(pr['title']) for pr in prs}, []
           for pr in prs:
-              number = str(pr['number'])
-              if number in skip:
-                  seen[number] = 'skipped'
-              elif pr['author'].lower() not in authors and 'everyone' not in authors:
-                  seen[number] = 'waiting'
-                  left_out[number] = f"opened by {pr['author']}, who is not in the AUTHORS setting"
+              key = pr['key']
+              if key in skip:
+                  seen[key] = 'skipped'
+              elif key not in also and pr['author'].lower() not in authors and 'everyone' not in authors:
+                  seen[key] = 'waiting'
+                  left_out[key] = f"opened by {pr['author']}, who is not in the AUTHORS setting"
               else:
-                  seen[number] = pr['commit']
+                  seen[key] = pr['commit']
                   todo.append(pr)
 
           state = HERE / 'build.json'
@@ -117,7 +162,10 @@ jobs:
           attempt('sudo', 'apt-get', 'update', '-qq')
           run('sudo', 'apt-get', 'install', '-qq', 'lua5.1', tries=3)
           run('git', 'clone', '-q', URL, WORK, tries=3)
-          run('git', '-C', WORK, 'fetch', '-q', 'origin', main, *(pr['commit'] for pr in todo), tries=3)
+          run('git', '-C', WORK, 'fetch', '-q', 'origin', main, *(pr['commit'] for pr in todo if pr['key'].isdigit()), tries=3)
+          for pr in todo:
+              if not pr['key'].isdigit():
+                  run('git', '-C', WORK, 'fetch', '-q', FORK_URL, pr['commit'], tries=3)
 
           def read(path):
               return (WORK / path).read_text('utf-8-sig', errors='replace')
@@ -182,7 +230,7 @@ jobs:
           included = []
           for pr in todo:
               start = git('rev-parse', 'HEAD')
-              merge = attempt('git', '-C', WORK, 'merge', '-q', '--no-ff', '-m', f"PR {pr['number']}", pr['commit'])
+              merge = attempt('git', '-C', WORK, 'merge', '-q', '--no-ff', '-m', label(pr['key']), pr['commit'])
               if merge.returncode:
                   files = ', '.join(f'`{file}`' for file in git('diff', '--name-only', '--diff-filter=U').splitlines())
                   if not files:
@@ -190,19 +238,19 @@ jobs:
                   elif conflict(base, pr['commit']):
                       why = [f'conflicts with the newest code on main in {files}']
                   else:
-                      rivals = [link(other['number']) for other in included if conflict(other['commit'], pr['commit'])]
+                      rivals = [link(other['key']) for other in included if conflict(other['commit'], pr['commit'])]
                       why = [f"conflicts with {', '.join(rivals) or 'other pull requests'} in {files}"]
               else:
                   found = check()
                   why = [text for new, old in zip(found, (errors, others)) for key, text in new.items() if key not in old]
               if why:
                   git('reset', '-q', '--hard', start)
-                  left_out[str(pr['number'])] = '; '.join(why)
-                  print(f"PR {pr['number']} left out: {'; '.join(why)}")
+                  left_out[pr['key']] = '; '.join(why)
+                  print(f"{label(pr['key'])} left out: {'; '.join(why)}")
               else:
                   errors, others, unused = found
                   included.append(pr)
-                  print(f"PR {pr['number']} merged")
+                  print(f"{label(pr['key'])} merged")
 
 
           # -------------------------------------------------- Put the build into this repository
@@ -224,25 +272,37 @@ jobs:
               toc.write_bytes(re.sub(rb'(?m)^(## Version:)[^\r\n]*', rb'\1 ' + version.encode(), toc.read_bytes()))
               shutil.copytree(toc.parent, HERE / toc.parent.name, symlinks=True)
 
-          count = f"{len(included)} PR{'' if len(included) == 1 else 's'}"
+          branches = [pr for pr in included if not pr['key'].isdigit()]
+          count = f"{len(included) - len(branches)} PR{'' if len(included) - len(branches) == 1 else 's'}"
+          if branches:
+              count += f" + {len(branches)} branch{'' if len(branches) == 1 else 'es'}"
           notes = [f'`main` at [{base[:7]}]({URL}/commit/{base}) + {count}']
           if left_out:
               notes += ['', '**Left out**']
-              notes += [f'- {link(n)} {titles[n]}: {why}' if n in titles else f'- `main`, {why}' for n, why in left_out.items()]
+              notes += [f"- `main`, {why}" if n == 'main' else f"- {' '.join([link(n), titles.get(n, '')]).strip()}: {why}" for n, why in left_out.items()]
           if 'skipped' in seen.values():
               notes += ['', f"Left out by the SKIP setting: {', '.join(link(n) for n in seen if seen[n] == 'skipped')}"]
 
           changes, before = [], last.get('included', {})
-          now = {str(pr['number']): pr['commit'] for pr in reversed(included)}
-          for n, commit in now.items():
-              if n not in before:
-                  changes.append(f'- New: {link(n)} {titles[n]}')
-              elif before[n]['commit'] != commit:
-                  changes.append(f'- Updated: {link(n)} {titles[n]}')
+          now = {pr['key']: pr for pr in reversed(included)}
+          for n, pr in now.items():
+              branch = pr['head'].partition(':')[2]
+              if n not in before and branch in before:
+                  changes.append(f'- Now a pull request: {link(n)} {titles[n]} (was the branch `{branch}`)')
+              elif n not in before:
+                  changes.append(f'- New: {link(n)} {titles[n]}'.rstrip())
+              elif before[n]['commit'] != pr['commit']:
+                  changes.append(f'- Updated: {link(n)} {titles[n]}'.rstrip())
+          opened = {pr['head'].partition(':')[2] for pr in prs if pr['key'].isdigit()}
           for n, pr in before.items():
-              if n not in seen:
+              if n in seen or n in opened:
+                  continue
+              elif n.isdigit():
                   merged = run('gh', 'api', f'repos/{SOURCE}/pulls/{n}', '--jq', '.merged', tries=4) == 'true'
-                  changes.append(f"- {'Merged into main' if merged else 'Closed, no longer in the build'}: {link(n)} {pr['title']}")
+              else:
+                  merged = n in done
+              gone = 'Closed, no longer in the build' if n.isdigit() else 'No longer in the build'
+              changes.append(f"- {'Merged into main' if merged else gone}: {link(n)} {pr['title']}".rstrip())
           if last and last['base'] != base:
               log = attempt('git', '-C', WORK, 'log', '--first-parent', '--format=%h %s', f"{last['base']}..{base}")
               lines = log.stdout.splitlines()
@@ -252,15 +312,18 @@ jobs:
               notes += ['', f"**Changed since {last['version']}**", *changes]
 
           notes += ['', '**In this build**'] if included else []
-          for pr in reversed(included):
-              notes.append(f"- {link(pr['number'])} {clean(pr['title'])} (`{pr['commit'][:7]}`{', draft' if pr['draft'] else ''})")
+          for n, pr in now.items():
+              kind = '' if pr['state'] == 'open' else f", {pr['state']}"
+              notes.append(f"- {' '.join([link(n), titles[n]]).strip()} (`{pr['commit'][:7]}`{kind})")
           remarks = [*others.values(), *(f'no .toc or .xml file lists `{f}`, so the game does not load it' for f in sorted(unused - unused_on_main))]
+          if done:
+              remarks.append(f"already merged into main, can be removed from the ALSO setting: {', '.join(map(link, done))}")
           notes = '\n'.join(notes + [f'\nNote: {remark}.' for remark in remarks]) + '\n'
 
           (HERE / 'README.md').write_text(f'''\
           # ShestakUI_Forever: automatic test builds
 
-          [Wetxius's ShestakUI_Forever]({URL}) at its newest commit, plus the open pull requests. GitHub makes a new build by itself when one of them changes.
+          [Wetxius's ShestakUI_Forever]({URL}) at its newest commit, plus the pull requests and branches listed below. GitHub makes a new build by itself when one of them changes.
 
           **Unofficial.** Every build is checked for Lua syntax errors and missing files, but nobody has run it in game. If something breaks, compare with the [official release]({URL}/releases) before you report it to Wetxius.
 
@@ -277,20 +340,20 @@ jobs:
           ## Settings
 
           - **Build right now:** [Actions]({PAGE}/actions/workflows/build.yml) > Run workflow
-          - **Leave a pull request out, or let someone else's in:** [edit build.yml]({PAGE}/edit/{BRANCH}/.github/workflows/build.yml), section "Settings"
+          - **Leave a pull request out, keep a closed one in, or add a branch without one:** [edit build.yml]({PAGE}/edit/{BRANCH}/.github/workflows/build.yml), section "Settings"
 
           Don't edit the other files here, the next build overwrites them.
           ''', 'utf-8')
           state.write_text(json.dumps({
               'version': version, 'base': base, 'seen': seen, 'left_out': left_out,
-              'included': {str(pr['number']): {'commit': pr['commit'], 'title': clean(pr['title'])} for pr in included},
+              'included': {pr['key']: {'commit': pr['commit'], 'title': titles[pr['key']]} for pr in included},
           }, indent=2, ensure_ascii=False) + '\n', 'utf-8')
 
 
           # -------------------------------------------------------------------------- Publish
           run('git', 'add', '-A')
           run('git', 'commit', '-q', '-m', f'Build {version} ({base[:7]} + {count})',
-              '-m', f"Pull requests: {', '.join(reversed(now)) or 'none'}")
+              '-m', f"In it: {', '.join(reversed(now)) or 'nothing extra'}")
           run('git', 'tag', version)
           run('git', 'archive', '--format=zip', '-o', TEMP / file, 'HEAD', *folders)
           (TEMP / 'notes.md').write_text(notes, 'utf-8')
@@ -307,7 +370,7 @@ jobs:
           print(f'Published {PAGE}/releases/tag/{version}')
 
           # When something new was left out, end as "failed" once: that makes GitHub send an email.
-          alerts = [f"{f'PR {n}' if n in titles else 'main'}: {why}" for n, why in left_out.items()
+          alerts = [f"{label(n)}: {why}" for n, why in left_out.items()
                     if n not in last.get('left_out', {})]
           if alerts:
               message = '\n'.join(alerts).replace('%', '%25').replace('\n', '%0A')
