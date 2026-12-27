@@ -1,8 +1,8 @@
 {
-  "version": "1.2.5-build.6",
-  "base": "c95f984642945bf4e4eb9ce16d886efd7ba70a33",
+  "version": "1.2.5-build.7",
+  "base": "0f49fc082698eeb8ddaf0aa1edacb849519f565b",
   "seen": {
-    "main": "c95f984642945bf4e4eb9ce16d886efd7ba70a33",
+    "main": "0f49fc082698eeb8ddaf0aa1edacb849519f565b",
     "25": "9288a88face44f8d41469e15ca4a6769cd81f3bc",
     "29": "486001895d3d42698143083f7d78614458df293a",
     "53": "eca068232ebd7a97841b0dc88f83f2fe4e739d89",
@@ -14,15 +14,13 @@
     "84": "6165e8dcd42433f88dfb9b18fc292f643910c743",
     "86": "8204ad07f8afe9824b6e21097832aceda07f18c6",
     "87": "f0ab43a17f9ff61d7cfce08d2e7a3e2087f56d21",
-    "88": "4dd1e4b6c3369e2ee0b757b5b2b6a84e2a353286"
+    "88": "e0c0f6fcfba6570fdf84c4c690c9b5b40a76c2f6"
   },
-  "left_out": {
-    "88": "conflicts with the newest code on main in `ShestakUI/ShestakUI.toc`"
-  },
+  "left_out": {},
   "included": {
     "25": {
       "commit": "9288a88face44f8d41469e15ca4a6769cd81f3bc",
-      "title": "[Loot] Fix Lua error when the master looter clicks an item"
+      "title": "[Loot] Rewrite the master loot menu"
     },
     "29": {
       "commit": "486001895d3d42698143083f7d78614458df293a",
@@ -30,7 +28,7 @@
     },
     "53": {
       "commit": "eca068232ebd7a97841b0dc88f83f2fe4e739d89",
-      "title": "[Chat] Stop restored Battle.net names from pointing to the wrong friend"
+      "title": "[Chat] Fix wrong friend in restored whispers"
     },
     "74": {
       "commit": "04e460d397e62a97e0f33a287e2ba9f2d60baea7",
@@ -62,7 +60,11 @@
     },
     "87": {
       "commit": "f0ab43a17f9ff61d7cfce08d2e7a3e2087f56d21",
-      "title": "[ActionBars] Fix empty buttons on stance change"
+      "title": "[ActionBars] Fix empty buttons staying visible"
+    },
+    "88": {
+      "commit": "e0c0f6fcfba6570fdf84c4c690c9b5b40a76c2f6",
+      "title": "[Skins] Add NaowhForever skin"
     }
   }
 }
