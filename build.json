@@ -1,70 +1,11 @@
 {
-  "version": "1.2.5-build.7",
-  "base": "0f49fc082698eeb8ddaf0aa1edacb849519f565b",
+  "version": "1.2.5-build.8",
+  "base": "561322fb4b1ce076aa9ef85082dbea6f92c21577",
   "seen": {
-    "main": "0f49fc082698eeb8ddaf0aa1edacb849519f565b",
-    "25": "9288a88face44f8d41469e15ca4a6769cd81f3bc",
-    "29": "486001895d3d42698143083f7d78614458df293a",
-    "53": "eca068232ebd7a97841b0dc88f83f2fe4e739d89",
-    "74": "04e460d397e62a97e0f33a287e2ba9f2d60baea7",
-    "75": "e9c0d300d976d43fb69cd4a70e099a8dea053a66",
-    "79": "2488e84c5f701f9014ad7513e133e2a90d426fc9",
-    "81": "f38d3023d122fa86a101a644151b47921b764341",
-    "82": "5616942912b5daaa21e4682bef1fededc504307a",
-    "84": "6165e8dcd42433f88dfb9b18fc292f643910c743",
-    "86": "8204ad07f8afe9824b6e21097832aceda07f18c6",
-    "87": "f0ab43a17f9ff61d7cfce08d2e7a3e2087f56d21",
-    "88": "e0c0f6fcfba6570fdf84c4c690c9b5b40a76c2f6"
+    "main": "c63c340d6bdfa0fac763a90e9fb59680674c95fe"
   },
-  "left_out": {},
-  "included": {
-    "25": {
-      "commit": "9288a88face44f8d41469e15ca4a6769cd81f3bc",
-      "title": "[Loot] Rewrite the master loot menu"
-    },
-    "29": {
-      "commit": "486001895d3d42698143083f7d78614458df293a",
-      "title": "[Chat] RealLinks: don't replay Battle.net whispers, fix currency link color"
-    },
-    "53": {
-      "commit": "eca068232ebd7a97841b0dc88f83f2fe4e739d89",
-      "title": "[Chat] Fix wrong friend in restored whispers"
-    },
-    "74": {
-      "commit": "04e460d397e62a97e0f33a287e2ba9f2d60baea7",
-      "title": "[Skins] Update Skada skin for Skada 2.8+"
-    },
-    "75": {
-      "commit": "e9c0d300d976d43fb69cd4a70e099a8dea053a66",
-      "title": "[Chat] Fix World refresh popup position and skin"
-    },
-    "79": {
-      "commit": "2488e84c5f701f9014ad7513e133e2a90d426fc9",
-      "title": "[MoveBlizzFrames] Fix windows opened on demand"
-    },
-    "81": {
-      "commit": "f38d3023d122fa86a101a644151b47921b764341",
-      "title": "[Skins] Remove repeated code in alert frames"
-    },
-    "82": {
-      "commit": "5616942912b5daaa21e4682bef1fededc504307a",
-      "title": "[Config] Remove repeated code in options window"
-    },
-    "84": {
-      "commit": "6165e8dcd42433f88dfb9b18fc292f643910c743",
-      "title": "[Movers] Share code for arrows and mouse wheel"
-    },
-    "86": {
-      "commit": "8204ad07f8afe9824b6e21097832aceda07f18c6",
-      "title": "[Skins] Update Capping skin, add enemies frame"
-    },
-    "87": {
-      "commit": "f0ab43a17f9ff61d7cfce08d2e7a3e2087f56d21",
-      "title": "[ActionBars] Fix empty buttons staying visible"
-    },
-    "88": {
-      "commit": "e0c0f6fcfba6570fdf84c4c690c9b5b40a76c2f6",
-      "title": "[Skins] Add NaowhForever skin"
-    }
-  }
+  "left_out": {
+    "main": "commits after 561322f: `ShestakUI/Core/Launch.lua` has a Lua error in line 216: ')' expected (to close '(' at line 212) near 'end'"
+  },
+  "included": {}
 }

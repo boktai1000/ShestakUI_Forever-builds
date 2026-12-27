@@ -154,26 +154,13 @@ controls:SetScript("OnLeave", function(self)
 	controls.y:SetText("")
 end)
 
-local function UpdatePosition(moveX, moveY)
-	local frame = controls._frame
-	if not frame then return end
-	local point, relativeTo, relativePoint, xOfs, yOfs = frame.frame:GetPoint()
-	SaveDefaultPosition(frame)
-	frame.frame:SetPoint(point, relativeTo, relativePoint, xOfs + moveX, yOfs + moveY)
-	point, relativeTo, relativePoint, xOfs, yOfs = frame.frame:GetPoint()
-	if not relativeTo then
-		relativeTo = UIParent
-	end
-	local positionTable = T.CurrentProfile()
-	positionTable[frame.frame:GetName()] = {point, relativeTo:GetName(), relativePoint, xOfs, yOfs}
-	frame:SetAllPoints(frame.frame)
-	controls.x:SetText(T.Round(xOfs))
-	controls.y:SetText(T.Round(yOfs))
-end
+local function CreateArrow(moveX, moveY, callback)
+	moveX = moveX or 0
+	moveY = moveY or 0
 
-local function CreateArrow(moveX, moveY)
 	local button = CreateFrame("button", nil, controls)
 	button:SetSize(14, 14)
+	button.controls = controls
 
 	button.tex = button:CreateTexture(nil, "OVERLAY")
 	button.tex:SetTexture("Interface\\OPTIONSFRAME\\VoiceChat-Play")
@@ -189,10 +176,30 @@ local function CreateArrow(moveX, moveY)
 		self.tex:SetVertexColor(0.6, 0.6, 0.6)
 	end)
 
-	button:SetScript("OnClick", function()
-		local step = IsControlKeyDown() and 20 or IsShiftKeyDown() and 5 or 1
-		UpdatePosition(moveX * step, moveY * step)
-	end)
+	callback = callback or function(self)
+		local frame = self.controls._frame
+		if not frame then return end
+		local point, relativeTo, relativePoint, xOfs, yOfs = frame.frame:GetPoint()
+		SaveDefaultPosition(frame)
+		if IsControlKeyDown() then
+			frame.frame:SetPoint(point, relativeTo, relativePoint, xOfs + (moveX * 20), yOfs + (moveY * 20))
+		elseif IsShiftKeyDown() then
+			frame.frame:SetPoint(point, relativeTo, relativePoint, xOfs + (moveX * 5), yOfs + (moveY * 5))
+		else
+			frame.frame:SetPoint(point, relativeTo, relativePoint, xOfs + (moveX * 1), yOfs + (moveY * 1))
+		end
+		local point, relativeTo, relativePoint, xOfs, yOfs = frame.frame:GetPoint()
+		if not relativeTo then
+			relativeTo = UIParent
+		end
+		local positionTable = T.CurrentProfile()
+		positionTable[frame.frame:GetName()] = {point, relativeTo:GetName(), relativePoint, xOfs, yOfs}
+		frame:SetAllPoints(frame.frame)
+		controls.x:SetText(T.Round(xOfs))
+		controls.y:SetText(T.Round(yOfs))
+	end
+
+	button:SetScript("OnClick", callback)
 
 	if controls.last then
 		button:SetPoint("LEFT", controls.last, "RIGHT", 2, 0)
@@ -297,6 +304,25 @@ local RestoreDefaults = function(self, button)
 	elseif button == "MiddleButton" then
 		self:Hide()
 	end
+end
+
+local UpdatePosition = function(moveX, moveY)
+	moveX = moveX or 0
+	moveY = moveY or 0
+	local frame = controls._frame
+	if not frame then return end
+	local point, relativeTo, relativePoint, xOfs, yOfs = frame.frame:GetPoint()
+	SaveDefaultPosition(frame)
+	frame.frame:SetPoint(point, relativeTo, relativePoint, xOfs + (moveX * 1), yOfs + (moveY * 1))
+	local point, relativeTo, relativePoint, xOfs, yOfs = frame.frame:GetPoint()
+	if not relativeTo then
+		relativeTo = UIParent
+	end
+	local positionTable = T.CurrentProfile()
+	positionTable[frame.frame:GetName()] = {point, relativeTo:GetName(), relativePoint, xOfs, yOfs}
+	frame:SetAllPoints(frame.frame)
+	controls.x:SetText(T.Round(xOfs))
+	controls.y:SetText(T.Round(yOfs))
 end
 
 local OnMouseWheel = function(_, offset)
@@ -425,20 +451,16 @@ local GetMover = function(frame, unit)
 	end
 end
 
-local ResetPositions = function()
-	T.CurrentProfile(true)
-	for _, v in pairs(placed) do
-		if _G[v] then
-			_G[v]:SetUserPlaced(false)
-		end
-	end
-	ReloadUI()
-end
-
 local InitMove = function(msg)
 	if InCombatLockdown() then print("|cffffff00"..ERR_NOT_IN_COMBAT.."|r") return end
 	if msg and (msg == "reset" or msg == "куыуе") then
-		ResetPositions()
+		T.CurrentProfile(true)
+		for _, v in pairs(placed) do
+			if _G[v] then
+				_G[v]:SetUserPlaced(false)
+			end
+		end
+		ReloadUI()
 		return
 	end
 	if not moving then
@@ -527,7 +549,13 @@ StaticPopupDialogs.MOVEUI_RESET = {
 	button1 = ACCEPT,
 	button2 = CANCEL,
 	OnAccept = function() if InCombatLockdown() then print("|cffffff00"..ERR_NOT_IN_COMBAT.."|r") else
-		ResetPositions()
+		T.CurrentProfile(true)
+		for _, v in pairs(placed) do
+			if _G[v] then
+				_G[v]:SetUserPlaced(false)
+			end
+		end
+		ReloadUI()
 		end
 	end,
 	timeout = 0,

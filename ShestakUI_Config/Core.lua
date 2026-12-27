@@ -71,17 +71,6 @@ local function SaveValue(f, value)
 	C[f.group][f.option] = value -- and this is from the lua options
 end
 
-local function addTooltip(f, offset)
-	f:SetScript("OnEnter", function()
-		GameTooltip:SetOwner(f, "ANCHOR_RIGHT", offset, offset)
-		GameTooltip:SetText(f.tooltipText, nil, nil, nil, nil, true)
-	end)
-
-	f:SetScript("OnLeave", function()
-		GameTooltip:Hide()
-	end)
-end
-
 -- [[ Widgets ]]
 
 -- Check boxes
@@ -134,12 +123,25 @@ ns.CreateCheckBox = function(parent, option, text, textDesc)
 	f.group = parent.tag
 	f.option = option
 
-	f.Text:SetText(text or ns[parent.tag.."_"..option])
+	if text then
+		f.Text:SetText(text)
+	else
+		f.Text:SetText(ns[parent.tag.."_"..option])
+	end
+
 	f.Text:SetWidth(540)
 	f.Text:SetWordWrap(false)
 
 	f.tooltipText = ns[parent.tag.."_"..option.."_desc"] or textDesc or ns[parent.tag.."_"..option] or text
-	addTooltip(f, 0)
+
+	f:SetScript("OnEnter", function()
+		GameTooltip:SetOwner(f, "ANCHOR_RIGHT", 0, 0)
+		GameTooltip:SetText(f.tooltipText, nil, nil, nil, nil, true)
+	end)
+
+	f:SetScript("OnLeave", function()
+		GameTooltip:Hide()
+	end)
 
 	f.needsReload = true
 
@@ -153,35 +155,32 @@ end
 
 -- Sliders
 
-local function roundSliderValue(self, value)
-	if self.step < 1 then
-		return tonumber(string.format(self.option == "uiscale" and "%.3f" or "%.2f", value))
-	end
-	return floor(value + 0.5)
-end
-
-local function saveSliderValue(self, value)
-	if not userChangedSlider then return end
-
-	SaveValue(self, value)
-
-	if self.needsReload then
-		if self.step < 1 then
-			self.oldValue = tonumber(string.format("%.2f", self.oldValue))
-		end
-		old[self] = self.oldValue
-		checkIsReloadNeeded()
-	end
-end
-
 local function onValueChanged(self, value)
-	value = roundSliderValue(self, value)
+	if self.step < 1 then
+		if self.option == "uiscale" then
+			value = tonumber(string.format("%.3f", value))
+		else
+			value = tonumber(string.format("%.2f", value))
+		end
+	else
+		value = floor(value + 0.5)
+	end
 
 	if self.textInput then
 		self.textInput:SetText(value)
 	end
 
-	saveSliderValue(self, value)
+	if userChangedSlider then
+		SaveValue(self, value)
+
+		if self.needsReload then
+			if self.step < 1 then
+				self.oldValue = tonumber(string.format("%.2f", self.oldValue))
+			end
+			old[self] = self.oldValue
+			checkIsReloadNeeded()
+		end
+	end
 end
 
 local function onMouseWheel(self, delta)
@@ -208,7 +207,15 @@ local function onMouseWheel(self, delta)
 		value = value - step
 	end
 
-	value = roundSliderValue(self, value)
+	if self.step < 1 then
+		if self.option == "uiscale" then
+			value = tonumber(string.format("%.3f", value))
+		else
+			value = tonumber(string.format("%.2f", value))
+		end
+	else
+		value = floor(value + 0.5)
+	end
 
 	if value < self.min then
 		value = self.min
@@ -222,7 +229,17 @@ local function onMouseWheel(self, delta)
 
 	self:SetValue(value)
 
-	saveSliderValue(self, value)
+	if userChangedSlider then
+		SaveValue(self, value)
+
+		if self.needsReload then
+			if self.step < 1 then
+				self.oldValue = tonumber(string.format("%.2f", self.oldValue))
+			end
+			old[self] = self.oldValue
+			checkIsReloadNeeded()
+		end
+	end
 end
 
 local function createSlider(parent, option, lowText, highText, low, high, step, needsReload, text, textDesc)
@@ -235,7 +252,12 @@ local function createSlider(parent, option, lowText, highText, low, high, step, 
 	_G[sliderName.."Text"]:SetFontObject(GameFontHighlightSmall)
 	_G[sliderName.."Text"]:SetSize(150, 20)
 
-	_G[sliderName.."Text"]:SetText(text or ns[parent.tag.."_"..option])
+	if text then
+		_G[sliderName.."Text"]:SetText(text)
+	else
+		_G[sliderName.."Text"]:SetText(ns[parent.tag.."_"..option])
+	end
+
 	_G[sliderName.."Low"]:SetText(lowText)
 	_G[sliderName.."High"]:SetText(highText)
 
@@ -245,7 +267,15 @@ local function createSlider(parent, option, lowText, highText, low, high, step, 
 	f:SetWidth(150)
 
 	f.tooltipText = ns[parent.tag.."_"..option.."_desc"] or textDesc or ns[parent.tag.."_"..option] or text
-	addTooltip(f, 0)
+
+	f:SetScript("OnEnter", function()
+		GameTooltip:SetOwner(f, "ANCHOR_RIGHT", 0, 0)
+		GameTooltip:SetText(f.tooltipText, nil, nil, nil, nil, true)
+	end)
+
+	f:SetScript("OnLeave", function()
+		GameTooltip:Hide()
+	end)
 
 	f.needsReload = needsReload
 	f.step = step
@@ -338,11 +368,24 @@ ns.CreateEditBox = function(parent, option, needsReload, text, number)
 	label:SetHeight(20)
 	label:SetJustifyH("LEFT")
 	label:SetPoint("LEFT", f, "RIGHT", 10, 0)
-	label:SetText(text or ns[parent.tag.."_"..option])
+
+	if text then
+		label:SetText(text)
+	else
+		label:SetText(ns[parent.tag.."_"..option])
+	end
 
 	f.label = label
 	f.tooltipText = ns[parent.tag.."_"..option.."_desc"] or text or ""
-	addTooltip(f, 5)
+
+	f:SetScript("OnEnter", function()
+		GameTooltip:SetOwner(f, "ANCHOR_RIGHT", 5, 5)
+		GameTooltip:SetText(f.tooltipText, nil, nil, nil, nil, true)
+	end)
+
+	f:SetScript("OnLeave", function()
+		GameTooltip:Hide()
+	end)
 
 	f.group = parent.tag
 	f.option = option
@@ -424,7 +467,11 @@ ns.CreateColourPicker = function(parent, option, needsReload, text)
 	f:SetWidth(colortext:GetWidth() + 5)
 
 	local label = f:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
-	label:SetText(text or ns[parent.tag.."_"..option])
+	if text then
+		label:SetText(text)
+	else
+		label:SetText(ns[parent.tag.."_"..option])
+	end
 	label:SetWidth(440)
 	label:SetHeight(20)
 	label:SetJustifyH("LEFT")
@@ -523,7 +570,12 @@ ns.CreateDropDown = function(parent, option, needsReload, text, tableValue, LSM,
 	end
 
 	local label = f:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
-	label:SetText(text or ns[parent.tag.."_"..option])
+	if text then
+		label:SetText(text)
+	else
+		label:SetText(ns[parent.tag.."_"..option])
+	end
+
 	label:SetHeight(20)
 	label:SetJustifyH("LEFT")
 	label:SetPoint("LEFT", 160, 4)
@@ -531,7 +583,14 @@ ns.CreateDropDown = function(parent, option, needsReload, text, tableValue, LSM,
 
 	f.tooltipText = ns[parent.tag.."_"..option.."_desc"]
 	if f.tooltipText then
-		addTooltip(f, 0)
+		f:SetScript("OnEnter", function()
+			GameTooltip:SetOwner(f, "ANCHOR_RIGHT", 0, 0)
+			GameTooltip:SetText(f.tooltipText, nil, nil, nil, nil, true)
+		end)
+
+		f:SetScript("OnLeave", function()
+			GameTooltip:Hide()
+		end)
 	end
 
 	f.group = parent.tag
@@ -551,43 +610,41 @@ end
 local offset = 50
 local activeTab = nil
 
-local function setPage(panel, page)
-	panel.currentPage = page
-	panel.pageText:SetFormattedText(COLLECTION_PAGE_NUMBER, page, panel.maxPages)
-
-	for i = 1, panel.maxPages do
-		panel[i]:SetShown(i == page)
-	end
-
-	panel.PrevPageButton:SetEnabled(page > 1)
-	panel.NextPageButton:SetEnabled(page < panel.maxPages)
-end
-
 local function setActiveTab(tab)
 	activeTab = tab
 
-	local panel = tab.panel
-	tab.Text:SetTextColor(1, 1, 1)
-	panel:Show()
+	activeTab.panel.tab.Text:SetTextColor(1, 1, 1)
 
-	if panel.maxPages > 1 then
-		panel.PrevPageButton:Show()
-		setPage(panel, 1)
+	activeTab.panel:Show()
+
+	if activeTab.panel_2 then
+		activeTab.panel.PrevPageButton:Show()
+		activeTab.panel.PrevPageButton:Disable()
+		activeTab.panel.NextPageButton:Enable()
+		activeTab.panel.pageText:SetFormattedText(COLLECTION_PAGE_NUMBER, 1, activeTab.panel.maxPages)
+		activeTab.panel.currentPage = 1
+		activeTab.panel_2:Hide()
 	end
 
-	C.category = panel.tag
+	C.category = tab.panel.tag
 end
 
 local onTabClick = function(tab)
-	local panel = activeTab.panel
-	activeTab.Text:SetTextColor(1, 0.82, 0)
+	activeTab.panel:Hide()
 
-	for i = 1, panel.maxPages do
-		panel[i]:Hide()
+	activeTab.panel.tab.Text:SetTextColor(1, 0.82, 0)
+
+	if activeTab.panel_2 then
+		activeTab.panel.PrevPageButton:Hide()
+		activeTab.panel_2:Hide()
 	end
 
-	if panel.maxPages > 1 then
-		panel.PrevPageButton:Hide()
+	if activeTab.panel_3 then
+		activeTab.panel_3:Hide()
+	end
+
+	if activeTab.panel_4 then
+		activeTab.panel_4:Hide()
 	end
 
 	setActiveTab(tab)
@@ -631,26 +688,32 @@ ns.addCategory = function(name, text, subText, num)
 	offset = (offset + 24)
 
 	local tag = strlower(name)
-	local numPages = num or 1
-	local panel -- first page, the others are in panel[i]
-	for i = 1, numPages do
-		local pageName = i == 1 and name or name..i
-		local page = CreateOptionPanel(baseName..pageName, text, subText)
-		tinsert(panels, page)
-		ShestakUIOptionsPanel[strlower(pageName)] = page
-
-		-- Second page of general holds the media options
-		page.tag = pageName == "general2" and "media" or tag
-
-		panel = panel or page
-		panel[i] = page
-	end
-	panel.maxPages = numPages
+	local panel = CreateOptionPanel(baseName..name, text, subText)
+	panel[1] = panel
+	tinsert(panels, panel)
 
 	tab.panel = panel
 	panel.tab = tab
+	panel.tag = tag
+	ShestakUIOptionsPanel[tag] = panel
 
+	local numPages = num or 1
 	if numPages > 1 then
+		local name2 = name.."2"
+		local tag2 = strlower(name2)
+		local panel_2 = CreateOptionPanel(baseName..name2, text, subText)
+		panel[2] = panel_2
+		tinsert(panels, panel_2)
+
+		if name == "general" then
+			panel_2.tag = "media"
+		else
+			panel_2.tag = tag
+		end
+
+		ShestakUIOptionsPanel[tag2] = panel_2
+		tab.panel_2 = panel_2
+
 		local PrevPageButton = CreateFrame("Button", baseName..name.."PrevButton", ShestakUIOptionsPanel)
 		PrevPageButton:SetPoint("TOPRIGHT", -45, -44)
 		PrevPageButton:SetSize(28, 28)
@@ -668,13 +731,48 @@ ns.addCategory = function(name, text, subText, num)
 		NextPageButton:SetHighlightTexture("Interface\Buttons\UI-Common-MouseHilight")
 
 		panel.currentPage = 1
+		panel.maxPages = numPages
+		local function SetPage(prev)
+			panel.currentPage = panel.currentPage + (prev and - 1 or 1)
+			pageText:SetFormattedText(COLLECTION_PAGE_NUMBER, panel.currentPage, panel.maxPages)
+
+			for i = 1, numPages do
+				panel[i]:Hide()
+			end
+
+			if panel.currentPage == 1 then
+				PrevPageButton:Disable()
+				NextPageButton:Enable()
+				panel[1]:Show()
+			elseif panel.currentPage == 2 then
+				PrevPageButton:Enable()
+				if numPages > 2 then
+					NextPageButton:Enable()
+				else
+					NextPageButton:Disable()
+				end
+				panel[2]:Show()
+			elseif panel.currentPage == 3 then
+				PrevPageButton:Enable()
+				if numPages > 3 then
+					NextPageButton:Enable()
+				else
+					NextPageButton:Disable()
+				end
+				panel[3]:Show()
+			elseif panel.currentPage == 4 then
+				PrevPageButton:Enable()
+				NextPageButton:Disable()
+				panel[4]:Show()
+			end
+		end
 
 		PrevPageButton:SetScript("OnClick", function()
-			setPage(panel, panel.currentPage - 1)
+			SetPage(true)
 		end)
 
 		NextPageButton:SetScript("OnClick", function()
-			setPage(panel, panel.currentPage + 1)
+			SetPage(false)
 		end)
 
 		tinsert(ns.NextPrevButtons, PrevPageButton)
@@ -683,16 +781,68 @@ ns.addCategory = function(name, text, subText, num)
 		panel.PrevPageButton = PrevPageButton
 		panel.NextPageButton = NextPageButton
 
-		local function onPageMouseWheel(_, delta)
-			if delta > 0 and panel.currentPage > 1 then
-				PrevPageButton:Click()
-			elseif delta < 0 and panel.currentPage < numPages then
+		panel:SetScript("OnMouseWheel", function(_, delta)
+			if delta < 0 then
 				NextPageButton:Click()
 			end
-		end
+		end)
 
-		for i = 1, numPages do
-			panel[i]:SetScript("OnMouseWheel", onPageMouseWheel)
+		panel_2:SetScript("OnMouseWheel", function(_, delta)
+			if delta > 0 then
+				PrevPageButton:Click()
+			end
+		end)
+
+		if numPages > 2 then
+			local name3 = name.."3"
+			local tag3 = strlower(name3)
+			local panel_3 = CreateOptionPanel(baseName..name3, text, subText)
+			panel[3] = panel_3
+			tinsert(panels, panel_3)
+
+			tab.panel_3 = panel_3
+			panel_3.tag = tag
+			ShestakUIOptionsPanel[tag3] = panel_3
+
+			panel_2:SetScript("OnMouseWheel", function(_, delta)
+				if delta > 0 then
+					PrevPageButton:Click()
+				elseif delta < 0 then
+					NextPageButton:Click()
+				end
+			end)
+
+			panel_3:SetScript("OnMouseWheel", function(_, delta)
+				if delta > 0 then
+					PrevPageButton:Click()
+				end
+			end)
+
+			if numPages > 3 then
+				local name4 = name.."4"
+				local tag4 = strlower(name4)
+				local panel_4 = CreateOptionPanel(baseName..name4, text, subText)
+				panel[4] = panel_4
+				tinsert(panels, panel_4)
+
+				tab.panel_4 = panel_4
+				panel_4.tag = tag
+				ShestakUIOptionsPanel[tag4] = panel_4
+
+				panel_3:SetScript("OnMouseWheel", function(_, delta)
+					if delta > 0 then
+						PrevPageButton:Click()
+					elseif delta < 0 then
+						NextPageButton:Click()
+					end
+				end)
+
+				panel_4:SetScript("OnMouseWheel", function(_, delta)
+					if delta > 0 then
+						PrevPageButton:Click()
+					end
+				end)
+			end
 		end
 	end
 end
