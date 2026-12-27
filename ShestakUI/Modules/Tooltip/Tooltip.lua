@@ -310,12 +310,41 @@ local function GetUnitToken(tt)
 	end
 end
 
-local OnTooltipSetUnit = function(self)
+local tokenWatcher = CreateFrame("Frame")
+tokenWatcher:Hide()
+
+local OnTooltipSetUnit = function(self, data)
 	if self ~= GameTooltip or self:IsForbidden() then return end
 	local lines = self:NumLines()
 
 	local unit = GetUnitToken(self)
-	if not unit then return end
+	if not unit then
+		-- The game can build the tooltip of a unit under the cursor before that unit has a unit token
+		-- (no nameplate, "mouseover" not set yet). Blizzard's default gold would stay until the tooltip
+		-- refreshes, so wait for the token and style the tooltip as soon as it exists
+		tokenWatcher.data = data
+		tokenWatcher:Show()
+
+		-- Class is known without a token, reaction isn't
+		local guid = data and data.guid
+		if guid then
+			local line = _G["GameTooltipTextLeft1"]
+			local _, class = GetPlayerInfoByGUID(guid)
+			if canaccessvalue(class) then
+				local color = (CUSTOM_CLASS_COLORS or RAID_CLASS_COLORS)[class]
+				if color then
+					line:SetTextColor(color.r, color.g, color.b)
+				end
+			else
+				-- class token is secret (enemy players in battlegrounds), but C_ClassColor still provides the color
+				local color = C_ClassColor.GetClassColor(class)
+				if color then
+					line:SetText(color:WrapTextInColorCode(line:GetText()))
+				end
+			end
+		end
+		return
+	end
 
 	if not canaccessvalue(unit) then return end -- need?
 
@@ -444,6 +473,24 @@ local OnTooltipSetUnit = function(self)
 end
 
 TooltipDataProcessor.AddTooltipPostCall(Enum.TooltipDataType.Unit, OnTooltipSetUnit)
+
+local function CheckToken(self)
+	if not self:IsShown() then return end
+
+	-- Stop if the tooltip was hidden, cleared or rebuilt meanwhile
+	local isSame = self.data and GameTooltip:IsShown() and GameTooltip:GetPrimaryTooltipData() == self.data
+	if isSame and not GetUnitToken(GameTooltip) then return end
+
+	self:Hide()
+	if isSame then
+		OnTooltipSetUnit(GameTooltip, self.data)
+		GameTooltip:Show()
+	end
+	self.data = nil
+end
+tokenWatcher:RegisterEvent("UPDATE_MOUSEOVER_UNIT")
+tokenWatcher:SetScript("OnEvent", CheckToken)
+tokenWatcher:SetScript("OnUpdate", CheckToken)
 
 ----------------------------------------------------------------------------------------
 --	Hide tooltips in combat for action bars, pet bar and stance bar

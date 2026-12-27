@@ -83,9 +83,9 @@ local function SetChatStyle(frame)
 	_G[format("ChatFrame%sTab", id)].Middle:Kill()
 	_G[format("ChatFrame%sTab", id)].Right:Kill()
 
-	_G[format("ChatFrame%sTab", id)].ActiveLeft:Kill()
-	_G[format("ChatFrame%sTab", id)].ActiveMiddle:Kill()
-	_G[format("ChatFrame%sTab", id)].ActiveRight:Kill()
+	_G[format("ChatFrame%sTab", id)].ActiveLeft:SetTexture("")
+	_G[format("ChatFrame%sTab", id)].ActiveMiddle:SetTexture("")
+	_G[format("ChatFrame%sTab", id)].ActiveRight:SetTexture("")
 
 	_G[format("ChatFrame%sTab", id)].HighlightLeft:Kill()
 	_G[format("ChatFrame%sTab", id)].HighlightMiddle:Kill()
@@ -256,7 +256,12 @@ local function SetupChatPosAndFont()
 				ChatFrame2Tab:EnableMouse(false)
 				ChatFrame2Tab.Text:Hide()
 				ChatFrame2Tab:SetWidth(0.001)
-				ChatFrame2Tab.SetWidth = T.dummy
+				-- ChatFrame2Tab.SetWidth = T.dummy
+				hooksecurefunc(ChatFrame2Tab, "SetWidth", function(self, width)
+					if width ~= 0.001 then
+						self:SetWidth(0.001)
+					end
+				end)
 				FCF_DockUpdate()
 			end
 		end
@@ -302,6 +307,14 @@ local function SetupChatPosAndFont()
 			self.IsSkinned = true
 		end
 	end)
+
+	-- Reposition World refresh popup (Blizzard anchors it to the hidden chat button frame, which puts its minimize button off screen)
+	if ShardTransferImminentFrame and ShardTransferImminentMinimizeButton then
+		ShardTransferImminentFrame:ClearAllPoints()
+		ShardTransferImminentFrame:SetPoint(unpack(C.position.world_refresh))
+		ShardTransferImminentMinimizeButton:ClearAllPoints()
+		ShardTransferImminentMinimizeButton:SetPoint("TOPRIGHT", ShardTransferImminentFrame, "TOPLEFT", -3, 0)
+	end
 end
 
 -- Reposition 3 chat frame tab if it don't fit to 1

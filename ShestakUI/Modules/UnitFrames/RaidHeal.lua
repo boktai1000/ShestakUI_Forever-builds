@@ -34,8 +34,6 @@ local function Shared(self, unit)
 	-- Set our own colors
 	self.colors = T.oUF_colors
 
-	-- Register click
-	self:RegisterForClicks("AnyUp")
 	self:SetScript("OnEnter", T.UnitFrame_OnEnter)
 	self:SetScript("OnLeave", UnitFrame_OnLeave)
 

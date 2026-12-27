@@ -758,7 +758,7 @@ do
 		local header = Mixin(CreateFrame('Frame', name, UIParent, template), headerMixin)
 		header:SetRolesets('unitFrames')
 
-		header:SetAttribute('template', 'SecureUnitButtonTemplate, SecureHandlerStateTemplate, SecureHandlerEnterLeaveTemplate, PingableUnitFrameTemplate')
+		header:SetAttribute('template', 'oUF_SecureUnitButtonTemplate')
 
 		if(...) then
 			if(type(...) == 'table') then

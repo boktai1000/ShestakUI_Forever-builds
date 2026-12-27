@@ -1,11 +1,45 @@
 {
-  "version": "1.2.5-build.8",
-  "base": "561322fb4b1ce076aa9ef85082dbea6f92c21577",
+  "version": "1.2.5-build.9",
+  "base": "2c56d2c1746299aef7c7671991b8c886e9ca5f93",
   "seen": {
-    "main": "c63c340d6bdfa0fac763a90e9fb59680674c95fe"
+    "main": "2c56d2c1746299aef7c7671991b8c886e9ca5f93",
+    "29": "486001895d3d42698143083f7d78614458df293a",
+    "53": "eca068232ebd7a97841b0dc88f83f2fe4e739d89",
+    "73": "da343a74d4dd9f6b3dd0064296cbc61b429a6dbb",
+    "75": "e9c0d300d976d43fb69cd4a70e099a8dea053a66",
+    "87": "f0ab43a17f9ff61d7cfce08d2e7a3e2087f56d21",
+    "fix/raid-clicks-in-combat": "d0d75d6b9fd8b22dc5deebf203ff18eb2003c172",
+    "fix/target-auras-range": "62b63cba71fdf417ddd4d92d8e9af518fe8fc50e"
   },
-  "left_out": {
-    "main": "commits after 561322f: `ShestakUI/Core/Launch.lua` has a Lua error in line 216: ')' expected (to close '(' at line 212) near 'end'"
-  },
-  "included": {}
+  "left_out": {},
+  "included": {
+    "29": {
+      "commit": "486001895d3d42698143083f7d78614458df293a",
+      "title": "[Chat] RealLinks: don't replay Battle.net whispers, fix currency link color"
+    },
+    "53": {
+      "commit": "eca068232ebd7a97841b0dc88f83f2fe4e739d89",
+      "title": "[Chat] Fix wrong friend in restored whispers"
+    },
+    "73": {
+      "commit": "da343a74d4dd9f6b3dd0064296cbc61b429a6dbb",
+      "title": "[Tooltip] Fix unit names flashing in gold"
+    },
+    "75": {
+      "commit": "e9c0d300d976d43fb69cd4a70e099a8dea053a66",
+      "title": "[Chat] Fix World refresh popup position and skin"
+    },
+    "87": {
+      "commit": "f0ab43a17f9ff61d7cfce08d2e7a3e2087f56d21",
+      "title": "[ActionBars] Fix empty buttons staying visible"
+    },
+    "fix/raid-clicks-in-combat": {
+      "commit": "d0d75d6b9fd8b22dc5deebf203ff18eb2003c172",
+      "title": ""
+    },
+    "fix/target-auras-range": {
+      "commit": "62b63cba71fdf417ddd4d92d8e9af518fe8fc50e",
+      "title": ""
+    }
+  }
 }
