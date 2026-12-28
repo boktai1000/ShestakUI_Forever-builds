@@ -4,17 +4,17 @@
 
 **Unofficial.** Every build is checked for Lua syntax errors and missing files, but nobody has run it in game. If something breaks, compare with the [official release](https://github.com/Wetxius/ShestakUI_Forever/releases) before you report it to Wetxius.
 
-## Newest build: 1.2.5-build.11
+## Newest build: 1.2.5-build.12
 
-[**Download**](https://github.com/boktai1000/ShestakUI_Forever-builds/releases/download/1.2.5-build.11/ShestakUI_Forever-1.2.5-build.11.zip) · Dec 28, 2026, 02:04 UTC · [all builds](https://github.com/boktai1000/ShestakUI_Forever-builds/releases)
+[**Download**](https://github.com/boktai1000/ShestakUI_Forever-builds/releases/download/1.2.5-build.12/ShestakUI_Forever-1.2.5-build.12.zip) · Dec 28, 2026, 03:09 UTC · [all builds](https://github.com/boktai1000/ShestakUI_Forever-builds/releases)
 
 `main` at [2c56d2c](https://github.com/Wetxius/ShestakUI_Forever/commit/2c56d2c1746299aef7c7671991b8c886e9ca5f93) + 5 PRs + 4 branches
 
-**Changed since 1.2.5-build.10**
-- New: [fix/unskinned-windows](https://github.com/boktai1000/ShestakUI_Forever/tree/fix/unskinned-windows)
+**Changed since 1.2.5-build.11**
+- Updated: [fix/unskinned-windows](https://github.com/boktai1000/ShestakUI_Forever/tree/fix/unskinned-windows)
 
 **In this build**
-- [fix/unskinned-windows](https://github.com/boktai1000/ShestakUI_Forever/tree/fix/unskinned-windows) (`6e5684c`, no pull request)
+- [fix/unskinned-windows](https://github.com/boktai1000/ShestakUI_Forever/tree/fix/unskinned-windows) (`271073a`, no pull request)
 - [fix/merchant-buyback-altclick](https://github.com/boktai1000/ShestakUI_Forever/tree/fix/merchant-buyback-altclick) (`8655d4d`, no pull request)
 - [fix/target-auras-range](https://github.com/boktai1000/ShestakUI_Forever/tree/fix/target-auras-range) (`62b63cb`, no pull request)
 - [fix/raid-clicks-in-combat](https://github.com/boktai1000/ShestakUI_Forever/tree/fix/raid-clicks-in-combat) (`d0d75d6`, no pull request)
