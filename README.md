@@ -4,20 +4,19 @@
 
 **Unofficial.** Every build is checked for Lua syntax errors and missing files, but nobody has run it in game. If something breaks, compare with the [official release](https://github.com/Wetxius/ShestakUI_Forever/releases) before you report it to Wetxius.
 
-## Newest build: 1.2.5-build.16
+## Newest build: 1.2.5-build.17
 
-[**Download**](https://github.com/boktai1000/ShestakUI_Forever-builds/releases/download/1.2.5-build.16/ShestakUI_Forever-1.2.5-build.16.zip) · Dec 28, 2026, 06:46 UTC · [all builds](https://github.com/boktai1000/ShestakUI_Forever-builds/releases)
+[**Download**](https://github.com/boktai1000/ShestakUI_Forever-builds/releases/download/1.2.5-build.17/ShestakUI_Forever-1.2.5-build.17.zip) · Dec 28, 2026, 07:02 UTC · [all builds](https://github.com/boktai1000/ShestakUI_Forever-builds/releases)
 
 `main` at [2c56d2c](https://github.com/Wetxius/ShestakUI_Forever/commit/2c56d2c1746299aef7c7671991b8c886e9ca5f93) + 5 PRs + 7 branches
 
-**Changed since 1.2.5-build.15**
-- Updated: [skin/posty](https://github.com/boktai1000/ShestakUI_Forever/tree/skin/posty)
+**Changed since 1.2.5-build.16**
 - Updated: [skin/more-addons](https://github.com/boktai1000/ShestakUI_Forever/tree/skin/more-addons)
 
 **In this build**
 - [skin/capping-sides](https://github.com/boktai1000/ShestakUI_Forever/tree/skin/capping-sides) (`caf14df`, no pull request)
 - [skin/posty](https://github.com/boktai1000/ShestakUI_Forever/tree/skin/posty) (`f00696a`, no pull request)
-- [skin/more-addons](https://github.com/boktai1000/ShestakUI_Forever/tree/skin/more-addons) (`84a0980`, no pull request)
+- [skin/more-addons](https://github.com/boktai1000/ShestakUI_Forever/tree/skin/more-addons) (`e5bde00`, no pull request)
 - [fix/unskinned-windows](https://github.com/boktai1000/ShestakUI_Forever/tree/fix/unskinned-windows) (`fc600a6`, no pull request)
 - [fix/merchant-buyback-altclick](https://github.com/boktai1000/ShestakUI_Forever/tree/fix/merchant-buyback-altclick) (`8655d4d`, no pull request)
 - [fix/target-auras-range](https://github.com/boktai1000/ShestakUI_Forever/tree/fix/target-auras-range) (`62b63cb`, no pull request)

@@ -97,6 +97,15 @@ frame:SetScript("OnEvent", function()
 		end
 	end)
 
+	-- Check box in the trade window
+	TradeFrame:HookScript("OnShow", function()
+		local check = GargulAnnounceTradeDetails
+		if check and not check.isSkinned then
+			T.SkinCheckBox(check)
+			check.isSkinned = true
+		end
+	end)
+
 	-- Roll window
 	hooksecurefunc(Gargul.RollerUI, "draw", function(self)
 		local window = self.Window

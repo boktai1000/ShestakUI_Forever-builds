@@ -1,5 +1,5 @@
 {
-  "version": "1.2.5-build.16",
+  "version": "1.2.5-build.17",
   "base": "2c56d2c1746299aef7c7671991b8c886e9ca5f93",
   "seen": {
     "main": "2c56d2c1746299aef7c7671991b8c886e9ca5f93",
@@ -12,7 +12,7 @@
     "fix/target-auras-range": "62b63cba71fdf417ddd4d92d8e9af518fe8fc50e",
     "fix/merchant-buyback-altclick": "8655d4d19db79ff4378f074b28a900cfb103f138",
     "fix/unskinned-windows": "fc600a6dde6ecc1edce2192c6ec26a858fc644a4",
-    "skin/more-addons": "84a09807200078119f75939a412e16804bb05543",
+    "skin/more-addons": "e5bde00d73319da86464da92c855cbf45b83392e",
     "skin/posty": "f00696abc5d73779919345aa0b5df7e1691d7191",
     "skin/capping-sides": "caf14dff0dcc119fe7f22f61fd9ffda26df4dfe1"
   },
@@ -55,7 +55,7 @@
       "title": ""
     },
     "skin/more-addons": {
-      "commit": "84a09807200078119f75939a412e16804bb05543",
+      "commit": "e5bde00d73319da86464da92c855cbf45b83392e",
       "title": ""
     },
     "skin/posty": {
