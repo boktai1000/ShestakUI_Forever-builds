@@ -1,5 +1,5 @@
 {
-  "version": "1.2.5-build.20",
+  "version": "1.2.5-build.21",
   "base": "d2a48665a02df8162cee2bd80578a89d79fff23a",
   "seen": {
     "main": "d2a48665a02df8162cee2bd80578a89d79fff23a",
@@ -7,10 +7,11 @@
     "73": "da343a74d4dd9f6b3dd0064296cbc61b429a6dbb",
     "75": "e9c0d300d976d43fb69cd4a70e099a8dea053a66",
     "87": "f0ab43a17f9ff61d7cfce08d2e7a3e2087f56d21",
-    "100": "566465da2d50b71a2ee4cac8546a292d990ef54b",
+    "100": "1db32568cef65adc323c4b096af6ace42d79d403",
+    "101": "c1c6dfe91edbc4da747641ae04e349bfdd03a21d",
     "fix/target-auras-range": "62b63cba71fdf417ddd4d92d8e9af518fe8fc50e",
     "fix/merchant-buyback-altclick": "8655d4d19db79ff4378f074b28a900cfb103f138",
-    "fix/unskinned-windows": "9319b8a1908ee90a610c715a96ef759040d5dd4a",
+    "fix/unskinned-windows": "2cec54547d0af53ddc9f15701a45337f40941c35",
     "skin/more-addons": "e5bde00d73319da86464da92c855cbf45b83392e",
     "fix/chat-history-names": "f8ad2089db7a49b93485d4b685b066c9f97864e7"
   },
@@ -33,8 +34,12 @@
       "title": "[ActionBars] Fix empty buttons staying visible"
     },
     "100": {
-      "commit": "566465da2d50b71a2ee4cac8546a292d990ef54b",
+      "commit": "1db32568cef65adc323c4b096af6ace42d79d403",
       "title": "[Skins] Finish the character window"
+    },
+    "101": {
+      "commit": "c1c6dfe91edbc4da747641ae04e349bfdd03a21d",
+      "title": "[Skins] Skin raid info and addon auction tabs"
     },
     "fix/target-auras-range": {
       "commit": "62b63cba71fdf417ddd4d92d8e9af518fe8fc50e",
@@ -45,7 +50,7 @@
       "title": ""
     },
     "fix/unskinned-windows": {
-      "commit": "9319b8a1908ee90a610c715a96ef759040d5dd4a",
+      "commit": "2cec54547d0af53ddc9f15701a45337f40941c35",
       "title": ""
     },
     "skin/more-addons": {
