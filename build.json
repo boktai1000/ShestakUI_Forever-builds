@@ -1,5 +1,5 @@
 {
-  "version": "1.2.5-build.13",
+  "version": "1.2.5-build.14",
   "base": "2c56d2c1746299aef7c7671991b8c886e9ca5f93",
   "seen": {
     "main": "2c56d2c1746299aef7c7671991b8c886e9ca5f93",
@@ -11,7 +11,8 @@
     "fix/raid-clicks-in-combat": "d0d75d6b9fd8b22dc5deebf203ff18eb2003c172",
     "fix/target-auras-range": "62b63cba71fdf417ddd4d92d8e9af518fe8fc50e",
     "fix/merchant-buyback-altclick": "8655d4d19db79ff4378f074b28a900cfb103f138",
-    "fix/unskinned-windows": "fc600a6dde6ecc1edce2192c6ec26a858fc644a4"
+    "fix/unskinned-windows": "fc600a6dde6ecc1edce2192c6ec26a858fc644a4",
+    "skin/more-addons": "6d70f14ce4ec4e228f0b980d4065f0c50d160c8f"
   },
   "left_out": {},
   "included": {
@@ -49,6 +50,10 @@
     },
     "fix/unskinned-windows": {
       "commit": "fc600a6dde6ecc1edce2192c6ec26a858fc644a4",
+      "title": ""
+    },
+    "skin/more-addons": {
+      "commit": "6d70f14ce4ec4e228f0b980d4065f0c50d160c8f",
       "title": ""
     }
   }

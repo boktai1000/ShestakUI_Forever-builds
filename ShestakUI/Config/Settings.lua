@@ -60,6 +60,7 @@ C["skins"] = {
 	["minimap_buttons_mouseover"] = true,		-- Addons icons on mouseover
 	-- Addons
 	["ace3"] = false,							-- Ace3 options elements skin
+	["allthethings"] = false,					-- AllTheThings skin
 	["assistedcombat"] = false,					-- Simple Assisted Combat Icon skin
 	["atlasloot"] = false,						-- AtlasLoot skin
 	["bigwigs"] = false,						-- BigWigs skin
@@ -69,17 +70,24 @@ C["skins"] = {
 	["details"] = false,						-- Details skin
 	["dominos"] = false,						-- Dominos skin
 	["flyout_button"] = false,					-- FlyoutButtonCustom skin
+	["forever_appearance_browser"] = false,		-- Forever Appearance Browser skin
+	["gargul"] = false,							-- Gargul skin
+	["global_ignore_list"] = false,				-- Global Ignore List skin
 	["macro_toolkit"] = false,					-- Macro Toolkit skin
+	["mount_journal_enhanced"] = false,			-- Mount Journal Enhanced skin
 	["my_role_play"] = false,					-- MyRolePlay skin
 	["naowh_forever"] = false,					-- NaowhForever skin
 	["opie"] = false,							-- OPie skin
 	["plater"] = false,							-- Plater skin
 	["postal"] = false,							-- Postal skin
+	["questie"] = false,						-- Questie skin
 	["rarescanner"] = false,					-- RareScanner skin
 	["rematch"] = false,						-- Rematch skin
+	["simple_addon_manager"] = false,			-- Simple Addon Manager skin
 	["skada"] = false,							-- Skada skin
 	["vanaskos"] = false,						-- VanasKoS skin
 	["weak_auras"] = false,						-- WeakAuras skin
+	["zmap"] = false,							-- Zmap skin
 }
 
 ----------------------------------------------------------------------------------------

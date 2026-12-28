@@ -4,16 +4,17 @@
 
 **Unofficial.** Every build is checked for Lua syntax errors and missing files, but nobody has run it in game. If something breaks, compare with the [official release](https://github.com/Wetxius/ShestakUI_Forever/releases) before you report it to Wetxius.
 
-## Newest build: 1.2.5-build.13
+## Newest build: 1.2.5-build.14
 
-[**Download**](https://github.com/boktai1000/ShestakUI_Forever-builds/releases/download/1.2.5-build.13/ShestakUI_Forever-1.2.5-build.13.zip) · Dec 28, 2026, 03:57 UTC · [all builds](https://github.com/boktai1000/ShestakUI_Forever-builds/releases)
+[**Download**](https://github.com/boktai1000/ShestakUI_Forever-builds/releases/download/1.2.5-build.14/ShestakUI_Forever-1.2.5-build.14.zip) · Dec 28, 2026, 04:22 UTC · [all builds](https://github.com/boktai1000/ShestakUI_Forever-builds/releases)
 
-`main` at [2c56d2c](https://github.com/Wetxius/ShestakUI_Forever/commit/2c56d2c1746299aef7c7671991b8c886e9ca5f93) + 5 PRs + 4 branches
+`main` at [2c56d2c](https://github.com/Wetxius/ShestakUI_Forever/commit/2c56d2c1746299aef7c7671991b8c886e9ca5f93) + 5 PRs + 5 branches
 
-**Changed since 1.2.5-build.12**
-- Updated: [fix/unskinned-windows](https://github.com/boktai1000/ShestakUI_Forever/tree/fix/unskinned-windows)
+**Changed since 1.2.5-build.13**
+- New: [skin/more-addons](https://github.com/boktai1000/ShestakUI_Forever/tree/skin/more-addons)
 
 **In this build**
+- [skin/more-addons](https://github.com/boktai1000/ShestakUI_Forever/tree/skin/more-addons) (`6d70f14`, no pull request)
 - [fix/unskinned-windows](https://github.com/boktai1000/ShestakUI_Forever/tree/fix/unskinned-windows) (`fc600a6`, no pull request)
 - [fix/merchant-buyback-altclick](https://github.com/boktai1000/ShestakUI_Forever/tree/fix/merchant-buyback-altclick) (`8655d4d`, no pull request)
 - [fix/target-auras-range](https://github.com/boktai1000/ShestakUI_Forever/tree/fix/target-auras-range) (`62b63cb`, no pull request)

@@ -188,6 +188,7 @@
 
 	<Include file="Modules\Skins\Blizzard\!LoadFrames.xml"/>
 	<Script file="Modules\Skins\Ace3.lua"/>
+	<Script file="Modules\Skins\AllTheThings.lua"/>
 	<Script file="Modules\Skins\AssistedCombat.lua"/>
 	<Script file="Modules\Skins\AtlasLoot.lua"/>
 	<Script file="Modules\Skins\Aurora.lua"/>
@@ -199,17 +200,24 @@
 	<Script file="Modules\Skins\Details.lua"/>
 	<Script file="Modules\Skins\Dominos.lua"/>
 	<Script file="Modules\Skins\FlyoutButtonCustom.lua"/>
+	<Script file="Modules\Skins\ForeverAppearanceBrowser.lua"/>
+	<Script file="Modules\Skins\Gargul.lua"/>
+	<Script file="Modules\Skins\GlobalIgnoreList.lua"/>
 	<Script file="Modules\Skins\MacroToolkit.lua"/>
+	<Script file="Modules\Skins\MountJournalEnhanced.lua"/>
 	<Script file="Modules\Skins\MyRolePlay.lua"/>
 	<Script file="Modules\Skins\NaowhForever.lua"/>
 	<Script file="Modules\Skins\OPie.lua"/>
 	<Script file="Modules\Skins\Plater.lua"/>
 	<Script file="Modules\Skins\Postal.lua"/>
+	<Script file="Modules\Skins\Questie.lua"/>
 	<Script file="Modules\Skins\RareScanner.lua"/>
 	<Script file="Modules\Skins\Rematch.lua"/>
+	<Script file="Modules\Skins\SimpleAddonManager.lua"/>
 	<Script file="Modules\Skins\Skada.lua"/>
 	<Script file="Modules\Skins\VanasKoS.lua"/>
 	<Script file="Modules\Skins\WeakAuras.lua"/>
+	<Script file="Modules\Skins\Zmap.lua"/>
 
 	<Script file="Modules\Tooltip\Tooltip.lua"/>
 	<Script file="Modules\Tooltip\HyperLink.lua"/>

@@ -1463,6 +1463,7 @@ do
 	ace3:SetPoint("TOPLEFT", subheader, "BOTTOMLEFT", 0, -8)
 
 	local skinTable = {
+		{"allthethings"},
 		{"assistedcombat"},
 		{"atlasloot"},
 		{"bigwigs"},
@@ -1472,17 +1473,24 @@ do
 		{"details"},
 		{"dominos"},
 		{"flyout_button"},
+		{"forever_appearance_browser"},
+		{"gargul"},
+		{"global_ignore_list"},
 		{"macro_toolkit"},
+		{"mount_journal_enhanced"},
 		{"my_role_play"},
 		{"naowh_forever"},
 		{"opie"},
 		{"plater"},
 		{"postal"},
+		{"questie"},
 		{"rarescanner"},
 		{"rematch"},
+		{"simple_addon_manager"},
 		{"skada"},
 		{"vanaskos"},
 		{"weak_auras"},
+		{"zmap"},
 	}
 
 	local last
