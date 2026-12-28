@@ -4,7 +4,7 @@ local T, C, L = unpack(ShestakUI)
 --	Alt+Click to buy a stack
 ----------------------------------------------------------------------------------------
 hooksecurefunc("MerchantItemButton_OnModifiedClick", function(self)
-	if IsAltKeyDown() then
+	if IsAltKeyDown() and MerchantFrame.selectedTab == 1 then
 		local id = self:GetID()
 		local itemLink = GetMerchantItemLink(id)
 		if not itemLink then return end

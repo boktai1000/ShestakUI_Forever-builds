@@ -1,5 +1,5 @@
 {
-  "version": "1.2.5-build.9",
+  "version": "1.2.5-build.10",
   "base": "2c56d2c1746299aef7c7671991b8c886e9ca5f93",
   "seen": {
     "main": "2c56d2c1746299aef7c7671991b8c886e9ca5f93",
@@ -9,7 +9,8 @@
     "75": "e9c0d300d976d43fb69cd4a70e099a8dea053a66",
     "87": "f0ab43a17f9ff61d7cfce08d2e7a3e2087f56d21",
     "fix/raid-clicks-in-combat": "d0d75d6b9fd8b22dc5deebf203ff18eb2003c172",
-    "fix/target-auras-range": "62b63cba71fdf417ddd4d92d8e9af518fe8fc50e"
+    "fix/target-auras-range": "62b63cba71fdf417ddd4d92d8e9af518fe8fc50e",
+    "fix/merchant-buyback-altclick": "8655d4d19db79ff4378f074b28a900cfb103f138"
   },
   "left_out": {},
   "included": {
@@ -39,6 +40,10 @@
     },
     "fix/target-auras-range": {
       "commit": "62b63cba71fdf417ddd4d92d8e9af518fe8fc50e",
+      "title": ""
+    },
+    "fix/merchant-buyback-altclick": {
+      "commit": "8655d4d19db79ff4378f074b28a900cfb103f138",
       "title": ""
     }
   }
