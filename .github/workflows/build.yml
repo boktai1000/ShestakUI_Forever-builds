@@ -23,7 +23,7 @@ env:
   SKIP: ''
   # What goes in without an open pull request: numbers of closed ones, and names of branches in
   # FORK. Open pull requests can be listed too: then they stay in when they are closed.
-  ALSO: 29 53 73 75 87 fix/raid-clicks-in-combat fix/target-auras-range fix/merchant-buyback-altclick fix/unskinned-windows skin/more-addons skin/posty skin/capping-sides
+  ALSO: 29 73 75 87 fix/raid-clicks-in-combat fix/target-auras-range fix/merchant-buyback-altclick fix/unskinned-windows skin/more-addons skin/posty skin/capping-sides fix/chat-history-names
   FORK: boktai1000/ShestakUI_Forever
   # ==================================================================================
 
