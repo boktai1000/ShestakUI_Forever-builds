@@ -16,9 +16,15 @@ frame:SetScript("OnEvent", function()
 		panel:SetBackdropColor(r, g, b, a)
 	end
 
-	local canvas
+	local canvas, questList
 	local function SkinChild(child)
 		local parent = child:GetParent()
+		if parent == ZmapFrame.questsPanel and child:DoesClipChildren() then
+			questList = child:GetChildren()
+		elseif child.fold and child.fold:IsObjectType("Texture") then
+			T.SkinExpandTexture(child.fold)
+		end
+
 		local edge = child.backdropInfo and child.backdropInfo.edgeFile
 		if child == canvas then -- the icons on the map
 			return true
@@ -59,8 +65,8 @@ frame:SetScript("OnEvent", function()
 
 	-- Everything is created when it's needed, the panels of the map have no names
 	local queued
-	hooksecurefunc("CreateFrame", function(_, name, _, template)
-		if template ~= "BackdropTemplate" or queued then return end
+	hooksecurefunc("CreateFrame", function(_, name, parent, template)
+		if queued or template ~= "BackdropTemplate" and (not questList or parent ~= questList) then return end
 		if name and skins[name] or ZmapFrame and ZmapFrame:IsShown() then
 			queued = true
 			C_Timer.After(0, function()

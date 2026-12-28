@@ -135,6 +135,12 @@ frame:SetScript("OnEvent", function()
 
 	SkinResult(Picker, "Create", SkinDropDown)
 
+	SkinResult(QuestieLoader:ImportModule("JourneyIcon"), "Create", function(_, row)
+		if row.Toggle then -- row of a list
+			T.SkinExpandTexture(row.Toggle)
+		end
+	end)
+
 	local function SkinPageTab(tab)
 		if tab.backdrop then return end
 		tab.Left:SetAlpha(0)
