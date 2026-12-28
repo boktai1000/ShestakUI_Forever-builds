@@ -47,8 +47,8 @@
 	<Script file="Modules\TotemBar.lua"/>
 	<Script file="Modules\Trinkets.lua"/>
 
-	<!-- Party/Raid Template: the clicks have to be set here, RegisterForClicks is blocked in combat -->
-	<Button name="oUF_SecureUnitButtonTemplate" inherits="SecureUnitButtonTemplate, SecureHandlerStateTemplate, SecureHandlerEnterLeaveTemplate, PingableUnitFrameTemplate" registerForClicks="AnyUp" virtual="true"/>
+	<!-- Party|Raid Template to allow right-click in combat -->
+	<Button name="oUF_ClickTemplate" inherits="SecureUnitButtonTemplate, SecureHandlerStateTemplate, SecureHandlerEnterLeaveTemplate, PingableUnitFrameTemplate" registerForClicks="AnyUp" virtual="true"/>
 
 	<!-- MT/MTT/MTTT Template -->
 	<Button name="oUF_MainTank" inherits="SecureUnitButtonTemplate" registerForClicks="AnyUp" virtual="true">
