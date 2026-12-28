@@ -23,6 +23,15 @@ frame:SetScript("OnEvent", function()
 			questList = child:GetChildren()
 		elseif child.fold and child.fold:IsObjectType("Texture") then
 			T.SkinExpandTexture(child.fold)
+		elseif child.check and child.check.box then -- quest, the box is below the symbol of its zone
+			local check = child.check
+			check:CreateBackdrop("Overlay")
+			check.backdrop:ClearAllPoints()
+			check.backdrop:SetPoint("TOPLEFT", 6, -3)
+			check.backdrop:SetSize(13, 13)
+			check.box:SetTexture(nil)
+			check.mark:SetColorTexture(1, 0.82, 0, 0.8)
+			check.mark:SetInside(check.backdrop)
 		end
 
 		local edge = child.backdropInfo and child.backdropInfo.edgeFile
