@@ -1,18 +1,17 @@
 {
-  "version": "1.2.5-build.19",
-  "base": "6e69e07aef60abeea85e09b5e7ddc421b84d67b3",
+  "version": "1.2.5-build.20",
+  "base": "d2a48665a02df8162cee2bd80578a89d79fff23a",
   "seen": {
-    "main": "6e69e07aef60abeea85e09b5e7ddc421b84d67b3",
+    "main": "d2a48665a02df8162cee2bd80578a89d79fff23a",
     "29": "486001895d3d42698143083f7d78614458df293a",
     "73": "da343a74d4dd9f6b3dd0064296cbc61b429a6dbb",
     "75": "e9c0d300d976d43fb69cd4a70e099a8dea053a66",
     "87": "f0ab43a17f9ff61d7cfce08d2e7a3e2087f56d21",
+    "100": "566465da2d50b71a2ee4cac8546a292d990ef54b",
     "fix/target-auras-range": "62b63cba71fdf417ddd4d92d8e9af518fe8fc50e",
     "fix/merchant-buyback-altclick": "8655d4d19db79ff4378f074b28a900cfb103f138",
-    "fix/unskinned-windows": "fc600a6dde6ecc1edce2192c6ec26a858fc644a4",
+    "fix/unskinned-windows": "9319b8a1908ee90a610c715a96ef759040d5dd4a",
     "skin/more-addons": "e5bde00d73319da86464da92c855cbf45b83392e",
-    "skin/posty": "f00696abc5d73779919345aa0b5df7e1691d7191",
-    "skin/capping-sides": "caf14dff0dcc119fe7f22f61fd9ffda26df4dfe1",
     "fix/chat-history-names": "f8ad2089db7a49b93485d4b685b066c9f97864e7"
   },
   "left_out": {},
@@ -33,6 +32,10 @@
       "commit": "f0ab43a17f9ff61d7cfce08d2e7a3e2087f56d21",
       "title": "[ActionBars] Fix empty buttons staying visible"
     },
+    "100": {
+      "commit": "566465da2d50b71a2ee4cac8546a292d990ef54b",
+      "title": "[Skins] Finish the character window"
+    },
     "fix/target-auras-range": {
       "commit": "62b63cba71fdf417ddd4d92d8e9af518fe8fc50e",
       "title": ""
@@ -42,19 +45,11 @@
       "title": ""
     },
     "fix/unskinned-windows": {
-      "commit": "fc600a6dde6ecc1edce2192c6ec26a858fc644a4",
+      "commit": "9319b8a1908ee90a610c715a96ef759040d5dd4a",
       "title": ""
     },
     "skin/more-addons": {
       "commit": "e5bde00d73319da86464da92c855cbf45b83392e",
-      "title": ""
-    },
-    "skin/posty": {
-      "commit": "f00696abc5d73779919345aa0b5df7e1691d7191",
-      "title": ""
-    },
-    "skin/capping-sides": {
-      "commit": "caf14dff0dcc119fe7f22f61fd9ffda26df4dfe1",
       "title": ""
     },
     "fix/chat-history-names": {
