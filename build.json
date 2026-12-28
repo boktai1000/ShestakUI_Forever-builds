@@ -1,10 +1,9 @@
 {
-  "version": "1.2.5-build.17",
-  "base": "2c56d2c1746299aef7c7671991b8c886e9ca5f93",
+  "version": "1.2.5-build.18",
+  "base": "17bb83bd9e024c9cb0fea1d77edc3dbfacea29bb",
   "seen": {
-    "main": "2c56d2c1746299aef7c7671991b8c886e9ca5f93",
+    "main": "17bb83bd9e024c9cb0fea1d77edc3dbfacea29bb",
     "29": "486001895d3d42698143083f7d78614458df293a",
-    "53": "eca068232ebd7a97841b0dc88f83f2fe4e739d89",
     "73": "da343a74d4dd9f6b3dd0064296cbc61b429a6dbb",
     "75": "e9c0d300d976d43fb69cd4a70e099a8dea053a66",
     "87": "f0ab43a17f9ff61d7cfce08d2e7a3e2087f56d21",
@@ -14,17 +13,14 @@
     "fix/unskinned-windows": "fc600a6dde6ecc1edce2192c6ec26a858fc644a4",
     "skin/more-addons": "e5bde00d73319da86464da92c855cbf45b83392e",
     "skin/posty": "f00696abc5d73779919345aa0b5df7e1691d7191",
-    "skin/capping-sides": "caf14dff0dcc119fe7f22f61fd9ffda26df4dfe1"
+    "skin/capping-sides": "caf14dff0dcc119fe7f22f61fd9ffda26df4dfe1",
+    "fix/chat-history-names": "f8ad2089db7a49b93485d4b685b066c9f97864e7"
   },
   "left_out": {},
   "included": {
     "29": {
       "commit": "486001895d3d42698143083f7d78614458df293a",
       "title": "[Chat] RealLinks: don't replay Battle.net whispers, fix currency link color"
-    },
-    "53": {
-      "commit": "eca068232ebd7a97841b0dc88f83f2fe4e739d89",
-      "title": "[Chat] Fix wrong friend in restored whispers"
     },
     "73": {
       "commit": "da343a74d4dd9f6b3dd0064296cbc61b429a6dbb",
@@ -64,6 +60,10 @@
     },
     "skin/capping-sides": {
       "commit": "caf14dff0dcc119fe7f22f61fd9ffda26df4dfe1",
+      "title": ""
+    },
+    "fix/chat-history-names": {
+      "commit": "f8ad2089db7a49b93485d4b685b066c9f97864e7",
       "title": ""
     }
   }
