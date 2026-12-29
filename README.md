@@ -4,19 +4,17 @@
 
 **Unofficial.** Every build is checked for Lua syntax errors and missing files, but nobody has run it in game. If something breaks, compare with the [official release](https://github.com/Wetxius/ShestakUI_Forever/releases) before you report it to Wetxius.
 
-## Newest build: 1.2.5-build.21
+## Newest build: 1.2.5-build.22
 
-[**Download**](https://github.com/boktai1000/ShestakUI_Forever-builds/releases/download/1.2.5-build.21/ShestakUI_Forever-1.2.5-build.21.zip) · Dec 28, 2026, 19:41 UTC · [all builds](https://github.com/boktai1000/ShestakUI_Forever-builds/releases)
+[**Download**](https://github.com/boktai1000/ShestakUI_Forever-builds/releases/download/1.2.5-build.22/ShestakUI_Forever-1.2.5-build.22.zip) · Dec 29, 2026, 00:51 UTC · [all builds](https://github.com/boktai1000/ShestakUI_Forever-builds/releases)
 
 `main` at [d2a4866](https://github.com/Wetxius/ShestakUI_Forever/commit/d2a48665a02df8162cee2bd80578a89d79fff23a) + 6 PRs + 5 branches
 
-**Changed since 1.2.5-build.20**
-- Updated: [fix/unskinned-windows](https://github.com/boktai1000/ShestakUI_Forever/tree/fix/unskinned-windows)
-- New: [#101](https://github.com/Wetxius/ShestakUI_Forever/pull/101) [Skins] Skin raid info and addon auction tabs
-- Updated: [#100](https://github.com/Wetxius/ShestakUI_Forever/pull/100) [Skins] Finish the character window
+**Changed since 1.2.5-build.21**
+- Updated: [fix/chat-history-names](https://github.com/boktai1000/ShestakUI_Forever/tree/fix/chat-history-names)
 
 **In this build**
-- [fix/chat-history-names](https://github.com/boktai1000/ShestakUI_Forever/tree/fix/chat-history-names) (`f8ad208`, no pull request)
+- [fix/chat-history-names](https://github.com/boktai1000/ShestakUI_Forever/tree/fix/chat-history-names) (`c677b03`, no pull request)
 - [skin/more-addons](https://github.com/boktai1000/ShestakUI_Forever/tree/skin/more-addons) (`e5bde00`, no pull request)
 - [fix/unskinned-windows](https://github.com/boktai1000/ShestakUI_Forever/tree/fix/unskinned-windows) (`2cec545`, no pull request)
 - [fix/merchant-buyback-altclick](https://github.com/boktai1000/ShestakUI_Forever/tree/fix/merchant-buyback-altclick) (`8655d4d`, no pull request)
