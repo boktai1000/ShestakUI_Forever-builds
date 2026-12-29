@@ -94,5 +94,12 @@ frame:SetScript("OnEvent", function()
 				SkinRows(scrollFrame)
 			end)
 		end
+
+		-- The category list can be measured before it has its width, then it starts in the middle of the window
+		hooksecurefunc(SAM, "SetCategoryVisibility", function(_, show)
+			if show then
+				categories.ScrollFrame.scrollChild:SetWidth(categories.ScrollFrame:GetWidth())
+			end
+		end)
 	end)
 end)

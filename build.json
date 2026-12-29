@@ -1,19 +1,16 @@
 {
-  "version": "1.2.5-build.23",
-  "base": "d2a48665a02df8162cee2bd80578a89d79fff23a",
+  "version": "1.2.5-build.24",
+  "base": "681e2fdf13659a2e89e394489707a9a07f69659c",
   "seen": {
-    "main": "d2a48665a02df8162cee2bd80578a89d79fff23a",
+    "main": "681e2fdf13659a2e89e394489707a9a07f69659c",
     "29": "486001895d3d42698143083f7d78614458df293a",
     "73": "da343a74d4dd9f6b3dd0064296cbc61b429a6dbb",
     "75": "e9c0d300d976d43fb69cd4a70e099a8dea053a66",
     "87": "f0ab43a17f9ff61d7cfce08d2e7a3e2087f56d21",
-    "100": "1db32568cef65adc323c4b096af6ace42d79d403",
-    "101": "c1c6dfe91edbc4da747641ae04e349bfdd03a21d",
-    "102": "ec6b65b074e48ad0b1bc451aed511960ceb284c8",
     "fix/target-auras-range": "62b63cba71fdf417ddd4d92d8e9af518fe8fc50e",
     "fix/merchant-buyback-altclick": "8655d4d19db79ff4378f074b28a900cfb103f138",
     "fix/unskinned-windows": "2cec54547d0af53ddc9f15701a45337f40941c35",
-    "skin/more-addons": "e5bde00d73319da86464da92c855cbf45b83392e",
+    "skin/more-addons": "215a31576d4c497e4c43d90de6170283c84a87a2",
     "fix/chat-history-names": "c677b03c5193cd8825f9c2a2f110974e92436caa"
   },
   "left_out": {},
@@ -34,18 +31,6 @@
       "commit": "f0ab43a17f9ff61d7cfce08d2e7a3e2087f56d21",
       "title": "[ActionBars] Fix empty buttons staying visible"
     },
-    "100": {
-      "commit": "1db32568cef65adc323c4b096af6ace42d79d403",
-      "title": "[Skins] Finish the character window"
-    },
-    "101": {
-      "commit": "c1c6dfe91edbc4da747641ae04e349bfdd03a21d",
-      "title": "[Skins] Skin raid info and addon auction tabs"
-    },
-    "102": {
-      "commit": "ec6b65b074e48ad0b1bc451aed511960ceb284c8",
-      "title": "[Skins] Add skin for Mount Journal Enhanced"
-    },
     "fix/target-auras-range": {
       "commit": "62b63cba71fdf417ddd4d92d8e9af518fe8fc50e",
       "title": ""
@@ -59,7 +44,7 @@
       "title": ""
     },
     "skin/more-addons": {
-      "commit": "e5bde00d73319da86464da92c855cbf45b83392e",
+      "commit": "215a31576d4c497e4c43d90de6170283c84a87a2",
       "title": ""
     },
     "fix/chat-history-names": {
