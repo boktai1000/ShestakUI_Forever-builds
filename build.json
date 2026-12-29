@@ -1,8 +1,8 @@
 {
-  "version": "1.2.5-build.24",
-  "base": "681e2fdf13659a2e89e394489707a9a07f69659c",
+  "version": "1.2.5-build.25",
+  "base": "d6e56201453eecb976b3961979b168ff1da6a9a4",
   "seen": {
-    "main": "681e2fdf13659a2e89e394489707a9a07f69659c",
+    "main": "d6e56201453eecb976b3961979b168ff1da6a9a4",
     "29": "486001895d3d42698143083f7d78614458df293a",
     "73": "da343a74d4dd9f6b3dd0064296cbc61b429a6dbb",
     "75": "e9c0d300d976d43fb69cd4a70e099a8dea053a66",
@@ -10,8 +10,7 @@
     "fix/target-auras-range": "62b63cba71fdf417ddd4d92d8e9af518fe8fc50e",
     "fix/merchant-buyback-altclick": "8655d4d19db79ff4378f074b28a900cfb103f138",
     "fix/unskinned-windows": "2cec54547d0af53ddc9f15701a45337f40941c35",
-    "skin/more-addons": "215a31576d4c497e4c43d90de6170283c84a87a2",
-    "fix/chat-history-names": "c677b03c5193cd8825f9c2a2f110974e92436caa"
+    "skin/more-addons": "215a31576d4c497e4c43d90de6170283c84a87a2"
   },
   "left_out": {},
   "included": {
@@ -45,10 +44,6 @@
     },
     "skin/more-addons": {
       "commit": "215a31576d4c497e4c43d90de6170283c84a87a2",
-      "title": ""
-    },
-    "fix/chat-history-names": {
-      "commit": "c677b03c5193cd8825f9c2a2f110974e92436caa",
       "title": ""
     }
   }
