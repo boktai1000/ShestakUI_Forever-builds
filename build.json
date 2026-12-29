@@ -1,5 +1,5 @@
 {
-  "version": "1.2.5-build.22",
+  "version": "1.2.5-build.23",
   "base": "d2a48665a02df8162cee2bd80578a89d79fff23a",
   "seen": {
     "main": "d2a48665a02df8162cee2bd80578a89d79fff23a",
@@ -9,6 +9,7 @@
     "87": "f0ab43a17f9ff61d7cfce08d2e7a3e2087f56d21",
     "100": "1db32568cef65adc323c4b096af6ace42d79d403",
     "101": "c1c6dfe91edbc4da747641ae04e349bfdd03a21d",
+    "102": "ec6b65b074e48ad0b1bc451aed511960ceb284c8",
     "fix/target-auras-range": "62b63cba71fdf417ddd4d92d8e9af518fe8fc50e",
     "fix/merchant-buyback-altclick": "8655d4d19db79ff4378f074b28a900cfb103f138",
     "fix/unskinned-windows": "2cec54547d0af53ddc9f15701a45337f40941c35",
@@ -40,6 +41,10 @@
     "101": {
       "commit": "c1c6dfe91edbc4da747641ae04e349bfdd03a21d",
       "title": "[Skins] Skin raid info and addon auction tabs"
+    },
+    "102": {
+      "commit": "ec6b65b074e48ad0b1bc451aed511960ceb284c8",
+      "title": "[Skins] Add skin for Mount Journal Enhanced"
     },
     "fix/target-auras-range": {
       "commit": "62b63cba71fdf417ddd4d92d8e9af518fe8fc50e",
