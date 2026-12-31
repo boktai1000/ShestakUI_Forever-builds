@@ -4,17 +4,11 @@
 
 **Unofficial.** Every build is checked for Lua syntax errors and missing files, but nobody has run it in game. If something breaks, compare with the [official release](https://github.com/Wetxius/ShestakUI_Forever/releases) before you report it to Wetxius.
 
-## Newest build: 1.2.6-build.30
+## Newest build: 1.2.6-build.31
 
-[**Download**](https://github.com/boktai1000/ShestakUI_Forever-builds/releases/download/1.2.6-build.30/ShestakUI_Forever-1.2.6-build.30.zip) · Dec 31, 2026, 14:16 UTC · [all builds](https://github.com/boktai1000/ShestakUI_Forever-builds/releases)
+[**Download**](https://github.com/boktai1000/ShestakUI_Forever-builds/releases/download/1.2.6-build.31/ShestakUI_Forever-1.2.6-build.31.zip) · Dec 31, 2026, 16:42 UTC · [all builds](https://github.com/boktai1000/ShestakUI_Forever-builds/releases)
 
 `main` at [411dcf2](https://github.com/Wetxius/ShestakUI_Forever/commit/411dcf208c24ce82568911b4e97c45d0fdc22a64) + 4 PRs + 5 branches
-
-**Changed since 1.2.6-build.29**
-- Merged into main: [#107](https://github.com/Wetxius/ShestakUI_Forever/pull/107) [ActionBars] Keep right bars at normal scale
-- Merged into main: [#108](https://github.com/Wetxius/ShestakUI_Forever/pull/108) [UnitFrames] Restore frames after /testui
-- `main`: 411dcf2 [ActionBars] Keep right bars at normal scale (#107)
-- `main`: acc0637 [UnitFrames] Restore frames after /testui (#108)
 
 **In this build**
 - [fix/arena-frames-right-bars](https://github.com/boktai1000/ShestakUI_Forever/tree/fix/arena-frames-right-bars) (`504e3e5`, no pull request)
@@ -26,8 +20,6 @@
 - [#75](https://github.com/Wetxius/ShestakUI_Forever/pull/75) [Chat] Fix World refresh popup position and skin (`e9c0d30`, closed)
 - [#73](https://github.com/Wetxius/ShestakUI_Forever/pull/73) [Tooltip] Fix unit names flashing in gold (`da343a7`, closed)
 - [#29](https://github.com/Wetxius/ShestakUI_Forever/pull/29) [Chat] RealLinks: don't replay Battle.net whispers, fix currency link color (`4860018`, closed)
-
-Note: already merged into main, can be removed from the ALSO setting: [#107](https://github.com/Wetxius/ShestakUI_Forever/pull/107), [#108](https://github.com/Wetxius/ShestakUI_Forever/pull/108).
 
 ## Install and update
 
