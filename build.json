@@ -1,5 +1,5 @@
 {
-  "version": "1.2.6-build.31",
+  "version": "1.2.6-build.32",
   "base": "411dcf208c24ce82568911b4e97c45d0fdc22a64",
   "seen": {
     "main": "411dcf208c24ce82568911b4e97c45d0fdc22a64",
@@ -7,6 +7,7 @@
     "73": "da343a74d4dd9f6b3dd0064296cbc61b429a6dbb",
     "75": "e9c0d300d976d43fb69cd4a70e099a8dea053a66",
     "87": "f0ab43a17f9ff61d7cfce08d2e7a3e2087f56d21",
+    "109": "9310bcfa43bbd0a4dadea5f934d941793a66a504",
     "fix/target-auras-range": "62b63cba71fdf417ddd4d92d8e9af518fe8fc50e",
     "fix/merchant-buyback-altclick": "8655d4d19db79ff4378f074b28a900cfb103f138",
     "fix/unskinned-windows": "2cec54547d0af53ddc9f15701a45337f40941c35",
@@ -30,6 +31,10 @@
     "87": {
       "commit": "f0ab43a17f9ff61d7cfce08d2e7a3e2087f56d21",
       "title": "[ActionBars] Fix empty buttons staying visible"
+    },
+    "109": {
+      "commit": "9310bcfa43bbd0a4dadea5f934d941793a66a504",
+      "title": "[MiniMap] Fix right-click on the group finder eye"
     },
     "fix/target-auras-range": {
       "commit": "62b63cba71fdf417ddd4d92d8e9af518fe8fc50e",
