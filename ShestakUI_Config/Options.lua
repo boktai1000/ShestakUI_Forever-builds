@@ -1474,7 +1474,6 @@ do
 		{"dominos"},
 		{"flyout_button"},
 		{"forever_appearance_browser"},
-		{"gargul"},
 		{"global_ignore_list"},
 		{"macro_toolkit"},
 		{"mount_journal_enhanced"},
