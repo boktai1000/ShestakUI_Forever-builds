@@ -9,35 +9,6 @@ frame:RegisterEvent("PLAYER_LOGIN")
 frame:SetScript("OnEvent", function()
 	if not C_AddOns.IsAddOnLoaded("GlobalIgnoreList") then return end
 
-	-- Dialogs and the right-click menu are created when they are needed
-	local function SkinPopups()
-		for i = 1, 5 do
-			local dialog = _G["GIL_Dialog"..i]
-			if dialog and not dialog.isSkinned then
-				dialog:SetTemplate("Transparent")
-				T.SkinWidgets(dialog)
-				dialog.isSkinned = true
-			end
-		end
-
-		if GIL_ContextMenu then
-			if not GIL_ContextMenu.isSkinned then
-				GIL_ContextMenu:SetTemplate("Transparent")
-				GIL_ContextMenu.isSkinned = true
-			end
-			for _, button in next, GIL_ContextMenu.buttons do
-				if not button.isSkinned then
-					button:HookScript("OnClick", SkinPopups)
-					button.isSkinned = true
-				end
-			end
-		end
-	end
-
-	-- It asks for a note when somebody is ignored
-	hooksecurefunc(C_FriendList, "AddIgnore", SkinPopups)
-	hooksecurefunc(C_FriendList, "AddOrDelIgnore", SkinPopups)
-
 	local function SkinChild(child)
 		local name = child:GetName()
 		if child:IsObjectType("CheckButton") then
@@ -50,8 +21,6 @@ frame:SetScript("OnEvent", function()
 			child.backdrop:SetPoint("BOTTOMRIGHT", -2, 0)
 			return true
 		elseif child:IsObjectType("Button") then
-			child:HookScript("OnClick", SkinPopups)
-
 			local point, anchor, relativePoint, x, y = child:GetPoint()
 			if child.Left and x == 0 and (point == "LEFT" or point == "RIGHT") then -- buttons in a row
 				child:SetPoint(point, anchor, relativePoint, point == "LEFT" and 3 or -3, y)
@@ -87,14 +56,31 @@ frame:SetScript("OnEvent", function()
 		GILFrameNotesFilterPanel:SetTemplate("Overlay")
 	end)
 
-	-- Button in the group finder
-	if LFGBrowseSearchEntry_Update then
-		hooksecurefunc("LFGBrowseSearchEntry_Update", function()
-			if GILLFGButton and not GILLFGButton.isSkinned then
-				GILLFGButton:SkinButton()
-				GILLFGButton:HookScript("OnClick", SkinPopups)
-				GILLFGButton.isSkinned = true
-			end
-		end)
+	-- Everything else is created when it is needed
+	local function SkinPopup(popup)
+		popup:SetTemplate("Transparent")
+		popup:SetBackdropColor(unpack(C.media.backdrop_color)) -- solid, it opens on top of the lists
+		T.SkinWidgets(popup)
 	end
+
+	local skins = {
+		GIL_ContextMenu = SkinPopup,
+		GILLFGButton = function(button) -- group finder
+			button:SkinButton()
+		end,
+		GILLFGTooltip = function(tooltip) -- group finder
+			tooltip.NineSlice:SetAlpha(0)
+			tooltip:CreateBackdrop("Transparent")
+			tooltip.backdrop:SetAllPoints()
+		end
+	}
+
+	hooksecurefunc("CreateFrame", function(_, name)
+		local skin = type(name) == "string" and (skins[name] or name:find("^GIL_Dialog") and SkinPopup)
+		if skin then
+			C_Timer.After(0, function() -- the addon adds its backdrop and buttons first
+				skin(_G[name])
+			end)
+		end
+	end)
 end)

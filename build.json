@@ -1,5 +1,5 @@
 {
-  "version": "1.2.6-build.32",
+  "version": "1.2.6-build.33",
   "base": "411dcf208c24ce82568911b4e97c45d0fdc22a64",
   "seen": {
     "main": "411dcf208c24ce82568911b4e97c45d0fdc22a64",
@@ -8,10 +8,12 @@
     "75": "e9c0d300d976d43fb69cd4a70e099a8dea053a66",
     "87": "f0ab43a17f9ff61d7cfce08d2e7a3e2087f56d21",
     "109": "9310bcfa43bbd0a4dadea5f934d941793a66a504",
+    "110": "fca47489c7b9f55a4fc20e0ed91b6cce27206f7e",
+    "111": "7c85b1b664cf7e87bac5b3dc2867b359ed75f7a5",
     "fix/target-auras-range": "62b63cba71fdf417ddd4d92d8e9af518fe8fc50e",
     "fix/merchant-buyback-altclick": "8655d4d19db79ff4378f074b28a900cfb103f138",
     "fix/unskinned-windows": "2cec54547d0af53ddc9f15701a45337f40941c35",
-    "skin/more-addons": "4fcf8328a45dc62b5a94e30aedcdc4a15faf4579",
+    "skin/more-addons": "5a51dccfae1cfe4457a7acbbf1d4fa92edf0c42b",
     "fix/arena-frames-right-bars": "504e3e575309303fcf6acdf5111c9280d72b9645"
   },
   "left_out": {},
@@ -36,6 +38,14 @@
       "commit": "9310bcfa43bbd0a4dadea5f934d941793a66a504",
       "title": "[MiniMap] Fix right-click on the group finder eye"
     },
+    "110": {
+      "commit": "fca47489c7b9f55a4fc20e0ed91b6cce27206f7e",
+      "title": "[MiniMap] Fix \"Guild Finder\" text in the menu"
+    },
+    "111": {
+      "commit": "7c85b1b664cf7e87bac5b3dc2867b359ed75f7a5",
+      "title": "[Skins] Add skin for Global Ignore List"
+    },
     "fix/target-auras-range": {
       "commit": "62b63cba71fdf417ddd4d92d8e9af518fe8fc50e",
       "title": ""
@@ -49,7 +59,7 @@
       "title": ""
     },
     "skin/more-addons": {
-      "commit": "4fcf8328a45dc62b5a94e30aedcdc4a15faf4579",
+      "commit": "5a51dccfae1cfe4457a7acbbf1d4fa92edf0c42b",
       "title": ""
     },
     "fix/arena-frames-right-bars": {
