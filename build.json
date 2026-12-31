@@ -1,14 +1,12 @@
 {
-  "version": "1.2.6-build.29",
-  "base": "910a4f6e8f570ceb264007e5e669eea311087d17",
+  "version": "1.2.6-build.30",
+  "base": "411dcf208c24ce82568911b4e97c45d0fdc22a64",
   "seen": {
-    "main": "910a4f6e8f570ceb264007e5e669eea311087d17",
+    "main": "411dcf208c24ce82568911b4e97c45d0fdc22a64",
     "29": "486001895d3d42698143083f7d78614458df293a",
     "73": "da343a74d4dd9f6b3dd0064296cbc61b429a6dbb",
     "75": "e9c0d300d976d43fb69cd4a70e099a8dea053a66",
     "87": "f0ab43a17f9ff61d7cfce08d2e7a3e2087f56d21",
-    "107": "cdbd41f9dcf57ba462d7f3b02adb1f952fe7e66b",
-    "108": "b9259f76587af3a3a01301ee2c62614c02c8bbd0",
     "fix/target-auras-range": "62b63cba71fdf417ddd4d92d8e9af518fe8fc50e",
     "fix/merchant-buyback-altclick": "8655d4d19db79ff4378f074b28a900cfb103f138",
     "fix/unskinned-windows": "2cec54547d0af53ddc9f15701a45337f40941c35",
@@ -32,14 +30,6 @@
     "87": {
       "commit": "f0ab43a17f9ff61d7cfce08d2e7a3e2087f56d21",
       "title": "[ActionBars] Fix empty buttons staying visible"
-    },
-    "107": {
-      "commit": "cdbd41f9dcf57ba462d7f3b02adb1f952fe7e66b",
-      "title": "[ActionBars] Keep right bars at normal scale"
-    },
-    "108": {
-      "commit": "b9259f76587af3a3a01301ee2c62614c02c8bbd0",
-      "title": "[UnitFrames] Restore frames after /testui"
     },
     "fix/target-auras-range": {
       "commit": "62b63cba71fdf417ddd4d92d8e9af518fe8fc50e",
