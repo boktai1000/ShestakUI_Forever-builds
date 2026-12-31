@@ -1,5 +1,5 @@
 {
-  "version": "1.2.5-build.27",
+  "version": "1.2.5-build.28",
   "base": "d6e56201453eecb976b3961979b168ff1da6a9a4",
   "seen": {
     "main": "d6e56201453eecb976b3961979b168ff1da6a9a4",
@@ -8,6 +8,7 @@
     "75": "e9c0d300d976d43fb69cd4a70e099a8dea053a66",
     "87": "f0ab43a17f9ff61d7cfce08d2e7a3e2087f56d21",
     "106": "889dfd5f3b7de077c499b164b85d4134956237f6",
+    "107": "cdbd41f9dcf57ba462d7f3b02adb1f952fe7e66b",
     "fix/target-auras-range": "62b63cba71fdf417ddd4d92d8e9af518fe8fc50e",
     "fix/merchant-buyback-altclick": "8655d4d19db79ff4378f074b28a900cfb103f138",
     "fix/unskinned-windows": "2cec54547d0af53ddc9f15701a45337f40941c35",
@@ -34,6 +35,10 @@
     "106": {
       "commit": "889dfd5f3b7de077c499b164b85d4134956237f6",
       "title": "[Skins] Add skin for Questie"
+    },
+    "107": {
+      "commit": "cdbd41f9dcf57ba462d7f3b02adb1f952fe7e66b",
+      "title": "[ActionBars] Keep right bars at normal scale"
     },
     "fix/target-auras-range": {
       "commit": "62b63cba71fdf417ddd4d92d8e9af518fe8fc50e",
