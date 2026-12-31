@@ -4,20 +4,22 @@
 
 **Unofficial.** Every build is checked for Lua syntax errors and missing files, but nobody has run it in game. If something breaks, compare with the [official release](https://github.com/Wetxius/ShestakUI_Forever/releases) before you report it to Wetxius.
 
-## Newest build: 1.2.5-build.26
+## Newest build: 1.2.5-build.27
 
-[**Download**](https://github.com/boktai1000/ShestakUI_Forever-builds/releases/download/1.2.5-build.26/ShestakUI_Forever-1.2.5-build.26.zip) · Dec 31, 2026, 02:00 UTC · [all builds](https://github.com/boktai1000/ShestakUI_Forever-builds/releases)
+[**Download**](https://github.com/boktai1000/ShestakUI_Forever-builds/releases/download/1.2.5-build.27/ShestakUI_Forever-1.2.5-build.27.zip) · Dec 31, 2026, 05:59 UTC · [all builds](https://github.com/boktai1000/ShestakUI_Forever-builds/releases)
 
-`main` at [d6e5620](https://github.com/Wetxius/ShestakUI_Forever/commit/d6e56201453eecb976b3961979b168ff1da6a9a4) + 4 PRs + 4 branches
+`main` at [d6e5620](https://github.com/Wetxius/ShestakUI_Forever/commit/d6e56201453eecb976b3961979b168ff1da6a9a4) + 5 PRs + 4 branches
 
-**Changed since 1.2.5-build.25**
+**Changed since 1.2.5-build.26**
 - Updated: [skin/more-addons](https://github.com/boktai1000/ShestakUI_Forever/tree/skin/more-addons)
+- New: [#106](https://github.com/Wetxius/ShestakUI_Forever/pull/106) [Skins] Add skin for Questie
 
 **In this build**
-- [skin/more-addons](https://github.com/boktai1000/ShestakUI_Forever/tree/skin/more-addons) (`9d333cf`, no pull request)
+- [skin/more-addons](https://github.com/boktai1000/ShestakUI_Forever/tree/skin/more-addons) (`4fcf832`, no pull request)
 - [fix/unskinned-windows](https://github.com/boktai1000/ShestakUI_Forever/tree/fix/unskinned-windows) (`2cec545`, no pull request)
 - [fix/merchant-buyback-altclick](https://github.com/boktai1000/ShestakUI_Forever/tree/fix/merchant-buyback-altclick) (`8655d4d`, no pull request)
 - [fix/target-auras-range](https://github.com/boktai1000/ShestakUI_Forever/tree/fix/target-auras-range) (`62b63cb`, no pull request)
+- [#106](https://github.com/Wetxius/ShestakUI_Forever/pull/106) [Skins] Add skin for Questie (`889dfd5`)
 - [#87](https://github.com/Wetxius/ShestakUI_Forever/pull/87) [ActionBars] Fix empty buttons staying visible (`f0ab43a`, closed)
 - [#75](https://github.com/Wetxius/ShestakUI_Forever/pull/75) [Chat] Fix World refresh popup position and skin (`e9c0d30`, closed)
 - [#73](https://github.com/Wetxius/ShestakUI_Forever/pull/73) [Tooltip] Fix unit names flashing in gold (`da343a7`, closed)

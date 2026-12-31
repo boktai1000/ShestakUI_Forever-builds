@@ -1,5 +1,5 @@
 {
-  "version": "1.2.5-build.26",
+  "version": "1.2.5-build.27",
   "base": "d6e56201453eecb976b3961979b168ff1da6a9a4",
   "seen": {
     "main": "d6e56201453eecb976b3961979b168ff1da6a9a4",
@@ -7,10 +7,11 @@
     "73": "da343a74d4dd9f6b3dd0064296cbc61b429a6dbb",
     "75": "e9c0d300d976d43fb69cd4a70e099a8dea053a66",
     "87": "f0ab43a17f9ff61d7cfce08d2e7a3e2087f56d21",
+    "106": "889dfd5f3b7de077c499b164b85d4134956237f6",
     "fix/target-auras-range": "62b63cba71fdf417ddd4d92d8e9af518fe8fc50e",
     "fix/merchant-buyback-altclick": "8655d4d19db79ff4378f074b28a900cfb103f138",
     "fix/unskinned-windows": "2cec54547d0af53ddc9f15701a45337f40941c35",
-    "skin/more-addons": "9d333cf1e58e3e48e3a14727050db384ccf0bd2a"
+    "skin/more-addons": "4fcf8328a45dc62b5a94e30aedcdc4a15faf4579"
   },
   "left_out": {},
   "included": {
@@ -30,6 +31,10 @@
       "commit": "f0ab43a17f9ff61d7cfce08d2e7a3e2087f56d21",
       "title": "[ActionBars] Fix empty buttons staying visible"
     },
+    "106": {
+      "commit": "889dfd5f3b7de077c499b164b85d4134956237f6",
+      "title": "[Skins] Add skin for Questie"
+    },
     "fix/target-auras-range": {
       "commit": "62b63cba71fdf417ddd4d92d8e9af518fe8fc50e",
       "title": ""
@@ -43,7 +48,7 @@
       "title": ""
     },
     "skin/more-addons": {
-      "commit": "9d333cf1e58e3e48e3a14727050db384ccf0bd2a",
+      "commit": "4fcf8328a45dc62b5a94e30aedcdc4a15faf4579",
       "title": ""
     }
   }

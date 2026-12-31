@@ -38,8 +38,11 @@ frame:SetScript("OnEvent", function()
 	end
 
 	-- Windows
-	SkinResult(Window, "Create", function(window)
+	SkinResult(Window, "Create", function(window, settings)
 		T.SkinFrame(window)
+		if settings.isPopup then -- opens on top of another window, its text would show through
+			window:SetBackdropColor(unpack(C.media.backdrop_color))
+		end
 	end)
 
 	local function SkinTab(tab)
@@ -202,6 +205,7 @@ frame:SetScript("OnEvent", function()
 		dialog.Background:SetAlpha(0)
 		dialog.Border:SetAlpha(0)
 		dialog:SetTemplate("Transparent")
+		dialog:SetBackdropColor(unpack(C.media.backdrop_color)) -- opens on top of Questie's windows too
 		dialog.Button1:SkinButton()
 		dialog.Button2:SkinButton()
 		T.SkinEditBox(dialog.EditBox)
