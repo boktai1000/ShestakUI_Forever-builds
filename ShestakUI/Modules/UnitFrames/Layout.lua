@@ -1145,6 +1145,39 @@ if C.unitframe.show_target_target then
 	targettarget:SetSize(pet_width, 16 + (C.unitframe.extra_health_height / 2))
 end
 
+-- Move boss and arena frames next to the right bars if the bars are always visible
+if C.actionbar.enable and not C.actionbar.rightbars_mouseover then
+	local offset = 0
+	for i, bar in ipairs({"bar4", "bar3", "bar6"}) do -- from right to left
+		if i <= C.actionbar.rightbars and not (C.actionbar.editor and C.actionbar[bar.."_mouseover"]) then
+			local size = C.actionbar.editor and C.actionbar[bar.."_size"] or C.actionbar.button_size
+			offset = max(offset, i * (size + C.actionbar.button_space))
+		end
+	end
+
+	-- Vertical pet and stance bar
+	local columns = C.actionbar.rightbars
+	if not C.actionbar.petbar_hide and not C.actionbar.petbar_horizontal then
+		columns = columns + 1
+	end
+	if not C.actionbar.stancebar_hide and not C.actionbar.stancebar_horizontal then
+		columns = columns + 1
+	end
+	if columns > C.actionbar.rightbars then
+		offset = max(offset, columns * (C.actionbar.button_size + C.actionbar.button_space))
+	end
+
+	if offset > 0 then
+		local position = C.position.unitframes
+		if C.unitframe.boss_on_right then
+			position.boss[4] = position.boss[4] - offset
+		end
+		if C.unitframe.arena_on_right then
+			position.arena[4] = position.arena[4] - offset - T.extraHeight -- target box is wider with extra height
+		end
+	end
+end
+
 if C.unitframe.show_boss then
 	local boss = {}
 	for i = 1, 10 do
@@ -1277,26 +1310,30 @@ end
 --	Test UnitFrames(by community)
 ----------------------------------------------------------------------------------------
 local moving = false
+local units = {}
+
+local function SetTestUnit(name)
+	local frame = _G[name]
+	if frame then
+		units[frame] = frame:GetAttribute("unit")
+		frame:SetAttribute("unit", "player")
+	end
+end
+
 SlashCmdList.TEST_UF = function(msg)
 	if InCombatLockdown() then print("|cffffff00"..ERR_NOT_IN_COMBAT.."|r") return end
 	if not moving then
 		for _, frames in pairs({"oUF_Target", "oUF_TargetTarget", "oUF_Pet", "oUF_Focus", "oUF_FocusTarget"}) do
-			if _G[frames] then
-				_G[frames].oldunit = _G[frames].unit
-				_G[frames]:SetAttribute("unit", "player")
-			end
+			SetTestUnit(frames)
 		end
 
 		if msg == "arena" then
 			if C.unitframe.show_arena then
 				for i = 1, 5 do
-					_G["oUF_Arena"..i].oldunit = _G["oUF_Arena"..i].unit
 					_G["oUF_Arena"..i].Trinket.Hide = T.dummy
 					_G["oUF_Arena"..i].Trinket.Icon:SetTexture("Interface\\Icons\\INV_Jewelry_Necklace_37")
-					_G["oUF_Arena"..i]:SetAttribute("unit", "player")
-
-					_G["oUF_Arena"..i.."Target"].oldunit = _G["oUF_Arena"..i.."Target"].unit
-					_G["oUF_Arena"..i.."Target"]:SetAttribute("unit", "player")
+					SetTestUnit("oUF_Arena"..i)
+					SetTestUnit("oUF_Arena"..i.."Target")
 
 					if C.unitframe.plugins_enemy_spec then
 						_G["oUF_Arena"..i].EnemySpec:SetText(SPECIALIZATION)
@@ -1310,37 +1347,19 @@ SlashCmdList.TEST_UF = function(msg)
 		else
 			if C.unitframe.show_boss then
 				for i = 1, 8 do
-					_G["oUF_Boss"..i].oldunit = _G["oUF_Boss"..i].unit
-					_G["oUF_Boss"..i]:SetAttribute("unit", "player")
+					SetTestUnit("oUF_Boss"..i)
 				end
 			end
 		end
 		moving = true
 	else
-		for _, frames in pairs({"oUF_Target", "oUF_TargetTarget", "oUF_Pet", "oUF_Focus", "oUF_FocusTarget"}) do
-			if _G[frames] then
-				_G[frames].unit = _G[frames].oldunit
-				_G[frames]:SetAttribute("unit", _G[frames].unit)
+		for frame, unit in pairs(units) do
+			if frame.Trinket then
+				frame.Trinket.Hide = nil
 			end
+			frame:SetAttribute("unit", unit)
 		end
-
-		if msg == "arena" then
-			if C.unitframe.show_arena then
-				for i = 1, 5 do
-					_G["oUF_Arena"..i].Trinket.Hide = nil
-					_G["oUF_Arena"..i]:SetAttribute("unit", _G["oUF_Arena"..i].oldunit)
-					_G["oUF_Arena"..i.."Target"]:SetAttribute("unit", _G["oUF_Arena"..i.."Target"].oldunit)
-				end
-			end
-
-		else
-			if C.unitframe.show_boss then
-				for i = 1, 8 do
-					_G["oUF_Boss"..i].unit = _G["oUF_Boss"..i].oldunit
-					_G["oUF_Boss"..i]:SetAttribute("unit", _G["oUF_Boss"..i].unit)
-				end
-			end
-		end
+		wipe(units)
 		moving = false
 	end
 end
