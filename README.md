@@ -6,9 +6,9 @@
 
 ## Newest build: 1.2.6-build.39
 
-[**Download**](https://github.com/boktai1000/ShestakUI_Forever-builds/releases/download/1.2.6-build.39/ShestakUI-1.2.6-build.39.zip) · Jan 01, 2027, 16:49 UTC · [all builds](https://github.com/boktai1000/ShestakUI_Forever-builds/releases)
+[**Download**](https://github.com/boktai1000/ShestakUI_Forever-builds/releases/download/1.2.6-build.39/ShestakUI-1.2.6-build.39.zip) · Jan 01, 2027, 17:15 UTC · [all builds](https://github.com/boktai1000/ShestakUI_Forever-builds/releases)
 
-Official [1.2.6 at dc526db](https://github.com/Wetxius/ShestakUI_Forever/commit/dc526db54130159758324145470368bb0849c28d) + 17 fixes
+Official [1.2.6 at dc526db](https://github.com/Wetxius/ShestakUI_Forever/commit/dc526db54130159758324145470368bb0849c28d) + 18 fixes
 
 **Fixes in this build**
 - [#29](https://github.com/Wetxius/ShestakUI_Forever/pull/29) [Chat] RealLinks: don't replay Battle.net whispers, fix currency link color (closed)
@@ -22,6 +22,7 @@ Official [1.2.6 at dc526db](https://github.com/Wetxius/ShestakUI_Forever/commit/
 - [#87](https://github.com/Wetxius/ShestakUI_Forever/pull/87) [ActionBars] Fix empty buttons staying visible (closed)
 - [#111](https://github.com/Wetxius/ShestakUI_Forever/pull/111) [Skins] Add skin for Global Ignore List
 - [#112](https://github.com/Wetxius/ShestakUI_Forever/pull/112) [Skins] Add skin for Forever Appearance Browser
+- [#115](https://github.com/Wetxius/ShestakUI_Forever/pull/115) [Skins] Add skins for Layer Anarchy and LayerSwap
 - [fix/arena-frames-right-bars](https://github.com/boktai1000/ShestakUI_Forever/tree/fix/arena-frames-right-bars) (branch without a pull request)
 - [fix/merchant-buyback-altclick](https://github.com/boktai1000/ShestakUI_Forever/tree/fix/merchant-buyback-altclick) (branch without a pull request)
 - [fix/target-auras-range](https://github.com/boktai1000/ShestakUI_Forever/tree/fix/target-auras-range) (branch without a pull request)

@@ -14,6 +14,7 @@
     "87": "f0ab43a17f9ff61d7cfce08d2e7a3e2087f56d21 closed",
     "111": "7c85b1b664cf7e87bac5b3dc2867b359ed75f7a5",
     "112": "301f8285c7b0336b1f938a53a9db760c6d0a41d3",
+    "115": "07364cc649c180b49b649bde73da358e8c97a61e",
     "fix/arena-frames-right-bars": "504e3e575309303fcf6acdf5111c9280d72b9645 branch without a pull request",
     "fix/merchant-buyback-altclick": "8655d4d19db79ff4378f074b28a900cfb103f138 branch without a pull request",
     "fix/target-auras-range": "62b63cba71fdf417ddd4d92d8e9af518fe8fc50e branch without a pull request",
@@ -76,6 +77,11 @@
     "112": {
       "title": "[Skins] Add skin for Forever Appearance Browser",
       "commit": "301f8285c7b0336b1f938a53a9db760c6d0a41d3",
+      "status": ""
+    },
+    "115": {
+      "title": "[Skins] Add skins for Layer Anarchy and LayerSwap",
+      "commit": "07364cc649c180b49b649bde73da358e8c97a61e",
       "status": ""
     },
     "fix/arena-frames-right-bars": {
