@@ -1,9 +1,14 @@
 {
-  "tag": "1.2.6-build.36",
+  "tag": "1.2.6-build.37",
   "base": "411dcf208c24ce82568911b4e97c45d0fdc22a64",
-  "digest": "52f78d8889eee1f3abc56b5d15c0653ec4b6f3dd3a3d64a2173e00d781234459",
+  "digest": "ace7e22ff866e78ac7a01abf60ddeb6d74f7e71635290ffefac83eea9bc6ba7c",
   "seen": {
     "29": "486001895d3d42698143083f7d78614458df293a closed",
+    "31": "b0be34bdda97e5327c15b5cafdedf539d57c7783 closed",
+    "32": "bd4fb10226ccf1744678559265f14de66b6d3c51 closed",
+    "33": "52db15b2f781d4abbaab4a13229cd04e668f198d closed",
+    "58": "6a0d2e5b04982b3bc90c76679b37714dce53fa9a closed",
+    "59": "f4f431f7ef2a08e396d2b05afa79cd21de1817dd closed",
     "73": "da343a74d4dd9f6b3dd0064296cbc61b429a6dbb closed",
     "75": "e9c0d300d976d43fb69cd4a70e099a8dea053a66 closed",
     "87": "f0ab43a17f9ff61d7cfce08d2e7a3e2087f56d21 closed",
@@ -16,6 +21,7 @@
     "fix/merchant-buyback-altclick": "8655d4d19db79ff4378f074b28a900cfb103f138 branch without a pull request",
     "fix/target-auras-range": "62b63cba71fdf417ddd4d92d8e9af518fe8fc50e branch without a pull request",
     "fix/unskinned-windows": "2cec54547d0af53ddc9f15701a45337f40941c35 branch without a pull request",
+    "patches/fps-memory-every-10-seconds.patch": "6aee261d5a4a9b23155a4f6b159fe703ee580aa849ad493eaaff3160c3864343",
     "skin/more-addons": "3b7ba92de4ed3b91972ca528e90c40133030a1f3 branch without a pull request"
   },
   "left_out": {},
@@ -23,6 +29,31 @@
     "29": {
       "title": "[Chat] RealLinks: don't replay Battle.net whispers, fix currency link color",
       "commit": "486001895d3d42698143083f7d78614458df293a",
+      "status": "closed"
+    },
+    "31": {
+      "title": "[AutoInvite] Invite only when the whole whisper is a keyword",
+      "commit": "b0be34bdda97e5327c15b5cafdedf539d57c7783",
+      "status": "closed"
+    },
+    "32": {
+      "title": "[Summon] Cancel only skips the current summon",
+      "commit": "bd4fb10226ccf1744678559265f14de66b6d3c51",
+      "status": "closed"
+    },
+    "33": {
+      "title": "[AutoOpens] Don't open items while trade or auction window is open",
+      "commit": "52db15b2f781d4abbaab4a13229cd04e668f198d",
+      "status": "closed"
+    },
+    "58": {
+      "title": "[GroupLoot] Move the default roll frames above the target frame",
+      "commit": "6a0d2e5b04982b3bc90c76679b37714dce53fa9a",
+      "status": "closed"
+    },
+    "59": {
+      "title": "[API] Hook SetTexCoord only once per icon (C stack overflow in item flyout)",
+      "commit": "f4f431f7ef2a08e396d2b05afa79cd21de1817dd",
       "status": "closed"
     },
     "73": {
@@ -84,6 +115,11 @@
       "title": "",
       "commit": "2cec54547d0af53ddc9f15701a45337f40941c35",
       "status": "branch without a pull request"
+    },
+    "patches/fps-memory-every-10-seconds.patch": {
+      "title": "",
+      "status": "",
+      "commit": "6aee261d5a4a9b23155a4f6b159fe703ee580aa849ad493eaaff3160c3864343"
     },
     "skin/more-addons": {
       "title": "",

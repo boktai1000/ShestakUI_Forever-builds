@@ -1,6 +1,6 @@
 --- a/ShestakUI/Config/Positions.lua
 +++ b/ShestakUI/Config/Positions.lua
-@@ -61,6 +61,7 @@
+@@ -61,10 +61,11 @@
  	["chat"] = {"BOTTOMLEFT", UIParent, "BOTTOMLEFT", 24, 23},						-- Chat
  	["chat_right"] = {"BOTTOMRIGHT", UIParent, "BOTTOMRIGHT", -25, 23},				-- Chat on right side
  	["bn_popup"] = {"BOTTOMLEFT", ChatFrame1, "TOPLEFT", -3, 27},					-- Battle.net popup
@@ -8,6 +8,11 @@
  	["map"] = {"BOTTOM", UIParent, "BOTTOM", 0, 320},								-- Map
  	["quest"] = {"TOPLEFT", UIParent, "TOPLEFT", 21, -2},							-- Quest log
  	["loot"] = {"TOPLEFT", UIParent, "TOPLEFT", 245, -220},							-- Loot
+-	["group_loot"] = {"BOTTOMLEFT", "oUF_Player", "TOPLEFT", -2, 173},				-- Group roll loot
++	["group_loot"] = {"BOTTOMRIGHT", "oUF_Target", "TOPRIGHT", 2, 144},				-- Group roll loot
+ 	["threat_meter"] = {"BOTTOMLEFT", "ActionBarAnchor", "BOTTOMRIGHT", 7, 16},		-- Threat meter
+ 	["bg_score"] = {"BOTTOMLEFT", ActionButton12, "BOTTOMRIGHT", 10, -2},			-- BG stats
+ 	["raid_cooldown"] = {"TOPLEFT", UIParent, "TOPLEFT", 300, -21},					-- Raid cooldowns
 --- a/ShestakUI/Config/Settings.lua
 +++ b/ShestakUI/Config/Settings.lua
 @@ -60,6 +60,7 @@
@@ -38,7 +43,22 @@
  ----------------------------------------------------------------------------------------
 --- a/ShestakUI/Core/API.lua
 +++ b/ShestakUI/Core/API.lua
-@@ -1333,6 +1333,54 @@
+@@ -385,7 +385,14 @@
+ 	end
+ end
+ 
++-- Hook each icon only once. Skins can run CropIcon/SkinIcon again on the same icon
++-- (the item flyout skin does on every EquipmentFlyout_Show), and every extra hook
++-- adds a C call level to SetTexCoord until it fails with "C stack overflow".
++local texCoordHooked = setmetatable({}, {__mode = "k"})
++
+ T.ResetTexCoord = function(icon)
++	if texCoordHooked[icon] then return end
++	texCoordHooked[icon] = true
+ 	hooksecurefunc(icon, "SetTexCoord", resetIcon)
+ end
+ 
+@@ -1333,6 +1340,54 @@
  	if artFrameOverlay then artFrameOverlay:SetAlpha(0) end
  end
  
@@ -93,7 +113,7 @@
  function T.CreateBorderTexture(f)
  	local top = f:CreateTexture(nil, "BORDER", nil, 1)
  	top:SetPoint("TOPLEFT", f, "TOPLEFT", 0, 0)
-@@ -1540,7 +1588,7 @@
+@@ -1540,7 +1595,7 @@
  			if addon == addonName then
  				for _, skinfunc in pairs(T.SkinFuncs[addon]) do
  					if skinfunc then
@@ -102,7 +122,7 @@
  					end
  				end
  			end
-@@ -1559,7 +1607,7 @@
+@@ -1559,7 +1614,7 @@
  			local isLoaded, isFinished = C_AddOns.IsAddOnLoaded(addon)
  			if isLoaded and isFinished then
  				if skinfunc then
@@ -111,6 +131,35 @@
  				end
  			end
  		end
+--- a/ShestakUI/Libs/LiteStats/LiteStats.lua
++++ b/ShestakUI/Libs/LiteStats/LiteStats.lua
+@@ -387,7 +387,10 @@
+ 	end
+ 
+ 	local memoryt = {}
++	local lastMemoryUpdate, lastTotalMemory = 0, 0
+ 	local function UpdateMemory()
++		-- UpdateAddOnMemoryUsage is expensive, the tooltip refreshes every second while hovered
++		if GetTime() - lastMemoryUpdate < 10 then return lastTotalMemory end
+ 		local totalMemory = 0
+ 		UpdateAddOnMemoryUsage()
+ 		wipe(memoryt)
+@@ -398,6 +401,7 @@
+ 			totalMemory = totalMemory + memory
+ 		end
+ 		table.sort(memoryt, sortdesc)
++		lastMemoryUpdate, lastTotalMemory = GetTime(), totalMemory
+ 		return totalMemory
+ 	end
+ 
+@@ -504,6 +508,7 @@
+ 				UpdateAddOnMemoryUsage()
+ 				print(format("|cff66C6FF%s:|r %s", L_STATS_GARBAGE_COLLECTED, formatmem(before - gcinfo())))
+ 				self.timer, self.text.elapsed = nil, 5
++				lastMemoryUpdate = 0
+ 				self:GetScript("OnEnter")(self)
+ 			elseif button == "LeftButton" then
+ 				if AddonList:IsShown() then
 --- a/ShestakUI/Modules/ActionBars/Core.lua
 +++ b/ShestakUI/Modules/ActionBars/Core.lua
 @@ -342,17 +342,32 @@
@@ -151,6 +200,72 @@
  	end
  
  	local frame = CreateFrame("Frame")
+--- a/ShestakUI/Modules/Automation/AutoInvite.lua
++++ b/ShestakUI/Modules/Automation/AutoInvite.lua
+@@ -43,7 +43,7 @@
+ 
+ local list_keyword = {}
+ for word in gmatch(C.automation.invite_keyword, "%S+") do
+-	list_keyword[word] = true
++	list_keyword[word:lower()] = true
+ end
+ 
+ local autoinvite = CreateFrame("Frame")
+@@ -51,15 +51,20 @@
+ autoinvite:RegisterEvent("CHAT_MSG_BN_WHISPER")
+ autoinvite:SetScript("OnEvent", function(_, event, arg1, arg2, ...)
+ 	if not C.automation.whisper_invite then return end
++	-- Whisper text and sender are secret during chat lockdown; string methods on them error
++	if not canaccessvalue(arg1) or not canaccessvalue(arg2) then return end
+ 	if ((not UnitExists("party1") or UnitIsGroupLeader("player") or UnitIsGroupAssistant("player"))) and not QueueStatusButton:IsShown() then
+-		for word in pairs(list_keyword) do
+-			if arg1:lower():match(word) then
+-				if event == "CHAT_MSG_WHISPER" then
+-					C_PartyInfo.InviteUnit(arg2)
+-				elseif event == "CHAT_MSG_BN_WHISPER" then
+-					local bnetIDAccount = select(11, ...)
+-					local accountInfo = C_BattleNet.GetAccountInfoByID(bnetIDAccount)
+-					C_BattleNet.InviteFriend(accountInfo.gameAccountInfo.gameAccountID)
++		-- Whole message must be a keyword: a substring/pattern match invited anyone whose whisper merely
++		-- contained "inv" or "+" (e.g. "inventory", "+1"), and keywords with [ ( % broke the pattern
++		if list_keyword[strtrim(arg1):lower()] then
++			if event == "CHAT_MSG_WHISPER" then
++				C_PartyInfo.InviteUnit(arg2)
++			elseif event == "CHAT_MSG_BN_WHISPER" then
++				local bnetIDAccount = select(11, ...)
++				local accountInfo = bnetIDAccount and C_BattleNet.GetAccountInfoByID(bnetIDAccount)
++				local gameAccountID = accountInfo and accountInfo.gameAccountInfo and accountInfo.gameAccountInfo.gameAccountID
++				if gameAccountID then
++					C_BattleNet.InviteFriend(gameAccountID)
+ 				end
+ 			end
+ 		end
+--- a/ShestakUI/Modules/Automation/AutoOpens.lua
++++ b/ShestakUI/Modules/Automation/AutoOpens.lua
+@@ -54,6 +54,8 @@
+ 
+ frame:Register("BAG_UPDATE_DELAYED", function()
+ 	if atBank or atMail or atMerchant then return end
++	-- With a trade or auction window open, UseContainerItem puts the item into that window instead of opening it
++	if InCombatLockdown() or (TradeFrame and TradeFrame:IsShown()) or (AuctionHouseFrame and AuctionHouseFrame:IsShown()) then return end
+ 	for bag = 0, 4 do
+ 		for slot = 0, C_Container.GetContainerNumSlots(bag) do
+ 			local _, _, locked, _, _, lootable, _, _, _, id = GetContainerItemInfo(bag, slot)
+--- a/ShestakUI/Modules/Automation/Summon.lua
++++ b/ShestakUI/Modules/Automation/Summon.lua
+@@ -10,9 +10,12 @@
+ AutoSummon:SetScript("OnEvent", function(_, event)
+ 	if event == "CONFIRM_SUMMON" then
+ 		if not UnitAffectingCombat("player") and PlayerCanTeleport() then
++			disable = false -- a Cancel only applies to the summon it was shown for
+ 			StaticPopup_Show("CANCEL_SUMMON")
+ 			C_Timer.After(10, function()
+ 				if disable then return end
++				-- Summon may have expired or been declined by hand in the meantime
++				if C_SummonInfo.GetSummonConfirmTimeLeft() <= 0 then return end
+ 				if not UnitAffectingCombat("player") and PlayerCanTeleport() then
+ 					C_SummonInfo.ConfirmSummon()
+ 					StaticPopup_Hide("CONFIRM_SUMMON")
 --- a/ShestakUI/Modules/Chat/ChatFrames.lua
 +++ b/ShestakUI/Modules/Chat/ChatFrames.lua
 @@ -180,7 +180,9 @@
