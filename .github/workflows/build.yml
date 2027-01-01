@@ -26,7 +26,7 @@ jobs:
       authors: boktai1000 Wetxius
       # Their open pull requests go in on their own. One that was in once stays in until Wetxius's
       # code has it, also when it is closed. If he fixed something himself, add its number to skip.
-      skip: '' # numbers of pull requests to leave out
+      skip: '109 110' # numbers of pull requests to leave out
       # Numbers of closed pull requests (also without a branch), and names of branches in my fork.
-      also: 29 31 32 33 58 59 73 75 87 fix/target-auras-range fix/merchant-buyback-altclick fix/unskinned-windows skin/more-addons fix/arena-frames-right-bars fix/chat-combat-log-button
+      also: 29 31 32 33 58 59 73 75 87 fix/target-auras-range fix/merchant-buyback-altclick fix/unskinned-windows skin/more-addons fix/arena-frames-right-bars
       force: ${{ inputs.force == true }}
