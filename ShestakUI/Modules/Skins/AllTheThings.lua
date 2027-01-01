@@ -38,6 +38,22 @@ frame:SetScript("OnEvent", function()
 		SkinList(window)
 	end
 
+	-- Tabs next to the auction house and the profession window, created when these are opened
+	hooksecurefunc("CreateFrame", function(_, _, _, template)
+		if template ~= "AllTheThings_Tab" then return end
+		C_Timer.After(0, function() -- the addon saves its tab first
+			for _, tab in next, {AllTheThings.AuctionHouseTab or false, AllTheThings.TradeskillTab or false} do
+				if tab and not tab.backdrop then
+					T.SkinSideTabs(tab)
+					tab.Icon:SetAlpha(0) -- cropped like an icon, that cuts off the logo
+					local logo = tab:CreateTexture(nil, "ARTWORK")
+					logo:SetTexture("Interface\\AddOns\\AllTheThings\\assets\\logo_32x32")
+					logo:SetInside(tab.backdrop, 8, 8)
+				end
+			end
+		end)
+	end)
+
 	-- Text to copy
 	hooksecurefunc(AllTheThings, "ShowPopupDialogWithMultiLineEditBox", function()
 		if ATTEditBox.isSkinned then return end
@@ -48,9 +64,13 @@ frame:SetScript("OnEvent", function()
 		ATTEditBox.isSkinned = true
 	end)
 
-	-- Cards and previews keep the colors that the addon gives them
-	local function SkinPanel(child)
-		if (child.Lines or child:IsObjectType("Button")) and child.backdropInfo and not child.hasTemplate then
+	local function SkinChild(child)
+		if child.OnMouseDown and child.OnMouseDown == DropDownMenuButtonMixin.OnMouseDown then -- menu with the presets
+			T.SkinNextPrevButton(child, nil, "Down")
+		elseif child.Icon and child.CheckBox then -- group that can be folded
+			T.SkinExpandTexture(child.Icon)
+		elseif (child.Lines or child:IsObjectType("Button")) and child.backdropInfo and not child.hasTemplate then
+			-- Cards and previews keep the colors that the addon gives them
 			child.hasTemplate = true
 			local r, g, b, a = child:GetBackdropColor()
 			local br, bg, bb, ba = child:GetBackdropBorderColor()
@@ -61,7 +81,7 @@ frame:SetScript("OnEvent", function()
 	end
 
 	local function SkinSettings(page)
-		T.SkinWidgets(page, SkinPanel)
+		T.SkinWidgets(page, SkinChild)
 	end
 
 	-- Settings, some pages add their controls when they are shown
@@ -70,6 +90,12 @@ frame:SetScript("OnEvent", function()
 		ATTSettingsWindow:HookScript("OnShow", SkinSettings)
 		for _, page in next, {AllTheThings.Settings.PageHost:GetChildren()} do
 			page:HookScript("OnShow", SkinSettings)
+		end
+
+		-- This page also adds check boxes when a group is unfolded
+		local scroll = _G["AllTheThings-Settings-InformationScroll"]
+		if scroll then
+			hooksecurefunc(scroll:GetScrollChild(), "SetHeight", SkinSettings)
 		end
 	end
 end)

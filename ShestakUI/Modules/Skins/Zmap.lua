@@ -4,6 +4,13 @@ if C.skins.blizzard_frames ~= true or C.skins.zmap ~= true then return end
 ----------------------------------------------------------------------------------------
 --	Zmap skin
 ----------------------------------------------------------------------------------------
+-- Options in the game's settings, the page is built at login
+hooksecurefunc(Settings, "RegisterCanvasLayoutCategory", function(page, name)
+	if name == "Zmap" then
+		page:HookScript("OnShow", function() T.SkinWidgets(page) end)
+	end
+end)
+
 local frame = CreateFrame("Frame")
 frame:RegisterEvent("PLAYER_LOGIN")
 frame:SetScript("OnEvent", function()
@@ -69,8 +76,60 @@ frame:SetScript("OnEvent", function()
 		end,
 		ZmapDiag = SkinWindow,
 		ZmapFlightAdvice = SkinWindow,
+		ZmapHardcoreAsk = SkinWindow,
 		ZmapPrompt = SkinWindow
 	}
+
+	-- Right-click menus, their boxes look like the ones in the menus of the game
+	local function SkinMenuRow(row)
+		local box = CreateFrame("Frame", nil, row)
+		box:SetPoint("CENTER", row.mark)
+		box:SetTemplate("Overlay")
+		box.fill = box:CreateTexture(nil, "OVERLAY")
+		box.fill:SetInside()
+		row.mark:SetAlpha(0)
+		row.on:SetAlpha(0)
+
+		local function Update()
+			local isRadio = row.mark:GetAtlas() == "common-dropdown-tickradial"
+			box:SetSize(isRadio and 10 or 13, isRadio and 10 or 13)
+			box:SetShown(row.mark:IsShown())
+			box.fill:SetColorTexture(1, 0.82, isRadio and 1 or 0, 0.8)
+			box.fill:SetShown(row.on:IsShown())
+		end
+		hooksecurefunc(row.mark, "SetAtlas", Update)
+		hooksecurefunc(row.mark, "SetShown", Update)
+		hooksecurefunc(row.on, "SetShown", Update)
+		Update()
+	end
+
+	local menus, isQueued = {}
+	local function SkinMenu(menu)
+		if not menus[menu] then
+			menus[menu] = true
+			SkinPanel(menu)
+		end
+		for _, row in next, menu.rows do
+			if not row.isSkinned then
+				row.isSkinned = true
+				SkinMenuRow(row)
+			end
+		end
+	end
+
+	hooksecurefunc("CreateFrame", function(_, name, parent)
+		if isQueued or name ~= "ZmapMenu" and not (parent and menus[parent]) then return end
+		isQueued = true
+		C_Timer.After(0, function()
+			isQueued = nil
+			SkinMenu(ZmapMenu)
+			for _, child in next, {ZmapMenu:GetChildren()} do
+				if child.rows then -- submenu
+					SkinMenu(child)
+				end
+			end
+		end)
+	end)
 
 	-- Everything is created when it's needed, the panels of the map have no names
 	local queued
