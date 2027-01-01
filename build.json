@@ -1,80 +1,96 @@
 {
-  "version": "1.2.6-build.35",
+  "tag": "1.2.6-build.36",
   "base": "411dcf208c24ce82568911b4e97c45d0fdc22a64",
+  "digest": "52f78d8889eee1f3abc56b5d15c0653ec4b6f3dd3a3d64a2173e00d781234459",
   "seen": {
-    "main": "411dcf208c24ce82568911b4e97c45d0fdc22a64",
-    "29": "486001895d3d42698143083f7d78614458df293a",
-    "73": "da343a74d4dd9f6b3dd0064296cbc61b429a6dbb",
-    "75": "e9c0d300d976d43fb69cd4a70e099a8dea053a66",
-    "87": "f0ab43a17f9ff61d7cfce08d2e7a3e2087f56d21",
+    "29": "486001895d3d42698143083f7d78614458df293a closed",
+    "73": "da343a74d4dd9f6b3dd0064296cbc61b429a6dbb closed",
+    "75": "e9c0d300d976d43fb69cd4a70e099a8dea053a66 closed",
+    "87": "f0ab43a17f9ff61d7cfce08d2e7a3e2087f56d21 closed",
     "109": "9310bcfa43bbd0a4dadea5f934d941793a66a504",
     "110": "fca47489c7b9f55a4fc20e0ed91b6cce27206f7e",
     "111": "7c85b1b664cf7e87bac5b3dc2867b359ed75f7a5",
     "112": "301f8285c7b0336b1f938a53a9db760c6d0a41d3",
     "113": "504e3e575309303fcf6acdf5111c9280d72b9645",
-    "fix/target-auras-range": "62b63cba71fdf417ddd4d92d8e9af518fe8fc50e",
-    "fix/merchant-buyback-altclick": "8655d4d19db79ff4378f074b28a900cfb103f138",
-    "fix/unskinned-windows": "2cec54547d0af53ddc9f15701a45337f40941c35",
-    "skin/more-addons": "3b7ba92de4ed3b91972ca528e90c40133030a1f3",
-    "fix/chat-combat-log-button": "38c2fabe868778a0bf0bcbc8ed57bd24f51b54d1"
+    "fix/chat-combat-log-button": "38c2fabe868778a0bf0bcbc8ed57bd24f51b54d1 branch without a pull request",
+    "fix/merchant-buyback-altclick": "8655d4d19db79ff4378f074b28a900cfb103f138 branch without a pull request",
+    "fix/target-auras-range": "62b63cba71fdf417ddd4d92d8e9af518fe8fc50e branch without a pull request",
+    "fix/unskinned-windows": "2cec54547d0af53ddc9f15701a45337f40941c35 branch without a pull request",
+    "skin/more-addons": "3b7ba92de4ed3b91972ca528e90c40133030a1f3 branch without a pull request"
   },
   "left_out": {},
-  "included": {
+  "fixes": {
     "29": {
+      "title": "[Chat] RealLinks: don't replay Battle.net whispers, fix currency link color",
       "commit": "486001895d3d42698143083f7d78614458df293a",
-      "title": "[Chat] RealLinks: don't replay Battle.net whispers, fix currency link color"
+      "status": "closed"
     },
     "73": {
+      "title": "[Tooltip] Fix unit names flashing in gold",
       "commit": "da343a74d4dd9f6b3dd0064296cbc61b429a6dbb",
-      "title": "[Tooltip] Fix unit names flashing in gold"
+      "status": "closed"
     },
     "75": {
+      "title": "[Chat] Fix World refresh popup position and skin",
       "commit": "e9c0d300d976d43fb69cd4a70e099a8dea053a66",
-      "title": "[Chat] Fix World refresh popup position and skin"
+      "status": "closed"
     },
     "87": {
+      "title": "[ActionBars] Fix empty buttons staying visible",
       "commit": "f0ab43a17f9ff61d7cfce08d2e7a3e2087f56d21",
-      "title": "[ActionBars] Fix empty buttons staying visible"
+      "status": "closed"
     },
     "109": {
+      "title": "[MiniMap] Fix right-click on the group finder eye",
       "commit": "9310bcfa43bbd0a4dadea5f934d941793a66a504",
-      "title": "[MiniMap] Fix right-click on the group finder eye"
+      "status": ""
     },
     "110": {
+      "title": "[MiniMap] Fix \"Guild Finder\" text in the menu",
       "commit": "fca47489c7b9f55a4fc20e0ed91b6cce27206f7e",
-      "title": "[MiniMap] Fix \"Guild Finder\" text in the menu"
+      "status": ""
     },
     "111": {
+      "title": "[Skins] Add skin for Global Ignore List",
       "commit": "7c85b1b664cf7e87bac5b3dc2867b359ed75f7a5",
-      "title": "[Skins] Add skin for Global Ignore List"
+      "status": ""
     },
     "112": {
+      "title": "[Skins] Add skin for Forever Appearance Browser",
       "commit": "301f8285c7b0336b1f938a53a9db760c6d0a41d3",
-      "title": "[Skins] Add skin for Forever Appearance Browser"
+      "status": ""
     },
     "113": {
+      "title": "[UnitFrames] Keep arena frames off the right bars",
       "commit": "504e3e575309303fcf6acdf5111c9280d72b9645",
-      "title": "[UnitFrames] Keep arena frames off the right bars"
-    },
-    "fix/target-auras-range": {
-      "commit": "62b63cba71fdf417ddd4d92d8e9af518fe8fc50e",
-      "title": ""
-    },
-    "fix/merchant-buyback-altclick": {
-      "commit": "8655d4d19db79ff4378f074b28a900cfb103f138",
-      "title": ""
-    },
-    "fix/unskinned-windows": {
-      "commit": "2cec54547d0af53ddc9f15701a45337f40941c35",
-      "title": ""
-    },
-    "skin/more-addons": {
-      "commit": "3b7ba92de4ed3b91972ca528e90c40133030a1f3",
-      "title": ""
+      "status": ""
     },
     "fix/chat-combat-log-button": {
+      "title": "",
       "commit": "38c2fabe868778a0bf0bcbc8ed57bd24f51b54d1",
-      "title": ""
+      "status": "branch without a pull request"
+    },
+    "fix/merchant-buyback-altclick": {
+      "title": "",
+      "commit": "8655d4d19db79ff4378f074b28a900cfb103f138",
+      "status": "branch without a pull request"
+    },
+    "fix/target-auras-range": {
+      "title": "",
+      "commit": "62b63cba71fdf417ddd4d92d8e9af518fe8fc50e",
+      "status": "branch without a pull request"
+    },
+    "fix/unskinned-windows": {
+      "title": "",
+      "commit": "2cec54547d0af53ddc9f15701a45337f40941c35",
+      "status": "branch without a pull request"
+    },
+    "skin/more-addons": {
+      "title": "",
+      "commit": "3b7ba92de4ed3b91972ca528e90c40133030a1f3",
+      "status": "branch without a pull request"
     }
-  }
+  },
+  "finished": {},
+  "broken": ""
 }
