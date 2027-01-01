@@ -23,7 +23,7 @@
  	["assistedcombat"] = false,					-- Simple Assisted Combat Icon skin
  	["atlasloot"] = false,						-- AtlasLoot skin
  	["bigwigs"] = false,						-- BigWigs skin
-@@ -68,7 +69,9 @@
+@@ -68,10 +69,14 @@
  	["dbm"] = false,							-- DBM skin
  	["details"] = false,						-- Details skin
  	["dominos"] = false,						-- Dominos skin
@@ -33,7 +33,12 @@
  	["macro_toolkit"] = false,					-- Macro Toolkit skin
  	["mount_journal_enhanced"] = false,			-- Mount Journal Enhanced skin
  	["my_role_play"] = false,					-- MyRolePlay skin
-@@ -83,6 +86,7 @@
++	["layer_anarchy"] = false,					-- Layer Anarchy skin
++	["layer_swap"] = false,						-- LayerSwap skin
+ 	["naowh_forever"] = false,					-- NaowhForever skin
+ 	["opie"] = false,							-- OPie skin
+ 	["plater"] = false,							-- Plater skin
+@@ -83,6 +88,7 @@
  	["skada"] = false,							-- Skada skin
  	["vanaskos"] = false,						-- VanasKoS skin
  	["weak_auras"] = false,						-- WeakAuras skin
@@ -846,6 +851,279 @@
 +	end)
 +end)
 --- /dev/null
++++ b/ShestakUI/Modules/Skins/LayerAnarchy.lua
+@@ -0,0 +1,120 @@
++local T, C, L = unpack(ShestakUI)
++if C.skins.blizzard_frames ~= true or C.skins.layer_anarchy ~= true then return end
++
++----------------------------------------------------------------------------------------
++--	Layer Anarchy skin
++----------------------------------------------------------------------------------------
++local frame = CreateFrame("Frame")
++frame:RegisterEvent("PLAYER_LOGIN")
++frame:SetScript("OnEvent", function()
++	if not C_AddOns.IsAddOnLoaded("LayerAnarchy") then return end
++
++	-- The edge turns green or orange while something happens, otherwise it's gray
++	local function UpdateBorder(self)
++		local r, g, b = unpack(self.edge)
++		if max(r, g, b) - min(r, g, b) < 0.1 then
++			r, g, b = unpack(C.media.border_color)
++		end
++		self:SetBackdropBorderColor(r, g, b)
++	end
++
++	-- Everything with an edge: the box and its small version, panels, buttons, switches
++	local function SkinBox(box)
++		for _, region in next, {box:GetRegions()} do
++			if region:IsObjectType("Texture") and region:GetDrawLayer() ~= "ARTWORK" then
++				region:SetTexture(nil)
++			end
++		end
++
++		local isPanel = box.line1 or box.head
++		local isWindow = isPanel or box.glyph
++		box:SetTemplate(isWindow and "Transparent" or "Overlay")
++		if isPanel then -- solid as in the addon, otherwise what is behind it shines through the text
++			box:SetBackdropColor(unpack(C.media.backdrop_color))
++		end
++		hooksecurefunc(box.edges[1], "SetVertexColor", function() UpdateBorder(box) end)
++		UpdateBorder(box)
++
++		if box:IsObjectType("Button") and not isWindow then
++			box:HookScript("OnEnter", T.SetModifiedBackdrop)
++			box:HookScript("OnLeave", T.SetOriginalBackdrop)
++			box:HookScript("OnLeave", UpdateBorder)
++		end
++
++		if box.close then
++			box.close.glyph:Hide()
++			T.SkinCloseButton(box.close)
++			box.close:ClearAllPoints()
++			box.close:SetPoint("RIGHT")
++		end
++	end
++
++	local function SetFont(fs, font, size, style)
++		if font == C.media.normal_font then return end
++		fs:SetFont(C.media.normal_font, size, style)
++		fs.cur = nil -- the addon measures the text again
++	end
++
++	local function SkinSlider(slider)
++		slider:CreateBackdrop("Overlay")
++		slider.backdrop:SetPoint("TOPLEFT", 0, -4)
++		slider.backdrop:SetPoint("BOTTOMRIGHT", 0, 4)
++		for _, region in next, {slider:GetRegions()} do
++			if region:GetDrawLayer() == "BACKGROUND" then
++				region:SetTexture(nil)
++			end
++		end
++		hooksecurefunc(slider.readout, "SetFont", SetFont)
++	end
++
++	local function SkinChildren(parent)
++		for _, child in next, {parent:GetChildren()} do
++			if not child.isSkinned then
++				child.isSkinned = true
++
++				for _, region in next, {child:GetRegions()} do
++					if region:IsObjectType("FontString") then
++						SetFont(region, region:GetFont())
++					end
++				end
++
++				if child.edges then
++					SkinBox(child)
++				elseif child:IsObjectType("Slider") then
++					SkinSlider(child)
++				elseif child.Track then
++					T.SkinScrollBar(child)
++				elseif child.buttons then -- notice, its buttons are added when they are needed
++					hooksecurefunc(child, "SetShown", SkinChildren)
++				end
++			end
++
++			if not child.Track and not child.ScrollBox then
++				SkinChildren(child)
++			end
++		end
++	end
++
++	local skins = {
++		LayerAnarchyBox = function(box)
++			SkinChildren(box:GetParent())
++			hooksecurefunc(LayerAnarchyLayers, "SetHeight", SkinChildren) -- new rows
++		end,
++		LayerAnarchyReport = function(report)
++			SkinBox(report)
++			SkinChildren(report)
++		end
++	}
++
++	for name, skin in next, skins do
++		if _G[name] then
++			skin(_G[name])
++		end
++	end
++
++	hooksecurefunc("CreateFrame", function(_, name)
++		if skins[name] then
++			C_Timer.After(0, function() skins[name](_G[name]) end)
++		end
++	end)
++end)
+--- /dev/null
++++ b/ShestakUI/Modules/Skins/LayerSwap.lua
+@@ -0,0 +1,147 @@
++local T, C, L = unpack(ShestakUI)
++if C.skins.blizzard_frames ~= true or C.skins.layer_swap ~= true then return end
++
++----------------------------------------------------------------------------------------
++--	LayerSwap skin
++----------------------------------------------------------------------------------------
++local frame = CreateFrame("Frame")
++frame:RegisterEvent("PLAYER_LOGIN")
++frame:SetScript("OnEvent", function()
++	if not C_AddOns.IsAddOnLoaded("LayerSwap") then return end
++
++	-- How much you can see through the panel and the mini bar is an option of the addon,
++	-- so they keep their background and only get a border
++	local function SetBorder(window, isShown)
++		local r, g, b = unpack(C.media.border_color)
++		window:SetBackdropColor(0, 0, 0, 0)
++		window:SetBackdropBorderColor(r, g, b, isShown and 1 or 0)
++		window.iborder:SetShown(isShown)
++		window.oborder:SetShown(isShown)
++	end
++
++	local function SkinMini(mini)
++		mini:SetTemplate("Transparent")
++		SetBorder(mini, LayerSwapDB.miniBackground ~= 0)
++		hooksecurefunc(mini.bg, "SetColorTexture", function(_, _, _, _, alpha) -- option "Mini bar background"
++			SetBorder(mini, alpha > 0)
++		end)
++	end
++
++	-- Menus and dialogs are solid, they open on top of other windows
++	local function SkinPopup(popup)
++		popup:SetTemplate("Transparent")
++		popup:SetBackdropColor(unpack(C.media.backdrop_color))
++	end
++
++	local function SkinField(field)
++		T.SkinEditBox(field)
++		field.backdrop:SetPoint("TOPLEFT", -5, 1)
++		field.backdrop:SetPoint("BOTTOMRIGHT", 0, -1)
++	end
++
++	-- The panel has no name
++	local panel
++	local function SkinPanel()
++		panel:SetTemplate("Transparent")
++		for _, line in next, panel.edges do
++			line:SetTexture(nil)
++		end
++		SetBorder(panel, panel.edges[1]:IsShown())
++		hooksecurefunc(panel.edges[1], "SetShown", function(_, isShown) -- option "Panel edges"
++			SetBorder(panel, isShown)
++		end)
++
++		T.SkinCloseButton(panel.closeButton)
++		panel.closeButton:SetPoint("TOPRIGHT", -8, -7)
++		panel.lineButton:SkinButton()
++		panel.swapButton:SkinButton()
++		panel.hostButton:SkinButton()
++
++		for _, region in next, {panel.lang:GetRegions()} do
++			if region:IsObjectType("Texture") and region:GetDrawLayer() ~= "ARTWORK" then
++				region:SetTexture(nil)
++			end
++		end
++		panel.lang:SetTemplate("Overlay")
++		panel.lang:HookScript("OnEnter", T.SetModifiedBackdrop)
++		panel.lang:HookScript("OnLeave", T.SetOriginalBackdrop)
++	end
++
++	local function SkinOptions(options)
++		for _, check in next, options.checks do
++			T.SkinCheckBox(check, 26)
++		end
++
++		for _, slider in next, options.sliders do
++			T.SkinSlider(slider)
++			if slider.label then -- the bar starts below its name
++				slider:SetPoint("TOPLEFT", slider.label, "BOTTOMLEFT", -14, -6)
++			end
++		end
++
++		for _, sign in next, {"Minus", "Plus"} do
++			local button = _G["LayerSwapOptionLeaveAfter"..sign]
++			T.SkinExpandOrCollapse(button)
++			button:SetNormalTexture("Interface\\Buttons\\UI-"..sign.."Button-Up")
++		end
++
++		LayerSwapOptionGreetingSave:SkinButton()
++		LayerSwapOptionsOpen:SkinButton()
++		LayerSwapOptionsReset:SkinButton()
++		SkinField(options.greetField)
++
++		local bar = options.scrollBar
++		bar:StripTextures()
++		bar.thumbbg = CreateFrame("Frame", nil, bar)
++		bar.thumbbg:SetAllPoints(bar:GetThumbTexture())
++		bar.thumbbg:SetTemplate("Overlay")
++
++		-- Window with a link
++		local link = options.alsoLink
++		SkinPopup(link)
++		for _, child in next, {link:GetChildren()} do
++			if child:IsObjectType("Button") then
++				T.SkinCloseButton(child)
++			end
++		end
++		link.field:SetFrameLevel(link.field:GetFrameLevel() + 1)
++		SkinField(link.field)
++	end
++
++	local skins = {
++		LayerSwapBackBox = function(box)
++			SkinPopup(box)
++			T.SkinCheckBox(box.again)
++			box.off:SkinButton()
++			box.later:SkinButton()
++		end,
++		LayerSwapMenu = SkinPopup,
++		LayerSwapMini = SkinMini,
++		LayerSwapOptions = SkinOptions,
++		LayerSwapSettingsMenu = SkinPopup
++	}
++
++	for name, skin in next, skins do
++		if _G[name] then
++			skin(_G[name])
++		end
++	end
++
++	hooksecurefunc("CreateFrame", function(_, name, parent, template)
++		if skins[name] then
++			C_Timer.After(0, function() skins[name](_G[name]) end)
++		elseif template == "UIPanelCloseButton" and parent and parent.edges and not panel then
++			C_Timer.After(0, function()
++				if parent.swapButton and parent.hostButton then
++					panel = parent
++					SkinPanel()
++				end
++			end)
++		elseif panel and parent == panel and not name and template == "BackdropTemplate" then -- language menu
++			C_Timer.After(0, function()
++				SkinPopup(panel.langMenu)
++				panel.langMenu.fold.yes:SkinButton()
++			end)
++		end
++	end)
++end)
+--- /dev/null
 +++ b/ShestakUI/Modules/Skins/Zmap.lua
 @@ -0,0 +1,154 @@
 +local T, C, L = unpack(ShestakUI)
@@ -1216,7 +1494,7 @@
  	<Script file="Modules\Skins\AssistedCombat.lua"/>
  	<Script file="Modules\Skins\AtlasLoot.lua"/>
  	<Script file="Modules\Skins\Aurora.lua"/>
-@@ -198,7 +199,9 @@
+@@ -198,10 +199,14 @@
  	<Script file="Modules\Skins\DBM.lua"/>
  	<Script file="Modules\Skins\Details.lua"/>
  	<Script file="Modules\Skins\Dominos.lua"/>
@@ -1226,7 +1504,12 @@
  	<Script file="Modules\Skins\MacroToolkit.lua"/>
  	<Script file="Modules\Skins\MountJournalEnhanced.lua"/>
  	<Script file="Modules\Skins\MyRolePlay.lua"/>
-@@ -213,6 +216,7 @@
++	<Script file="Modules\Skins\LayerAnarchy.lua"/>
++	<Script file="Modules\Skins\LayerSwap.lua"/>
+ 	<Script file="Modules\Skins\NaowhForever.lua"/>
+ 	<Script file="Modules\Skins\OPie.lua"/>
+ 	<Script file="Modules\Skins\Plater.lua"/>
+@@ -213,6 +218,7 @@
  	<Script file="Modules\Skins\Skada.lua"/>
  	<Script file="Modules\Skins\VanasKoS.lua"/>
  	<Script file="Modules\Skins\WeakAuras.lua"/>
@@ -1244,7 +1527,7 @@
  L.skins_assistedcombat = "Simple Assisted Combat Icon"
  L.skins_atlasloot = "AtlasLoot"
  L.skins_bigwigs = "BigWigs"
-@@ -101,7 +102,9 @@
+@@ -101,10 +102,14 @@
  L.skins_dbm = "DBM"
  L.skins_details = "Details"
  L.skins_dominos = "Dominos"
@@ -1254,7 +1537,12 @@
  L.skins_macro_toolkit = "Macro Toolkit"
  L.skins_mount_journal_enhanced = "Mount Journal Enhanced"
  L.skins_my_role_play = "MyRolePlay"
-@@ -118,6 +121,7 @@
++L.skins_layer_anarchy = "Layer Anarchy"
++L.skins_layer_swap = "LayerSwap"
+ L.skins_naowh_forever = "NaowhForever"
+ L.skins_naowh_forever_desc = "Needs the default skin in NaowhForever (Settings, Colors, Skin), not \"Forever\""
+ L.skins_opie = "OPie"
+@@ -118,6 +123,7 @@
  L.skins_skada = "Skada"
  L.skins_vanaskos = "VanasKoS"
  L.skins_weak_auras = "WeakAuras"
@@ -1272,7 +1560,7 @@
  		{"assistedcombat"},
  		{"atlasloot"},
  		{"bigwigs"},
-@@ -1471,7 +1472,9 @@
+@@ -1471,10 +1472,14 @@
  		{"dbm"},
  		{"details"},
  		{"dominos"},
@@ -1282,7 +1570,12 @@
  		{"macro_toolkit"},
  		{"mount_journal_enhanced"},
  		{"my_role_play"},
-@@ -1486,6 +1489,7 @@
++		{"layer_anarchy"},
++		{"layer_swap"},
+ 		{"naowh_forever"},
+ 		{"opie"},
+ 		{"plater"},
+@@ -1486,6 +1491,7 @@
  		{"skada"},
  		{"vanaskos"},
  		{"weak_auras"},

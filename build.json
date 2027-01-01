@@ -1,7 +1,7 @@
 {
-  "tag": "1.2.6-build.38",
+  "tag": "1.2.6-build.39",
   "base": "dc526db54130159758324145470368bb0849c28d",
-  "digest": "aae5123fb09a9f31dd09d5e0d824411a080bb7284d524499506035a57e512b40",
+  "digest": "469b9effb80b43022307c48153f0fc4faa1ca67873fe62400d3d854777be5d61",
   "seen": {
     "29": "486001895d3d42698143083f7d78614458df293a closed",
     "31": "b0be34bdda97e5327c15b5cafdedf539d57c7783 closed",
@@ -19,7 +19,7 @@
     "fix/target-auras-range": "62b63cba71fdf417ddd4d92d8e9af518fe8fc50e branch without a pull request",
     "fix/unskinned-windows": "2cec54547d0af53ddc9f15701a45337f40941c35 branch without a pull request",
     "patches/fps-memory-every-10-seconds.patch": "6aee261d5a4a9b23155a4f6b159fe703ee580aa849ad493eaaff3160c3864343",
-    "skin/more-addons": "3b7ba92de4ed3b91972ca528e90c40133030a1f3 branch without a pull request"
+    "skin/more-addons": "8050d802373b03a95a573319e450c3e43cf09e5d branch without a pull request"
   },
   "left_out": {},
   "fixes": {
@@ -105,7 +105,7 @@
     },
     "skin/more-addons": {
       "title": "",
-      "commit": "3b7ba92de4ed3b91972ca528e90c40133030a1f3",
+      "commit": "8050d802373b03a95a573319e450c3e43cf09e5d",
       "status": "branch without a pull request"
     }
   },

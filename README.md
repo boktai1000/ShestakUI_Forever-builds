@@ -4,9 +4,9 @@
 
 **Unofficial.** If something breaks, try the [official version](https://github.com/Wetxius/ShestakUI_Forever) before you report it to the author.
 
-## Newest build: 1.2.6-build.38
+## Newest build: 1.2.6-build.39
 
-[**Download**](https://github.com/boktai1000/ShestakUI_Forever-builds/releases/download/1.2.6-build.38/ShestakUI-1.2.6-build.38.zip) · Jan 01, 2027, 15:34 UTC · [all builds](https://github.com/boktai1000/ShestakUI_Forever-builds/releases)
+[**Download**](https://github.com/boktai1000/ShestakUI_Forever-builds/releases/download/1.2.6-build.39/ShestakUI-1.2.6-build.39.zip) · Jan 01, 2027, 16:49 UTC · [all builds](https://github.com/boktai1000/ShestakUI_Forever-builds/releases)
 
 Official [1.2.6 at dc526db](https://github.com/Wetxius/ShestakUI_Forever/commit/dc526db54130159758324145470368bb0849c28d) + 17 fixes
 
