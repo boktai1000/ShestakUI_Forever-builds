@@ -1,7 +1,7 @@
 {
-  "tag": "1.2.6-build.39",
-  "base": "dc526db54130159758324145470368bb0849c28d",
-  "digest": "469b9effb80b43022307c48153f0fc4faa1ca67873fe62400d3d854777be5d61",
+  "tag": "1.2.6-build.40",
+  "base": "460c81e84badb70bc30c4796eeacaf41bb9aec39",
+  "digest": "bbf2ef8104f9147df8cb57eaa625365738141261da2162df97cf78c0a7d77d81",
   "seen": {
     "29": "486001895d3d42698143083f7d78614458df293a closed",
     "31": "b0be34bdda97e5327c15b5cafdedf539d57c7783 closed",
@@ -12,15 +12,16 @@
     "73": "da343a74d4dd9f6b3dd0064296cbc61b429a6dbb closed",
     "75": "e9c0d300d976d43fb69cd4a70e099a8dea053a66 closed",
     "87": "f0ab43a17f9ff61d7cfce08d2e7a3e2087f56d21 closed",
-    "111": "7c85b1b664cf7e87bac5b3dc2867b359ed75f7a5",
+    "111": "ef494bf0dee0abeb3eb66ba7025841ff71442536",
     "112": "301f8285c7b0336b1f938a53a9db760c6d0a41d3",
-    "115": "07364cc649c180b49b649bde73da358e8c97a61e",
+    "115": "0b2de25a6feb20492e78e9c7e3c319b7370e8481 closed",
+    "117": "b66b6787811dcebc2e3406f38b2f4ef8083396dd",
     "fix/arena-frames-right-bars": "504e3e575309303fcf6acdf5111c9280d72b9645 branch without a pull request",
     "fix/merchant-buyback-altclick": "8655d4d19db79ff4378f074b28a900cfb103f138 branch without a pull request",
     "fix/target-auras-range": "62b63cba71fdf417ddd4d92d8e9af518fe8fc50e branch without a pull request",
     "fix/unskinned-windows": "2cec54547d0af53ddc9f15701a45337f40941c35 branch without a pull request",
     "patches/fps-memory-every-10-seconds.patch": "6aee261d5a4a9b23155a4f6b159fe703ee580aa849ad493eaaff3160c3864343",
-    "skin/more-addons": "8050d802373b03a95a573319e450c3e43cf09e5d branch without a pull request"
+    "skin/more-addons": "68fc6db6c47fda996debfc31fc6ea2d588486c3d branch without a pull request"
   },
   "left_out": {},
   "fixes": {
@@ -71,7 +72,7 @@
     },
     "111": {
       "title": "[Skins] Add skin for Global Ignore List",
-      "commit": "7c85b1b664cf7e87bac5b3dc2867b359ed75f7a5",
+      "commit": "ef494bf0dee0abeb3eb66ba7025841ff71442536",
       "status": ""
     },
     "112": {
@@ -80,8 +81,13 @@
       "status": ""
     },
     "115": {
-      "title": "[Skins] Add skins for Layer Anarchy and LayerSwap",
-      "commit": "07364cc649c180b49b649bde73da358e8c97a61e",
+      "title": "[Skins] Add skin for LayerSwap",
+      "commit": "0b2de25a6feb20492e78e9c7e3c319b7370e8481",
+      "status": "closed"
+    },
+    "117": {
+      "title": "[Skins] Update AtlasLoot skin for Forever",
+      "commit": "b66b6787811dcebc2e3406f38b2f4ef8083396dd",
       "status": ""
     },
     "fix/arena-frames-right-bars": {
@@ -111,7 +117,7 @@
     },
     "skin/more-addons": {
       "title": "",
-      "commit": "8050d802373b03a95a573319e450c3e43cf09e5d",
+      "commit": "68fc6db6c47fda996debfc31fc6ea2d588486c3d",
       "status": "branch without a pull request"
     }
   },
