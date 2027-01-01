@@ -19,10 +19,11 @@ env:
   # Pull requests by these people go in on their own. Anyone else's waits until you add
   # their name here, because anybody can open one. "everyone" lets all of them in.
   AUTHORS: boktai1000 Wetxius
-  # Numbers of pull requests to leave out, for example: 57 82
+  # Numbers of pull requests to leave out, for example: 57 82. A pull request that was in once
+  # stays in when it is closed without a merge. If Wetxius fixed it himself, add its number here.
   SKIP: ''
   # What goes in without an open pull request: numbers of closed ones, and names of branches in
-  # FORK. Open pull requests can be listed too: then they stay in when they are closed.
+  # FORK.
   ALSO: 29 73 75 87 fix/target-auras-range fix/merchant-buyback-altclick fix/unskinned-windows skin/more-addons fix/arena-frames-right-bars fix/chat-combat-log-button
   FORK: boktai1000/ShestakUI_Forever
   # ==================================================================================
@@ -47,7 +48,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          FORCE: ${{ inputs.force || github.event_name == 'push' }}
+          FORCE: ${{ inputs.force }}
           GIT_AUTHOR_NAME: github-actions[bot]
           GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
           GIT_COMMITTER_NAME: github-actions[bot]
@@ -106,13 +107,21 @@ jobs:
           skip = re.findall(r'\d+', os.environ['SKIP'])
           also = list(dict.fromkeys(filter(None, re.split(r'[\s,]+', os.environ['ALSO']))))
           seen, left_out, done = {'main': main}, {}, []
+          state = HERE / 'build.json'
+          last = json.loads(state.read_text('utf-8')) if state.exists() else {}
 
           # Closed pull requests from ALSO. Merged ones are part of main already.
-          numbers = [key for key in also if key.isdigit() and key not in {pr['key'] for pr in prs}]
+          # And what was in the last build: it stays in, unless it was merged.
+          earlier = [key for key in last.get('included', {}) if key.isdigit() and key not in also and key not in skip]
+          numbers = [key for key in also + earlier if key.isdigit() and key not in {pr['key'] for pr in prs}]
           if numbers:
               closed = {pr['key']: pr for pr in pulls('state=closed')}
               for key in numbers:
-                  if key not in closed:
+                  if key in earlier:
+                      pr = closed.get(key)  # if ALSO names its branch, that counts: GitHub doesn't update closed ones
+                      if pr and pr['state'] == 'closed' and pr['head'].partition(':')[2] not in also:
+                          prs.append(pr)
+                  elif key not in closed:
                       seen[key], left_out[key] = 'missing', 'the ALSO setting names it, but there is no such pull request'
                   elif closed[key]['state'] == 'merged':
                       done.append(key)
@@ -146,11 +155,9 @@ jobs:
                   seen[key] = 'waiting'
                   left_out[key] = f"opened by {pr['author']}, who is not in the AUTHORS setting"
               else:
-                  seen[key] = pr['commit']
+                  seen[key] = f"{pr['commit']} closed" if key in earlier and pr['state'] == 'closed' else pr['commit']
                   todo.append(pr)
 
-          state = HERE / 'build.json'
-          last = json.loads(state.read_text('utf-8')) if state.exists() else {}
           if last.get('seen') == seen and os.environ['FORCE'] != 'true':
               # If the release itself is missing (GitHub hiccup last time), build it again.
               if 'not found' not in attempt('gh', 'release', 'view', last['version']).stderr:
@@ -227,7 +234,7 @@ jobs:
           def conflict(a, b):
               return attempt('git', '-C', WORK, 'merge-tree', '--write-tree', a, b).returncode == 1
 
-          included = []
+          included, idle = [], []
           for pr in todo:
               start = git('rev-parse', 'HEAD')
               merge = attempt('git', '-C', WORK, 'merge', '-q', '--no-ff', '-m', label(pr['key']), pr['commit'])
@@ -243,7 +250,11 @@ jobs:
               else:
                   found = check()
                   why = [text for new, old in zip(found, (errors, others)) for key, text in new.items() if key not in old]
-              if why:
+              if not why and not attempt('git', '-C', WORK, 'diff', '--quiet', start, 'HEAD').returncode:
+                  idle.append(pr['key'])  # Wetxius has the same change now, or another part of the build
+                  print(f"{label(pr['key'])} changes nothing any more")
+                  git('reset', '-q', '--hard', start)
+              elif why:
                   git('reset', '-q', '--hard', start)
                   left_out[pr['key']] = '; '.join(why)
                   print(f"{label(pr['key'])} left out: {'; '.join(why)}")
@@ -264,6 +275,11 @@ jobs:
           tags = run('git', 'ls-remote', '--tags', 'origin', tries=4)
           build = 1 + max(map(int, re.findall(r'(?m)-build\.(\d+)$', tags)), default=0)
           version = f"{re.sub(r'[^\w.]', '', field('Version')) or '0'}-build.{build}"
+          # The same code as in the newest build (a pull request was merged, say): only new texts, no new release.
+          code = ' '.join(git('rev-parse', f'HEAD:{folder}') for folder in folders)
+          same = last.get('code') == code and os.environ['FORCE'] != 'true' and not attempt('gh', 'release', 'view', last['version']).returncode
+          if same:
+              version = last['version']
           file = f'{SOURCE.split("/")[1]}-{version}.zip'
 
           for toc in HERE.glob('*/*.toc'):
@@ -309,13 +325,15 @@ jobs:
               changes += [f'- `main`: {clean(line)}' for line in lines[:15]]
               changes += [f'- `main`: {len(lines) - 15} more commits'] if len(lines) > 15 else []
           if last and changes:
-              notes += ['', f"**Changed since {last['version']}**", *changes]
+              notes += ['', '**Changed without a new build**' if same else f"**Changed since {last['version']}**", *changes]
 
           notes += ['', '**In this build**'] if included else []
           for n, pr in now.items():
               kind = '' if pr['state'] == 'open' else f", {pr['state']}"
               notes.append(f"- {' '.join([link(n), titles[n]]).strip()} (`{pr['commit'][:7]}`{kind})")
           remarks = [*others.values(), *(f'no .toc or .xml file lists `{f}`, so the game does not load it' for f in sorted(unused - unused_on_main))]
+          if idle:
+              remarks.append(f"changes nothing any more, Wetxius's code or another part has it: {', '.join(map(link, idle))}")
           if done:
               remarks.append(f"already merged into main, can be removed from the ALSO setting: {', '.join(map(link, done))}")
           notes = '\n'.join(notes + [f'\nNote: {remark}.' for remark in remarks]) + '\n'
@@ -345,34 +363,40 @@ jobs:
           Don't edit the other files here, the next build overwrites them.
           ''', 'utf-8')
           state.write_text(json.dumps({
-              'version': version, 'base': base, 'seen': seen, 'left_out': left_out,
+              'version': version, 'base': base, 'code': code, 'seen': seen, 'left_out': left_out,
               'included': {pr['key']: {'commit': pr['commit'], 'title': titles[pr['key']]} for pr in included},
           }, indent=2, ensure_ascii=False) + '\n', 'utf-8')
 
 
           # -------------------------------------------------------------------------- Publish
           run('git', 'add', '-A')
-          run('git', 'commit', '-q', '-m', f'Build {version} ({base[:7]} + {count})',
+          run('git', 'commit', '-q', '--allow-empty', '-m', f'Update the texts of {version}' if same else f'Build {version} ({base[:7]} + {count})',
               '-m', f"In it: {', '.join(reversed(now)) or 'nothing extra'}")
-          run('git', 'tag', version)
-          run('git', 'archive', '--format=zip', '-o', TEMP / file, 'HEAD', *folders)
-          (TEMP / 'notes.md').write_text(notes, 'utf-8')
-          (TEMP / 'release.json').write_text(json.dumps({'releases': [{  # tells addon managers which game it is for
-              'name': folders[0], 'version': version, 'filename': file, 'nolib': False,
-              'metadata': [{'flavor': 'forever', 'interface': int(i)} for i in re.findall(r'\d+', field('Interface'))],
-          }]}, indent=2) + '\n', 'utf-8')
-          run('git', 'push', '-q', '--atomic', 'origin', f'HEAD:refs/heads/{BRANCH}', f'refs/tags/{version}')
-          run('gh', 'release', 'create', version, TEMP / file, TEMP / 'release.json', '--verify-tag', '--latest',
-              '--title', f"{version}: {base[:7]} + {count}{f' ({len(left_out)} left out)' if left_out else ''}",
-              '--notes-file', TEMP / 'notes.md')
-          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as summary:
-              summary.write(f'## {version}\n\n{notes}')
-          print(f'Published {PAGE}/releases/tag/{version}')
+          if same:
+              run('git', 'push', '-q', 'origin', f'HEAD:refs/heads/{BRANCH}')
+              print(f'The code is the same as in {version}, so there is no new release.')
+          else:
+              run('git', 'tag', version)
+              run('git', 'archive', '--format=zip', '-o', TEMP / file, 'HEAD', *folders)
+              (TEMP / 'notes.md').write_text(notes, 'utf-8')
+              (TEMP / 'release.json').write_text(json.dumps({'releases': [{  # tells addon managers which game it is for
+                  'name': folders[0], 'version': version, 'filename': file, 'nolib': False,
+                  'metadata': [{'flavor': 'forever', 'interface': int(i)} for i in re.findall(r'\d+', field('Interface'))],
+              }]}, indent=2) + '\n', 'utf-8')
+              run('git', 'push', '-q', '--atomic', 'origin', f'HEAD:refs/heads/{BRANCH}', f'refs/tags/{version}')
+              run('gh', 'release', 'create', version, TEMP / file, TEMP / 'release.json', '--verify-tag', '--latest',
+                  '--title', f"{version}: {base[:7]} + {count}{f' ({len(left_out)} left out)' if left_out else ''}",
+                  '--notes-file', TEMP / 'notes.md')
+              with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as summary:
+                  summary.write(f'## {version}\n\n{notes}')
+              print(f'Published {PAGE}/releases/tag/{version}')
 
-          # When something new was left out, end as "failed" once: that makes GitHub send an email.
+          # When something needs a look, end as "failed" once: that makes GitHub send an email.
           alerts = [f"{label(n)}: {why}" for n, why in left_out.items()
                     if n not in last.get('left_out', {})]
+          alerts += [f"PR {pr['key']} was closed without a merge. It stays in the build. If Wetxius fixed it himself, add {pr['key']} to SKIP."
+                     for pr in included if seen[pr['key']].endswith(' closed') and last['seen'].get(pr['key']) != seen[pr['key']]]
           if alerts:
               message = '\n'.join(alerts).replace('%', '%25').replace('\n', '%0A')
-              print(f'::error title={version} is published, but something was left out::{message}')
+              print(f'::error title={version} needs a look::{message}')
               sys.exit(1)
