@@ -6,7 +6,7 @@
 
 ## Newest build: 1.2.6-build.38
 
-[**Download**](https://github.com/boktai1000/ShestakUI_Forever-builds/releases/download/1.2.6-build.38/ShestakUI-1.2.6-build.38.zip) · Jan 01, 2027, 15:18 UTC · [all builds](https://github.com/boktai1000/ShestakUI_Forever-builds/releases)
+[**Download**](https://github.com/boktai1000/ShestakUI_Forever-builds/releases/download/1.2.6-build.38/ShestakUI-1.2.6-build.38.zip) · Jan 01, 2027, 15:34 UTC · [all builds](https://github.com/boktai1000/ShestakUI_Forever-builds/releases)
 
 Official [1.2.6 at dc526db](https://github.com/Wetxius/ShestakUI_Forever/commit/dc526db54130159758324145470368bb0849c28d) + 17 fixes
 
@@ -28,15 +28,6 @@ Official [1.2.6 at dc526db](https://github.com/Wetxius/ShestakUI_Forever/commit/
 - [fix/unskinned-windows](https://github.com/boktai1000/ShestakUI_Forever/tree/fix/unskinned-windows) (branch without a pull request)
 - [fps-memory-every-10-seconds.patch](https://github.com/boktai1000/ShestakUI_Forever-builds/blob/main/patches/fps-memory-every-10-seconds.patch) 
 - [skin/more-addons](https://github.com/boktai1000/ShestakUI_Forever/tree/skin/more-addons) (branch without a pull request)
-
-**Left out**
-- [#109](https://github.com/Wetxius/ShestakUI_Forever/pull/109) [MiniMap] Fix right-click on the group finder eye: conflicts with the official version in `ShestakUI/Modules/Maps/MiniMap.lua`
-- [#110](https://github.com/Wetxius/ShestakUI_Forever/pull/110) [MiniMap] Fix "Guild Finder" text in the menu: conflicts with the official version in `ShestakUI/Modules/Maps/MiniMap.lua`
-- [fix/chat-combat-log-button](https://github.com/boktai1000/ShestakUI_Forever/tree/fix/chat-combat-log-button) : conflicts with the official version in `ShestakUI/Modules/Chat/ChatFrames.lua`
-
-**New from the author since 1.2.6-build.37**
-- dc526db Check CombatLogQuickButtonFrameButton1 exist.
-- 254670c [MiniMap] Fixed QueueStatusButton right-click and replace guildText.
 
 ## Install and update
 
