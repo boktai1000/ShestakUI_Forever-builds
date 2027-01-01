@@ -1,7 +1,7 @@
 {
-  "tag": "1.2.6-build.37",
-  "base": "411dcf208c24ce82568911b4e97c45d0fdc22a64",
-  "digest": "ace7e22ff866e78ac7a01abf60ddeb6d74f7e71635290ffefac83eea9bc6ba7c",
+  "tag": "1.2.6-build.38",
+  "base": "dc526db54130159758324145470368bb0849c28d",
+  "digest": "aae5123fb09a9f31dd09d5e0d824411a080bb7284d524499506035a57e512b40",
   "seen": {
     "29": "486001895d3d42698143083f7d78614458df293a closed",
     "31": "b0be34bdda97e5327c15b5cafdedf539d57c7783 closed",
@@ -12,11 +12,11 @@
     "73": "da343a74d4dd9f6b3dd0064296cbc61b429a6dbb closed",
     "75": "e9c0d300d976d43fb69cd4a70e099a8dea053a66 closed",
     "87": "f0ab43a17f9ff61d7cfce08d2e7a3e2087f56d21 closed",
-    "109": "9310bcfa43bbd0a4dadea5f934d941793a66a504",
-    "110": "fca47489c7b9f55a4fc20e0ed91b6cce27206f7e",
+    "109": "9310bcfa43bbd0a4dadea5f934d941793a66a504 closed",
+    "110": "fca47489c7b9f55a4fc20e0ed91b6cce27206f7e closed",
     "111": "7c85b1b664cf7e87bac5b3dc2867b359ed75f7a5",
     "112": "301f8285c7b0336b1f938a53a9db760c6d0a41d3",
-    "113": "504e3e575309303fcf6acdf5111c9280d72b9645",
+    "fix/arena-frames-right-bars": "504e3e575309303fcf6acdf5111c9280d72b9645 branch without a pull request",
     "fix/chat-combat-log-button": "38c2fabe868778a0bf0bcbc8ed57bd24f51b54d1 branch without a pull request",
     "fix/merchant-buyback-altclick": "8655d4d19db79ff4378f074b28a900cfb103f138 branch without a pull request",
     "fix/target-auras-range": "62b63cba71fdf417ddd4d92d8e9af518fe8fc50e branch without a pull request",
@@ -24,7 +24,11 @@
     "patches/fps-memory-every-10-seconds.patch": "6aee261d5a4a9b23155a4f6b159fe703ee580aa849ad493eaaff3160c3864343",
     "skin/more-addons": "3b7ba92de4ed3b91972ca528e90c40133030a1f3 branch without a pull request"
   },
-  "left_out": {},
+  "left_out": {
+    "109": "conflicts with the official version in `ShestakUI/Modules/Maps/MiniMap.lua`",
+    "110": "conflicts with the official version in `ShestakUI/Modules/Maps/MiniMap.lua`",
+    "fix/chat-combat-log-button": "conflicts with the official version in `ShestakUI/Modules/Chat/ChatFrames.lua`"
+  },
   "fixes": {
     "29": {
       "title": "[Chat] RealLinks: don't replay Battle.net whispers, fix currency link color",
@@ -71,16 +75,6 @@
       "commit": "f0ab43a17f9ff61d7cfce08d2e7a3e2087f56d21",
       "status": "closed"
     },
-    "109": {
-      "title": "[MiniMap] Fix right-click on the group finder eye",
-      "commit": "9310bcfa43bbd0a4dadea5f934d941793a66a504",
-      "status": ""
-    },
-    "110": {
-      "title": "[MiniMap] Fix \"Guild Finder\" text in the menu",
-      "commit": "fca47489c7b9f55a4fc20e0ed91b6cce27206f7e",
-      "status": ""
-    },
     "111": {
       "title": "[Skins] Add skin for Global Ignore List",
       "commit": "7c85b1b664cf7e87bac5b3dc2867b359ed75f7a5",
@@ -91,14 +85,9 @@
       "commit": "301f8285c7b0336b1f938a53a9db760c6d0a41d3",
       "status": ""
     },
-    "113": {
-      "title": "[UnitFrames] Keep arena frames off the right bars",
-      "commit": "504e3e575309303fcf6acdf5111c9280d72b9645",
-      "status": ""
-    },
-    "fix/chat-combat-log-button": {
+    "fix/arena-frames-right-bars": {
       "title": "",
-      "commit": "38c2fabe868778a0bf0bcbc8ed57bd24f51b54d1",
+      "commit": "504e3e575309303fcf6acdf5111c9280d72b9645",
       "status": "branch without a pull request"
     },
     "fix/merchant-buyback-altclick": {

@@ -268,18 +268,7 @@
  					StaticPopup_Hide("CONFIRM_SUMMON")
 --- a/ShestakUI/Modules/Chat/ChatFrames.lua
 +++ b/ShestakUI/Modules/Chat/ChatFrames.lua
-@@ -180,7 +180,9 @@
- 		CombatLogQuickButtonFrame_CustomProgressBar:SetPoint("TOPLEFT", CombatLogQuickButtonFrame_Custom.backdrop, 2, -2)
- 		CombatLogQuickButtonFrame_CustomProgressBar:SetPoint("BOTTOMRIGHT", CombatLogQuickButtonFrame_Custom.backdrop, -2, 2)
- 		CombatLogQuickButtonFrame_CustomProgressBar:SetStatusBarTexture(C.media.texture)
--		CombatLogQuickButtonFrameButton1:SetPoint("BOTTOM", 0, 0)
-+		if CombatLogQuickButtonFrameButton1 then -- Blizzard may not have created it yet at login
-+			CombatLogQuickButtonFrameButton1:SetPoint("BOTTOM", 0, 0)
-+		end
- 	end
- 
- 	if _G[chat] ~= _G["ChatFrame2"] then
-@@ -307,6 +309,14 @@
+@@ -309,6 +309,14 @@
  			self.IsSkinned = true
  		end
  	end)
@@ -382,46 +371,6 @@
  ChatFrameUtil.AddMessageEventFilter("CHAT_MSG_BN_WHISPER", MessageFilter)
  ChatFrameUtil.AddMessageEventFilter("CHAT_MSG_BN_WHISPER_INFORM", MessageFilter)
 \ No newline at end of file
---- a/ShestakUI/Modules/Maps/MiniMap.lua
-+++ b/ShestakUI/Modules/Maps/MiniMap.lua
-@@ -54,6 +54,7 @@
- 	QueueStatusButton:SetPoint("TOP", Minimap, "TOP", 1, -1)
- 	QueueStatusButton:SetParent(Minimap)
- 	QueueStatusButton:SetScale(0.5)
-+	QueueStatusButton:SetFrameLevel(Minimap:GetFrameLevel() + 11)	-- above MinimapArea, which catches right-clicks
- 
- 	hooksecurefunc(QueueStatusButton, "SetPoint", function(self, _, anchor)
- 		if anchor ~= Minimap then
-@@ -228,7 +229,9 @@
- --	Right click menu
- ----------------------------------------------------------------------------------------
- local menuFrame = CreateFrame("Frame", "MinimapRightClickMenu", UIParent, "UIDropDownMenuTemplate")
--local guildText = IsInGuild() and ACHIEVEMENTS_GUILD_TAB or LOOKINGFORGUILD
-+local guildButton = {notCheckable = 1, func = function()
-+	ToggleGuildFrame()
-+end}
- local journalText = T.client == "ruRU" and ENCOUNTER_JOURNAL or ADVENTURE_JOURNAL
- local micromenu = {
- 	{text = CHARACTER_BUTTON, notCheckable = 1, func = function()
-@@ -270,9 +273,7 @@
- 			C_Map.OpenWorldMap()
- 		end
- 	end},
--	{text = guildText, notCheckable = 1, func = function()
--		ToggleGuildFrame()
--	end},
-+	guildButton,
- 	{text = SOCIAL_BUTTON, notCheckable = 1, func = function()
- 		ToggleFriendsFrame()
- 	end},
-@@ -350,6 +351,7 @@
- 			_G.UIErrorsFrame:AddMessage(ERR_NOT_IN_COMBAT, 1.0, 0.2, 0.2, 1.0)
- 			print("|cffffff00"..ERR_NOT_IN_COMBAT.."|r") return
- 		end
-+		guildButton.text = IsInGuild() and ACHIEVEMENTS_GUILD_TAB or LOOKINGFORGUILD	-- guild is not known yet at login
- 		if position:match("LEFT") then
- 			EasyMenu(micromenu, menuFrame, "cursor", 0, 0, "MENU")
- 		else
 --- /dev/null
 +++ b/ShestakUI/Modules/Skins/AllTheThings.lua
 @@ -0,0 +1,101 @@
