@@ -1,0 +1,31 @@
+diff --git a/ShestakUI/Libs/LiteStats/LiteStats.lua b/ShestakUI/Libs/LiteStats/LiteStats.lua
+index ee5f121..b763c32 100644
+--- a/ShestakUI/Libs/LiteStats/LiteStats.lua
++++ b/ShestakUI/Libs/LiteStats/LiteStats.lua
+@@ -387,7 +387,10 @@ if fps.enabled then
+ 	end
+ 
+ 	local memoryt = {}
++	local lastMemoryUpdate, lastTotalMemory = 0, 0
+ 	local function UpdateMemory()
++		-- UpdateAddOnMemoryUsage is expensive, the tooltip refreshes every second while hovered
++		if GetTime() - lastMemoryUpdate < 10 then return lastTotalMemory end
+ 		local totalMemory = 0
+ 		UpdateAddOnMemoryUsage()
+ 		wipe(memoryt)
+@@ -398,6 +401,7 @@ if fps.enabled then
+ 			totalMemory = totalMemory + memory
+ 		end
+ 		table.sort(memoryt, sortdesc)
++		lastMemoryUpdate, lastTotalMemory = GetTime(), totalMemory
+ 		return totalMemory
+ 	end
+ 
+@@ -504,6 +508,7 @@ if fps.enabled then
+ 				UpdateAddOnMemoryUsage()
+ 				print(format("|cff66C6FF%s:|r %s", L_STATS_GARBAGE_COLLECTED, formatmem(before - gcinfo())))
+ 				self.timer, self.text.elapsed = nil, 5
++				lastMemoryUpdate = 0
+ 				self:GetScript("OnEnter")(self)
+ 			elseif button == "LeftButton" then
+ 				if AddonList:IsShown() then
