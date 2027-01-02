@@ -1,7 +1,7 @@
 {
-  "tag": "1.2.6-build.42",
+  "tag": "1.2.6-build.43",
   "base": "85968d808c10ee8719132556a085bf66a4f9caf0",
-  "digest": "31abbc123716f226dafa661f874e28a22d928a2bd6dff3379ca56f976ba7764b",
+  "digest": "2b3575c388fb5c6f8ec5ae9dc309f7e41b2ef7b8f24c5185b1585a7f3cd9eda9",
   "seen": {
     "29": "486001895d3d42698143083f7d78614458df293a closed",
     "31": "b0be34bdda97e5327c15b5cafdedf539d57c7783 closed",
@@ -14,6 +14,7 @@
     "87": "f0ab43a17f9ff61d7cfce08d2e7a3e2087f56d21 closed",
     "115": "0b2de25a6feb20492e78e9c7e3c319b7370e8481 closed",
     "122": "b73a72751174a1cf1719e3b6174f8b863e59bf4a",
+    "124": "106ad3f37b618047c087e8478836e82da4226501",
     "fix/arena-frames-right-bars": "504e3e575309303fcf6acdf5111c9280d72b9645 branch without a pull request",
     "fix/merchant-buyback-altclick": "8655d4d19db79ff4378f074b28a900cfb103f138 branch without a pull request",
     "fix/target-auras-range": "62b63cba71fdf417ddd4d92d8e9af518fe8fc50e branch without a pull request",
@@ -76,6 +77,11 @@
     "122": {
       "title": "[Skins] Add skin for Zmap",
       "commit": "b73a72751174a1cf1719e3b6174f8b863e59bf4a",
+      "status": ""
+    },
+    "124": {
+      "title": "[Skins] Fit Details into chat tabs",
+      "commit": "106ad3f37b618047c087e8478836e82da4226501",
       "status": ""
     },
     "fix/arena-frames-right-bars": {
