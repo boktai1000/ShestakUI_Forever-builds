@@ -4,11 +4,11 @@
 
 **Unofficial.** If something breaks, try the [official version](https://github.com/Wetxius/ShestakUI_Forever) before you report it to the author.
 
-## Newest build: 1.2.6-build.40
+## Newest build: 1.2.6-build.41
 
-[**Download**](https://github.com/boktai1000/ShestakUI_Forever-builds/releases/download/1.2.6-build.40/ShestakUI-1.2.6-build.40.zip) · Jan 01, 2027, 21:48 UTC · [all builds](https://github.com/boktai1000/ShestakUI_Forever-builds/releases)
+[**Download**](https://github.com/boktai1000/ShestakUI_Forever-builds/releases/download/1.2.6-build.41/ShestakUI-1.2.6-build.41.zip) · Jan 02, 2027, 02:37 UTC · [all builds](https://github.com/boktai1000/ShestakUI_Forever-builds/releases)
 
-Official [1.2.6 at 460c81e](https://github.com/Wetxius/ShestakUI_Forever/commit/460c81e84badb70bc30c4796eeacaf41bb9aec39) + 19 fixes
+Official [1.2.6 at 460c81e](https://github.com/Wetxius/ShestakUI_Forever/commit/460c81e84badb70bc30c4796eeacaf41bb9aec39) + 21 fixes
 
 **Fixes in this build**
 - [#29](https://github.com/Wetxius/ShestakUI_Forever/pull/29) [Chat] RealLinks: don't replay Battle.net whispers, fix currency link color (closed)
@@ -24,15 +24,14 @@ Official [1.2.6 at 460c81e](https://github.com/Wetxius/ShestakUI_Forever/commit/
 - [#112](https://github.com/Wetxius/ShestakUI_Forever/pull/112) [Skins] Add skin for Forever Appearance Browser
 - [#115](https://github.com/Wetxius/ShestakUI_Forever/pull/115) [Skins] Add skin for LayerSwap (closed)
 - [#117](https://github.com/Wetxius/ShestakUI_Forever/pull/117) [Skins] Update AtlasLoot skin for Forever
+- [#118](https://github.com/Wetxius/ShestakUI_Forever/pull/118) [Skins] Fix the BigWigs skin
+- [#119](https://github.com/Wetxius/ShestakUI_Forever/pull/119) [Skins] Fix the DBM skin
 - [fix/arena-frames-right-bars](https://github.com/boktai1000/ShestakUI_Forever/tree/fix/arena-frames-right-bars) (branch without a pull request)
 - [fix/merchant-buyback-altclick](https://github.com/boktai1000/ShestakUI_Forever/tree/fix/merchant-buyback-altclick) (branch without a pull request)
 - [fix/target-auras-range](https://github.com/boktai1000/ShestakUI_Forever/tree/fix/target-auras-range) (branch without a pull request)
 - [fix/unskinned-windows](https://github.com/boktai1000/ShestakUI_Forever/tree/fix/unskinned-windows) (branch without a pull request)
 - [fps-memory-every-10-seconds.patch](https://github.com/boktai1000/ShestakUI_Forever-builds/blob/main/patches/fps-memory-every-10-seconds.patch) 
 - [skin/more-addons](https://github.com/boktai1000/ShestakUI_Forever/tree/skin/more-addons) (branch without a pull request)
-
-**New from the author since 1.2.6-build.39**
-- 460c81e [Skins] Remove skins for addons not on Forever (#116)
 
 ## Install and update
 

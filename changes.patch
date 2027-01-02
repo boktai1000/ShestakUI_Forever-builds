@@ -324,6 +324,49 @@
  ChatFrameUtil.AddMessageEventFilter("CHAT_MSG_BN_WHISPER_INFORM", MessageFilter)
 \ No newline at end of file
 --- /dev/null
++++ b/ShestakUI/Modules/Skins/AddonPopups.lua
+@@ -0,0 +1,40 @@
++local T, C, L = unpack(ShestakUI)
++if C.skins.blizzard_frames ~= true then return end
++
++----------------------------------------------------------------------------------------
++--	Dialogs and menus that other addons create when they are needed
++----------------------------------------------------------------------------------------
++-- They open on top of other windows, so they are solid
++local function SkinPopup(popup)
++	popup:SetTemplate("Transparent")
++	popup:SetBackdropColor(unpack(C.media.backdrop_color))
++end
++
++local skins = {}
++
++if C.skins.global_ignore_list then
++	skins.GIL_ContextMenu = SkinPopup
++end
++
++if C.skins.forever_appearance_browser then
++	skins.ForeverAppearanceBrowserWowheadBox = function(box)
++		SkinPopup(box)
++		T.SkinCloseButton(box.Close)
++		T.SkinEditBox(box.Edit)
++	end
++end
++
++local function SkinDialog(dialog) -- Global Ignore List
++	SkinPopup(dialog)
++	T.SkinEditBox(dialog.edit)
++	dialog.button1:SkinButton()
++	dialog.button2:SkinButton()
++end
++
++hooksecurefunc("CreateFrame", function(_, name)
++	if type(name) ~= "string" then return end
++	local skin = skins[name] or C.skins.global_ignore_list and name:find("^GIL_Dialog") and SkinDialog
++	if skin then
++		C_Timer.After(0, function() skin(_G[name]) end) -- the addon adds its parts first
++	end
++end)
+--- /dev/null
 +++ b/ShestakUI/Modules/Skins/AllTheThings.lua
 @@ -0,0 +1,80 @@
 +local T, C, L = unpack(ShestakUI)
@@ -786,6 +829,93 @@
 -	AtlasLootItemFrame.nextPageButton:ClearAllPoints()
 -	AtlasLootItemFrame.nextPageButton:SetPoint("BOTTOMRIGHT", AtlasLootItemFrame, "BOTTOMRIGHT", -3, 3)
  end)
+--- a/ShestakUI/Modules/Skins/BigWigs.lua
++++ b/ShestakUI/Modules/Skins/BigWigs.lua
+@@ -94,7 +94,7 @@
+ 
+ 	-- Create or reparent and use icon background
+ 	local ibg = nil
+-	if bar.candyBarIconFrame:GetTexture() then
++	if bar:IsIconVisible() then -- the texture is set after the style
+ 		if #freebg > 0 then
+ 			ibg = table.remove(freebg)
+ 		else
+@@ -148,15 +148,17 @@
+ 	BigWigsAPI:RegisterBarStyle("ShestakUI", {
+ 		apiVersion = 1,
+ 		version = 10,
+-		GetSpacing = function() return T.Scale(13) end,
++		barSpacing = 13,
+ 		ApplyStyle = applystyle,
+ 		BarStopped = freestyle,
+ 		GetStyleName = function() return "ShestakUI" end,
+ 	})
+ 
+ 	if BigWigsLoader and myProfile and myProfile.barStyle == "ShestakUI" then
+-		BigWigsLoader.RegisterMessage("BigWigs_Plugins", "BigWigs_FrameCreated", function()
+-			BigWigsProximityAnchor:SetTemplate("Transparent")
++		BigWigsLoader.RegisterMessage("BigWigs_Plugins", "BigWigs_FrameCreated", function(_, frame, name)
++			if name == "Proximity" then
++				frame:SetTemplate("Transparent")
++			end
+ 		end)
+ 
+ 		BigWigsLoader.RegisterMessage("BigWigs_Plugins", "BigWigs_BarEmphasized", function(_, _, bar)
+@@ -175,8 +177,8 @@
+ 		if addon == "BigWigs_Plugins" then
+ 			local myProfile
+ 			if BigWigs3DB then
+-				if BigWigs3DB.profileKeys and BigWigs3DB.namespaces and BigWigs3DB.namespaces.BigWigs_Plugins_Bars and BigWigs3DB.namespaces.BigWigs_Plugins_Bars.profiles then
+-					myProfile = BigWigs3DB.namespaces.BigWigs_Plugins_Bars.profiles[BigWigs3DB.profileKeys[UnitName("player").." - "..GetRealmName()]]
++				if BigWigs3DB.namespaces and BigWigs3DB.namespaces.BigWigs_Plugins_Bars and BigWigs3DB.namespaces.BigWigs_Plugins_Bars.profiles then
++					myProfile = BigWigs3DB.namespaces.BigWigs_Plugins_Bars.profiles[BigWigsLoader.db:GetCurrentProfile()]
+ 				end
+ 				if not myProfile then
+ 					StaticPopup_Show("SETTINGS_BIGWIGS")
+@@ -208,6 +210,7 @@
+ 	local bars = BigWigs:GetPlugin("Bars", true)
+ 	if bars then
+ 		bars.db.profile.barStyle = "ShestakUI"
++		bars.db.profile.spacing = 13
+ 		bars.db.profile.fontName = "Hooge"
+ 		--FIXME bars.db.profile.BigWigsAnchor_width = 185
+ 		-- bars.db.profile.BigWigsAnchor_x = 188 / UIParent:GetEffectiveScale()
+@@ -226,7 +229,7 @@
+ 			-- bars.db.profile.BigWigsEmphasizeAnchor_y = 400 * UIParent:GetEffectiveScale()
+ 		-- end
+ 	end
+-	local mess = BigWigs:GetPlugin("Messages")
++	local mess = BigWigs:GetPlugin("Messages", true)
+ 	if mess then
+ 		mess.db.profile.fontName = "Calibri"
+ 		mess.db.profile.fontSize = 20
+@@ -238,12 +241,15 @@
+ 		-- mess.db.profile.BWEmphasizeCountdownMessageAnchor_x = 665
+ 		-- mess.db.profile.BWEmphasizeCountdownMessageAnchor_y = 477
+ 	end
+-	local prox = BigWigs:GetPlugin("Proximity")
++	local prox = BigWigs:GetPlugin("Proximity", true)
+ 	if prox then
+ 		prox.db.profile.fontName = "Calibri"
+ 		prox.db.profile.objects.ability = false
+ 	end
+-	BigWigs:GetPlugin("AltPower").db.profile.fontName = "Calibri"
++	local altPower = BigWigs:GetPlugin("AltPower", true)
++	if altPower then
++		altPower.db.profile.fontName = "Calibri"
++	end
+ 	BigWigsIconDB.hide = true
+ 	if InCombatLockdown() then
+ 		print("|cffffff00"..ERR_NOT_IN_COMBAT.."|r")
+@@ -267,7 +273,7 @@
+ 
+ SlashCmdList.BWSKIN = function()
+ 	SlashCmdList["BigWigs"]()
+-	HideUIPanel(InterfaceOptionsFrame)
++	BigWigsOptions:Close()
+ 	StaticPopup_Show("SETTINGS_BIGWIGS")
+ end
+ SLASH_BWSKIN1 = "/bwskin"
 --- a/ShestakUI/Modules/Skins/Blizzard/Auction.lua
 +++ b/ShestakUI/Modules/Skins/Blizzard/Auction.lua
 @@ -36,6 +36,7 @@
@@ -973,9 +1103,110 @@
  	LinkButton:SetSize(17, 14)
  	LinkButton:SetPoint("LEFT", ProfessionsFrame.CraftingPage.RankBar, "RIGHT", 1, -3)
  
+--- a/ShestakUI/Modules/Skins/DBM.lua
++++ b/ShestakUI/Modules/Skins/DBM.lua
+@@ -9,11 +9,13 @@
+ 	insets = {left = 0, right = 0, top = 0, bottom = 0},
+ }
+ 
++local coreSkinned, guiSkinned
+ local DBMSkin = CreateFrame("Frame")
+ DBMSkin:RegisterEvent("PLAYER_LOGIN")
+ DBMSkin:RegisterEvent("ADDON_LOADED")
+-DBMSkin:SetScript("OnEvent", function()
+-	if C_AddOns.IsAddOnLoaded("DBM-Core") then
++DBMSkin:SetScript("OnEvent", function(self)
++	if not coreSkinned and C_AddOns.IsAddOnLoaded("DBM-Core") then
++		coreSkinned = true
+ 		local function SkinBars(self)
+ 			for bar in self:GetBarIterator() do
+ 				if not bar.injected then
+@@ -129,6 +131,7 @@
+ 						tbar:SetAlpha(1)
+ 						frame:SetAlpha(1)
+ 						frame:Show()
++						bar:SetVariance()
+ 						bar:Update(0)
+ 						bar.injected = true
+ 					end
+@@ -154,20 +157,14 @@
+ 				end
+ 			end)
+ 		end
+-		local replace = string.gsub
+-		local old = RaidNotice_AddMessage
+-		RaidNotice_AddMessage = function(noticeFrame, textString, colorInfo)
+-			if textString:find(" |T") then
+-				textString = replace(textString, "(:12:12)", ":13:13:0:0:64:64:5:59:5:59")
+-			end
+-			return old(noticeFrame, textString, colorInfo)
+-		end
+-	end
+-	if C_AddOns.IsAddOnLoaded("DBM-GUI") then
++	end
++	if not guiSkinned and C_AddOns.IsAddOnLoaded("DBM-GUI") then
++		guiSkinned = true
+ 		tinsert(UISpecialFrames, "DBM_GUI_OptionsFrame")
+ 		_G["DBM_GUI_OptionsFrame"]:StripTextures()
+ 		_G["DBM_GUI_OptionsFrame"]:SetTemplate("Transparent")
+ 		_G["DBM_GUI_OptionsFramePanelContainer"]:SetTemplate("Overlay")
++		_G["DBM_GUI_OptionsFrameList"]:GetParent():StripTextures() -- border around both lists
+ 
+ 		_G["DBM_GUI_OptionsFrameTab1"]:ClearAllPoints()
+ 		_G["DBM_GUI_OptionsFrameTab1"]:SetPoint("TOPLEFT", _G["DBM_GUI_OptionsFrameList"], "TOPLEFT", 10, 30)
+@@ -183,7 +180,9 @@
+ 
+ 		local buttons = {
+ 			"DBM_GUI_OptionsFrameWebsiteButton",
+-			"DBM_GUI_OptionsFrameOkay"
++			"DBM_GUI_OptionsFrameOkay",
++			"DBM_GUI_OptionsFrameCollapseButton",
++			"DBM_GUI_OptionsFrameSearchClear"
+ 		}
+ 
+ 		for i = 1, #buttons do
+@@ -193,19 +192,18 @@
+ 			end
+ 		end
+ 
++		if DBM_GUI_OptionsFrameSearchBox then
++			T.SkinEditBox(DBM_GUI_OptionsFrameSearchBox, nil, 18)
++		end
++
+ 		DBM_GUI_OptionsFrameTab1:SetPoint("TOPLEFT", DBM_GUI_OptionsFrameList, "TOPLEFT", 10, 38)
+ 
+-		local tabs = {
+-			"DBM_GUI_OptionsFrameTab1",
+-			"DBM_GUI_OptionsFrameTab2",
+-			"DBM_GUI_OptionsFrameTab3",
+-			"DBM_GUI_OptionsFrameTab4",
+-			"DBM_GUI_OptionsFrameTab5"
+-		}
+-
+-		for i = 1, #tabs do
+-			local tab = _G[tabs[i]]
++		for i = 1, 8 do
++			local tab = _G["DBM_GUI_OptionsFrameTab"..i]
+ 			if tab then
++				tab.Left:SetAlpha(0) -- the game sets these textures again
++				tab.Middle:SetAlpha(0)
++				tab.Right:SetAlpha(0)
+ 				T.SkinTab(tab, true)
+ 			end
+ 		end
+@@ -221,6 +219,9 @@
+ 				T.SkinScrollBar(scrollBar)
+ 			end
+ 		end
++	end
++	if coreSkinned and guiSkinned then
++		self:UnregisterAllEvents()
+ 	end
+ end)
+ 
 --- /dev/null
 +++ b/ShestakUI/Modules/Skins/ForeverAppearanceBrowser.lua
-@@ -0,0 +1,91 @@
+@@ -0,0 +1,80 @@
 +local T, C, L = unpack(ShestakUI)
 +if C.skins.blizzard_frames ~= true or C.skins.forever_appearance_browser ~= true then return end
 +
@@ -1039,37 +1270,26 @@
 +
 +	EventUtil.ContinueOnAddOnLoaded("Blizzard_Collections", function()
 +		C_Timer.After(0, function() -- the addon waits for this window too
-+			local items = WardrobeCollectionFrame.ItemsCollectionFrame
-+			for _, child in next, {items:GetChildren()} do
-+				if child.Arrow and child.Background and child ~= items.WeaponDropdown then
-+					T.SkinDropDownBox(child)
-+				end
-+			end
-+
-+			for _, child in next, {WardrobeCollectionFrame:GetChildren()} do
-+				if child.ArmorDropdown and child.Grid then
-+					SkinSets(child)
-+				end
-+			end
-+		end)
-+	end)
-+
-+	-- Window with a link
-+	hooksecurefunc("CreateFrame", function(_, name)
-+		if name == "ForeverAppearanceBrowserWowheadBox" then
-+			C_Timer.After(0, function()
-+				local box = _G[name]
-+				box:SetTemplate("Transparent")
-+				box:SetBackdropColor(unpack(C.media.backdrop_color)) -- solid, it opens on top of the collection
-+				T.SkinCloseButton(box.Close)
-+				T.SkinEditBox(box.Edit)
++			-- Tab with the items
++			Menu.ModifyMenu("MENU_FOREVER_APPEARANCE_BROWSER_ARMOR", function(dropdown)
++				if dropdown.isSkinned then return end
++				dropdown.isSkinned = true
++				T.SkinDropDownBox(dropdown)
 +			end)
-+		end
++
++			-- Tab with the sets
++			Menu.ModifyMenu("MENU_FOREVER_APPEARANCE_BROWSER_SETS", function(filter)
++				local panel = filter:GetParent()
++				if panel.isSkinned then return end
++				panel.isSkinned = true
++				SkinSets(panel)
++			end)
++		end)
 +	end)
 +end)
 --- /dev/null
 +++ b/ShestakUI/Modules/Skins/GlobalIgnoreList.lua
-@@ -0,0 +1,224 @@
+@@ -0,0 +1,211 @@
 +local T, C, L = unpack(ShestakUI)
 +if C.skins.blizzard_frames ~= true or C.skins.global_ignore_list ~= true then return end
 +
@@ -1260,38 +1480,25 @@
 +		SkinWindow()
 +	end)
 +
-+	-- Everything else is created when it is needed
-+	local function SkinPopup(popup)
-+		popup:SetTemplate("Transparent")
-+		popup:SetBackdropColor(unpack(C.media.backdrop_color)) -- solid, it opens on top of the lists
++	-- Button and tooltip in the group finder, the addon creates both when they are needed
++	local function SkinGroupFinder()
++		if not GILLFGButton or GILLFGButton.isSkinned then return end
++		GILLFGButton.isSkinned = true
++		GILLFGButton:SkinButton()
++
++		hooksecurefunc("LFGBrowseSearchEntryTooltip_UpdateAndShow", function()
++			if not GILLFGTooltip or GILLFGTooltip.backdrop then return end
++			GILLFGTooltip.NineSlice:SetAlpha(0)
++			GILLFGTooltip:CreateBackdrop("Transparent")
++			GILLFGTooltip.backdrop:SetAllPoints()
++		end)
 +	end
 +
-+	local function SkinDialog(dialog)
-+		SkinPopup(dialog)
-+		T.SkinEditBox(dialog.edit)
-+		dialog.button1:SkinButton()
-+		dialog.button2:SkinButton()
-+	end
-+
-+	local skins = {
-+		GIL_ContextMenu = SkinPopup,
-+		GILLFGButton = function(button) -- group finder
-+			button:SkinButton()
-+		end,
-+		GILLFGTooltip = function(tooltip) -- group finder
-+			tooltip.NineSlice:SetAlpha(0)
-+			tooltip:CreateBackdrop("Transparent")
-+			tooltip.backdrop:SetAllPoints()
-+		end
-+	}
-+
-+	hooksecurefunc("CreateFrame", function(_, name)
-+		local skin = type(name) == "string" and (skins[name] or name:find("^GIL_Dialog") and SkinDialog)
-+		if skin then
-+			C_Timer.After(0, function() -- the addon adds its backdrop and buttons first
-+				skin(_G[name])
-+			end)
-+		end
++	EventUtil.ContinueOnAddOnLoaded("Blizzard_GroupFinder_VanillaStyle", function()
++		hooksecurefunc("LFGBrowseSearchEntry_Update", function()
++			if GILLFGButton and GILLFGButton.isSkinned then return end
++			C_Timer.After(0, SkinGroupFinder) -- the addon creates the button after this
++		end)
 +	end)
 +end)
 --- /dev/null
@@ -1995,16 +2202,17 @@
  if C.unitframe.show_boss then
 --- a/ShestakUI/ShestakUI.xml
 +++ b/ShestakUI/ShestakUI.xml
-@@ -188,6 +188,8 @@
+@@ -188,6 +188,9 @@
  
  	<Include file="Modules\Skins\Blizzard\!LoadFrames.xml"/>
  	<Script file="Modules\Skins\Ace3.lua"/>
 +	<Script file="Modules\Skins\AllTheThings.lua"/>
++	<Script file="Modules\Skins\AddonPopups.lua"/>
 +	<Script file="Modules\Skins\AllTheThingsPages.lua"/>
  	<Script file="Modules\Skins\AtlasLoot.lua"/>
  	<Script file="Modules\Skins\Aurora.lua"/>
  	<Script file="Modules\Skins\BaudErrorFrame.lua"/>
-@@ -197,12 +199,16 @@
+@@ -197,12 +200,16 @@
  	<Script file="Modules\Skins\DBM.lua"/>
  	<Script file="Modules\Skins\Details.lua"/>
  	<Script file="Modules\Skins\Dominos.lua"/>
@@ -2021,7 +2229,7 @@
  	<Script file="Modules\Skins\Plater.lua"/>
  	<Script file="Modules\Skins\Postal.lua"/>
  	<Script file="Modules\Skins\Questie.lua"/>
-@@ -210,6 +216,7 @@
+@@ -210,6 +217,7 @@
  	<Script file="Modules\Skins\SimpleAddonManager.lua"/>
  	<Script file="Modules\Skins\Skada.lua"/>
  	<Script file="Modules\Skins\VanasKoS.lua"/>

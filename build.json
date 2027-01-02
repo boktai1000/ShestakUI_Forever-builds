@@ -1,7 +1,7 @@
 {
-  "tag": "1.2.6-build.40",
+  "tag": "1.2.6-build.41",
   "base": "460c81e84badb70bc30c4796eeacaf41bb9aec39",
-  "digest": "bbf2ef8104f9147df8cb57eaa625365738141261da2162df97cf78c0a7d77d81",
+  "digest": "adec01218fc33c5b3d2fe709485c7318aad86f1b4eadc63fdc0c07671b64750f",
   "seen": {
     "29": "486001895d3d42698143083f7d78614458df293a closed",
     "31": "b0be34bdda97e5327c15b5cafdedf539d57c7783 closed",
@@ -12,16 +12,18 @@
     "73": "da343a74d4dd9f6b3dd0064296cbc61b429a6dbb closed",
     "75": "e9c0d300d976d43fb69cd4a70e099a8dea053a66 closed",
     "87": "f0ab43a17f9ff61d7cfce08d2e7a3e2087f56d21 closed",
-    "111": "ef494bf0dee0abeb3eb66ba7025841ff71442536",
-    "112": "301f8285c7b0336b1f938a53a9db760c6d0a41d3",
+    "111": "13384c91353d3b6286c1f9d064c914ebbcd72cc6",
+    "112": "961a0f352b7b7cfd8b860af6a2af0261f9629d8d",
     "115": "0b2de25a6feb20492e78e9c7e3c319b7370e8481 closed",
     "117": "b66b6787811dcebc2e3406f38b2f4ef8083396dd",
+    "118": "ed5892a360bc2aa22c3f14c67606f443e9feb5c7",
+    "119": "fb7b9286b6936657612f4cab84309d4e03747075",
     "fix/arena-frames-right-bars": "504e3e575309303fcf6acdf5111c9280d72b9645 branch without a pull request",
     "fix/merchant-buyback-altclick": "8655d4d19db79ff4378f074b28a900cfb103f138 branch without a pull request",
     "fix/target-auras-range": "62b63cba71fdf417ddd4d92d8e9af518fe8fc50e branch without a pull request",
     "fix/unskinned-windows": "2cec54547d0af53ddc9f15701a45337f40941c35 branch without a pull request",
     "patches/fps-memory-every-10-seconds.patch": "6aee261d5a4a9b23155a4f6b159fe703ee580aa849ad493eaaff3160c3864343",
-    "skin/more-addons": "68fc6db6c47fda996debfc31fc6ea2d588486c3d branch without a pull request"
+    "skin/more-addons": "f248c25963ac6ae9305d5a8d03480ce257df7b4b branch without a pull request"
   },
   "left_out": {},
   "fixes": {
@@ -72,12 +74,12 @@
     },
     "111": {
       "title": "[Skins] Add skin for Global Ignore List",
-      "commit": "ef494bf0dee0abeb3eb66ba7025841ff71442536",
+      "commit": "13384c91353d3b6286c1f9d064c914ebbcd72cc6",
       "status": ""
     },
     "112": {
       "title": "[Skins] Add skin for Forever Appearance Browser",
-      "commit": "301f8285c7b0336b1f938a53a9db760c6d0a41d3",
+      "commit": "961a0f352b7b7cfd8b860af6a2af0261f9629d8d",
       "status": ""
     },
     "115": {
@@ -88,6 +90,16 @@
     "117": {
       "title": "[Skins] Update AtlasLoot skin for Forever",
       "commit": "b66b6787811dcebc2e3406f38b2f4ef8083396dd",
+      "status": ""
+    },
+    "118": {
+      "title": "[Skins] Fix the BigWigs skin",
+      "commit": "ed5892a360bc2aa22c3f14c67606f443e9feb5c7",
+      "status": ""
+    },
+    "119": {
+      "title": "[Skins] Fix the DBM skin",
+      "commit": "fb7b9286b6936657612f4cab84309d4e03747075",
       "status": ""
     },
     "fix/arena-frames-right-bars": {
@@ -117,7 +129,7 @@
     },
     "skin/more-addons": {
       "title": "",
-      "commit": "68fc6db6c47fda996debfc31fc6ea2d588486c3d",
+      "commit": "f248c25963ac6ae9305d5a8d03480ce257df7b4b",
       "status": "branch without a pull request"
     }
   },
