@@ -15,21 +15,7 @@
  	["raid_cooldown"] = {"TOPLEFT", UIParent, "TOPLEFT", 300, -21},					-- Raid cooldowns
 --- a/ShestakUI/Config/Settings.lua
 +++ b/ShestakUI/Config/Settings.lua
-@@ -60,6 +60,7 @@
- 	["minimap_buttons_mouseover"] = true,		-- Addons icons on mouseover
- 	-- Addons
- 	["ace3"] = false,							-- Ace3 options elements skin
-+	["allthethings"] = false,					-- AllTheThings skin
- 	["atlasloot"] = false,						-- AtlasLoot skin
- 	["bigwigs"] = false,						-- BigWigs skin
- 	["capping"] = false,						-- Capping skin
-@@ -67,12 +68,16 @@
- 	["dbm"] = false,							-- DBM skin
- 	["details"] = false,						-- Details skin
- 	["dominos"] = false,						-- Dominos skin
-+	["forever_appearance_browser"] = false,		-- Forever Appearance Browser skin
- 	["flyout_button"] = false,					-- FlyoutButtonCustom skin
-+	["global_ignore_list"] = false,				-- Global Ignore List skin
+@@ -73,8 +73,10 @@
  	["macro_toolkit"] = false,					-- Macro Toolkit skin
  	["mount_journal_enhanced"] = false,			-- Mount Journal Enhanced skin
  	["my_role_play"] = false,					-- MyRolePlay skin
@@ -40,7 +26,7 @@
  	["plater"] = false,							-- Plater skin
  	["postal"] = false,							-- Postal skin
  	["questie"] = false,						-- Questie skin
-@@ -80,6 +85,7 @@
+@@ -82,6 +84,7 @@
  	["simple_addon_manager"] = false,			-- Simple Addon Manager skin
  	["skada"] = false,							-- Skada skin
  	["vanaskos"] = false,						-- VanasKoS skin
@@ -367,96 +353,13 @@
 +	end
 +end)
 --- /dev/null
-+++ b/ShestakUI/Modules/Skins/AllTheThings.lua
-@@ -0,0 +1,80 @@
-+local T, C, L = unpack(ShestakUI)
-+if C.skins.blizzard_frames ~= true or C.skins.allthethings ~= true then return end
-+
-+----------------------------------------------------------------------------------------
-+--	AllTheThings skin
-+----------------------------------------------------------------------------------------
-+local frame = CreateFrame("Frame")
-+frame:RegisterEvent("PLAYER_LOGIN")
-+frame:SetScript("OnEvent", function()
-+	if not C_AddOns.IsAddOnLoaded("AllTheThings") then return end
-+
-+	-- The addon saves the backdrop of its lists with their position, so it's only hidden
-+	local function SkinWindow(window)
-+		window:DisableDrawLayer("BACKGROUND")
-+		window:DisableDrawLayer("BORDER")
-+		window:CreateBackdrop("Transparent")
-+		window.backdrop:SetAllPoints()
-+	end
-+
-+	local function SetPoints(window)
-+		window.CloseButton:SetPoint("TOPRIGHT", -3, -3)
-+		window.ScrollBar:SetPoint("TOP", window.CloseButton, "BOTTOM", 0, -19)
-+		window.ScrollBar:SetPoint("BOTTOMRIGHT", -4, 41)
-+	end
-+
-+	-- Lists, most of them are created when they are opened for the first time
-+	local function SkinList(window)
-+		if window.backdrop then return end
-+		SkinWindow(window)
-+		T.SkinCloseButton(window.CloseButton)
-+		T.SkinScrollBar(window.ScrollBar)
-+		hooksecurefunc(window, "SetScrollBarPoints", SetPoints)
-+		SetPoints(window)
-+	end
-+
-+	AllTheThings.AddEventHandler("OnWindowCreated", SkinList)
-+	for _, window in next, AllTheThings.Windows do
-+		SkinList(window)
-+	end
-+
-+	-- Tabs next to the auction house and the profession window, created when these are opened
-+	local function SkinTab(tab)
-+		if not tab or tab.backdrop then return end
-+		T.SkinSideTabs(tab)
-+		tab.Icon:SetAlpha(0) -- cropped like an icon, that cuts off the logo
-+		local logo = tab:CreateTexture(nil, "ARTWORK")
-+		logo:SetTexture("Interface\\AddOns\\AllTheThings\\assets\\logo_32x32")
-+		logo:SetInside(tab.backdrop, 8, 8)
-+	end
-+
-+	hooksecurefunc("CreateFrame", function(_, _, _, template)
-+		if template ~= "AllTheThings_Tab" then return end
-+		C_Timer.After(0, function() -- the addon saves its tab first
-+			SkinTab(AllTheThings.AuctionHouseTab)
-+			SkinTab(AllTheThings.TradeskillTab)
-+		end)
-+	end)
-+
-+	-- Text to copy
-+	hooksecurefunc(AllTheThings, "ShowPopupDialogWithMultiLineEditBox", function()
-+		if ATTEditBox.isSkinned then return end
-+		ATTEditBox.isSkinned = true
-+		ATTEditBox:SetTemplate("Transparent")
-+		ATTEditBoxButton:SkinButton()
-+		ATTEditBoxButton:SetSize(110, 22)
-+		T.SkinScrollBar(ATTEditBoxScrollFrame.ScrollBar)
-+	end)
-+
-+	-- Settings
-+	if ATTSettingsWindow then
-+		local close, skipRefresh = ATTSettingsWindow:GetChildren()
-+		local _, _, advanced = ATTSettingsWindowSearch:GetParent():GetChildren()
-+		SkinWindow(ATTSettingsWindow)
-+		T.SkinCloseButton(close)
-+		T.SkinCheckBox(skipRefresh)
-+		T.SkinCheckBox(advanced)
-+		T.SkinEditBox(ATTSettingsWindowSearch)
-+		T.SkinScrollBar(ATTSettingsWindowResults.ScrollBar)
-+	end
-+end)
---- /dev/null
 +++ b/ShestakUI/Modules/Skins/AllTheThingsPages.lua
-@@ -0,0 +1,75 @@
+@@ -0,0 +1,87 @@
 +local T, C, L = unpack(ShestakUI)
 +if C.skins.blizzard_frames ~= true or C.skins.allthethings ~= true then return end
 +
 +----------------------------------------------------------------------------------------
-+--	AllTheThings skin, pages of the settings
++--	AllTheThings skin, settings
 +----------------------------------------------------------------------------------------
 +-- Cards and previews keep the colors that the addon gives them
 +local function SkinCard(card)
@@ -516,6 +419,18 @@
 +frame:SetScript("OnEvent", function()
 +	if not C_AddOns.IsAddOnLoaded("AllTheThings") or not ATTSettingsWindow then return end
 +
++	local close, skipRefresh = ATTSettingsWindow:GetChildren()
++	local _, _, advanced = ATTSettingsWindowSearch:GetParent():GetChildren()
++	ATTSettingsWindow:DisableDrawLayer("BACKGROUND")
++	ATTSettingsWindow:DisableDrawLayer("BORDER")
++	ATTSettingsWindow:CreateBackdrop("Transparent")
++	ATTSettingsWindow.backdrop:SetAllPoints()
++	T.SkinCloseButton(close)
++	T.SkinCheckBox(skipRefresh)
++	T.SkinCheckBox(advanced)
++	T.SkinEditBox(ATTSettingsWindowSearch)
++	T.SkinScrollBar(ATTSettingsWindowResults.ScrollBar)
++
 +	-- Some pages add their controls when they are shown
 +	for _, page in next, {AllTheThings.Settings.PageHost:GetChildren()} do
 +		page:HookScript("OnShow", SkinPage)
@@ -527,395 +442,6 @@
 +		hooksecurefunc(scroll:GetScrollChild(), "SetHeight", SkinPage)
 +	end
 +end)
---- a/ShestakUI/Modules/Skins/AtlasLoot.lua
-+++ b/ShestakUI/Modules/Skins/AtlasLoot.lua
-@@ -2,34 +2,199 @@
- if C.skins.atlasloot ~= true then return end
- 
- ----------------------------------------------------------------------------------------
----	AtlasLoot skin(by Max41479)
------------------------------------------------------------------------------------------
--local function SkinDropDown(Frame)
--	_G[Frame]:StripTextures()
--	_G[Frame]:SetTemplate("Transparent", "Shadow")
--	T.SkinNextPrevButton(_G[Frame..'-button'])
--	local a, b, c, d = _G[Frame..'-button']:GetPoint()
--	_G[Frame..'-button']:SetPoint(a, b, c, d - 4, 0)
--	_G[Frame]:HookScript('OnUpdate', function()
--		for i = 1, 3 do
--			local CatFrame = _G['AtlasLoot-DropDown-CatFrame'..i]
--			if CatFrame and not CatFrame.IsSkinned then
--				local r, g, b = CatFrame:GetBackdropColor()
--				CatFrame:StripTextures()
--				CatFrame:SetTemplate("Transparent", "Shadow")
--				CatFrame:SetBackdropColor(r, g, b)
--				CatFrame:HookScript('OnShow', function(self)
--					local a, f, c, d, e = self:GetPoint()
--					self:SetPoint(a, f, c, d, e - 3)
--				end)
--				CatFrame:GetScript('OnShow')(CatFrame)
--				CatFrame.IsSkinned = true
--			end
--			local DropdownTitle = _G[Frame..'-title']
--			DropdownTitle:ClearAllPoints()
--			DropdownTitle:SetPoint("BOTTOMLEFT", _G[Frame], "TOPLEFT", 0, 3)
-+--	AtlasLoot skin (AtlasLoot Classic Forever and AtlasLoot Continued)
-+----------------------------------------------------------------------------------------
-+-- AtlasLoot changes the color of its boxes, so the skin needs its own backdrop
-+local function SkinBox(box, template, offset)
-+	if not box or box.backdrop then return end
-+	box:SetBackdrop(nil)
-+	box:CreateBackdrop(template or "Overlay")
-+	if offset then
-+		box.backdrop:SetOutside(box, offset, offset)
-+	end
-+end
-+
-+-- The lists are created when they are opened
-+local function SkinDropDownLists()
-+	local i = 1
-+	while _G["AtlasLoot-DropDown-CatFrame"..i] do
-+		SkinBox(_G["AtlasLoot-DropDown-CatFrame"..i], "Overlay", 0)
-+		i = i + 1
-+	end
-+end
-+
-+local function SkinDropDown(dropdown)
-+	local frame = dropdown.frame
-+	SkinBox(frame, "Overlay", 0)
-+	T.SkinNextPrevButton(frame.button, nil, "Down")
-+	frame.button:SetPoint("RIGHT", frame, "RIGHT", -2, 0)
-+	frame:HookScript("OnClick", SkinDropDownLists)
-+	frame.button:HookScript("OnClick", SkinDropDownLists)
-+end
-+
-+local function SkinWindow(frame)
-+	SkinBox(frame, "Transparent")
-+	frame.titleFrame:SetBackdrop(nil)
-+	T.SkinCloseButton(frame.CloseButton)
-+end
-+
-+----------------------------------------------------------------------------------------
-+--	Classic window
-+----------------------------------------------------------------------------------------
-+local function SkinFavourites(GUI)
-+	local frame = GUI.frame
-+	if not frame or frame.backdrop then return end
-+	SkinWindow(frame)
-+
-+	local content = frame.content
-+	SkinBox(content.slotBg, "Overlay", 0)
-+	SkinBox(content.itemListBg, "Overlay", 0)
-+	content.headerBg:SetBackdrop(nil)
-+	content.bottomBg:SetBackdrop(nil)
-+
-+	SkinDropDown(content.listSelect)
-+	T.SkinCheckBox(content.isGlobal.frame)
-+	content.optionsButton:SkinButton()
-+	content.chatLinkButton:SkinButton()
-+	content.showAllItems:SkinButton()
-+	T.SkinEditBox(content.editBox, nil, 18)
-+	T.SkinScrollBar(content.scrollFrame.scrollbar)
-+end
-+
-+local function SkinClassic(frame)
-+	SkinWindow(frame)
-+	SkinDropDown(frame.moduleSelect)
-+	SkinDropDown(frame.subCatSelect)
-+
-+	for _, list in pairs({frame.difficulty, frame.boss, frame.extra}) do
-+		SkinBox(list.frame)
-+		T.SkinScrollBar(list.frame.scrollbar)
-+	end
-+
-+	local content = frame.contentFrame
-+	content:CreateBackdrop("Overlay")
-+
-+	T.SkinNextPrevButton(content.prevPageButton, true)
-+	T.SkinNextPrevButton(content.nextPageButton)
-+	content.nextPageButton:SetPoint("RIGHT", content.downBG, "RIGHT", -5, 0)
-+
-+	content.itemsButton:SkinButton()
-+	content.modelButton:SkinButton()
-+	content.soundsButton:SkinButton()
-+	T.SkinEditBox(content.searchBox, nil, 18)
-+
-+	content.clasFilterButton:CreateBackdrop("Default")
-+	content.clasFilterButton.texture:SetTexCoord(0.1, 0.9, 0.1, 0.9)
-+	content.clasFilterButton:HookScript("OnClick", function(self)
-+		SkinBox(self.selectionFrame)
-+	end)
-+
-+	-- Bars below the window of AtlasLoot Classic Forever
-+	local footer = AtlasLoot_BiS_Footer
-+	if footer then
-+		SkinBox(footer, "Transparent")
-+		footer.backdrop:SetPoint("TOPLEFT", footer, "TOPLEFT", -2, -3)
-+
-+		-- Two checkboxes and the text next to the dropdown have no name
-+		local dropdown = AtlasLoot_BiSPhaseDropdown
-+		local group = dropdown:GetParent()
-+		local tooltipCheck, _, classCheck = group:GetChildren()
-+		local tooltipText = group:GetRegions()
-+		T.SkinCheckBox(tooltipCheck)
-+		T.SkinCheckBox(classCheck)
-+		T.SkinCheckBox(AtlasLootArenaEstimateCheckbox)
-+		T.SkinCheckBox(AtlasLootItemSourceCheckbox)
-+		T.SkinDropDownBox(dropdown, 117)
-+		dropdown:SetPoint("LEFT", tooltipCheck, "RIGHT", -15, -3)
-+		dropdown.backdrop:SetPoint("TOPLEFT", 20, -4)
-+		dropdown.Button:SetSize(15, 15)
-+		tooltipText:SetPoint("LEFT", dropdown, "RIGHT", -2, 5)
-+	end
-+
-+	if AtlasLoot_PSA_Footer then
-+		SkinBox(AtlasLoot_PSA_Footer, "Transparent")
-+		AtlasLoot_PSA_Footer.backdrop:SetPoint("TOPLEFT", AtlasLoot_PSA_Footer, "TOPLEFT", -2, -3)
-+	end
-+end
-+
-+----------------------------------------------------------------------------------------
-+--	New look of AtlasLoot Continued
-+----------------------------------------------------------------------------------------
-+local function SkinResult(object, name, skin)
-+	local original = object[name]
-+	object[name] = function(...)
-+		local result, reason = original(...)
-+		if result then
-+			skin(result)
- 		end
--	end)
-+		return result, reason
-+	end
-+end
-+
-+local function SkinNav(GUI)
-+	local Nav, Theme, Chrome = GUI.Nav, GUI.NavTheme, GUI.NavChrome
-+
-+	-- Every look keeps its layout, only the colors are changed
-+	local border, overlay = C.media.border_color, C.media.overlay_color
-+	local gold, white, gray, dark, button = {1, 0.82, 0}, {1, 1, 1}, {0.7, 0.7, 0.7}, {0.05, 0.05, 0.05}, {0.2, 0.2, 0.2}
-+	local colors = {
-+		bg = overlay, rail = overlay, panel = overlay, tip = overlay, titlebar = overlay,
-+		line = border, guide = border, edge = border, plateEdge = border, slotEdge = border, closeEdge = border,
-+		field = dark, slot = dark, ink = dark, closeFill = dark,
-+		plate = button, fieldHover = button, btnDown = button,
-+		selTop = {0.3, 0.25, 0}, selBottom = {0.3, 0.25, 0},
-+		text = white, muted = gray, dim = gray, closeText = white,
-+		title = gold, inst = gold, instOpen = gold,
-+		stripe = {1, 1, 1, 0.04}, hover = {1, 1, 1, 0.1},
-+	}
-+
-+	for _, theme in pairs(Theme.themes) do
-+		theme.accentLocked = true
-+		theme.accent = {r = 1, g = 0.82, b = 0}
-+		theme.maxRadius = 1
-+		theme.frame = nil
-+		theme.closeButton = "plain"
-+		theme.pressedSelect = true
-+		theme.colors = colors
-+	end
-+
-+	-- Game frames that are used for the windows
-+	SkinResult(Chrome, "Window", function(window)
-+		T.SkinFrame(window.frame)
-+		window.frame.PortraitContainer:Hide()
-+		if window.close then
-+			T.SkinCloseButton(window.close)
-+		end
-+	end)
-+
-+	SkinResult(Chrome, "Inset", function(inset)
-+		inset:StripTextures()
-+		inset:SetTemplate("Overlay")
-+	end)
-+
-+	SkinResult(Chrome, "SideTab", T.SkinSideTabs)
-+
-+	-- Windows that the addon draws itself, like the settings
-+	local function SkinHeaderClose(header)
-+		header.close:ClearAllPoints()
-+		T.SkinCloseButton(header.close)
-+	end
-+
-+	SkinResult(Nav.Kit, "WindowHeader", function(header)
-+		header:GetParent():CreateBorder(true, true)
-+		SkinHeaderClose(header)
-+	end)
-+
-+	-- The window is built before ShestakUI is loaded, build it again with the new colors
-+	Theme.active = nil
-+	Nav:Revert()
-+	Nav:Apply(GUI.frame)
-+
-+	if Nav.active and Nav.chrome ~= "blizzard" then
-+		Nav.parts.window:Hide()
-+		GUI.frame:CreateBackdrop("Transparent")
-+		SkinHeaderClose(Nav.header)
-+	end
- end
- 
- local frame = CreateFrame("Frame")
-@@ -37,59 +202,19 @@
- frame:SetScript("OnEvent", function(self)
- 	self:UnregisterEvent("PLAYER_ENTERING_WORLD")
- 	if C_AddOns.IsAddOnLoaded("Skinner") or C_AddOns.IsAddOnLoaded("Aurora") then return end
--	if not C_AddOns.IsAddOnLoaded("AtlasLoot") then return end
--
--	local AtlasLootFrame = _G["AtlasLoot_GUI-Frame"]
--	local AtlasLootItemFrame = _G["AtlasLoot_GUI-ItemFrame"]
--	AtlasLootFrame:SetScript("OnUpdate", AL_OnShow)
--	AtlasLootItemFrame:CreateBackdrop("Transparent", "Shadow")
--	AtlasLootItemFrame.clasFilterButton:CreateBackdrop("Default")
--
--	local StripAllTextures = {
--		AtlasLootFrame,
--		AtlasLootFrame.titleFrame,
--		AtlasLootItemFrame.itemsButton,
--		AtlasLootItemFrame.modelButton,
--		_G["AtlasLoot-Select-1"],
--		_G["AtlasLoot-Select-2"],
--		_G["AtlasLoot-Select-3"],
--	}
--
--	local SetTemplate = {
--		AtlasLootFrame,
--		_G["AtlasLoot-Select-1"],
--		_G["AtlasLoot-Select-2"],
--		_G["AtlasLoot-Select-3"],
--	}
--
--	local buttons = {
--		AtlasLootItemFrame.itemsButton,
--		AtlasLootItemFrame.modelButton,
--	}
--
--	for _, object in pairs(StripAllTextures) do
--		object:StripTextures()
--	end
--
--	for k, object in pairs(SetTemplate) do
--		if k < 4 then
--			object:SetTemplate("Transparent", "Shadow")
--		else
--			object:SetTemplate("Transparent")
-+	if not C_AddOns.IsAddOnLoaded("AtlasLootClassic") and not C_AddOns.IsAddOnLoaded("AtlasLootContinued") then return end
-+
-+	local GUI = AtlasLoot and AtlasLoot.GUI
-+	if not GUI or not GUI.frame then return end
-+
-+	if GUI.Nav and GUI.Nav.active then
-+		SkinNav(GUI)
-+	else
-+		SkinClassic(GUI.frame)
-+
-+		local favourites = AtlasLoot.Addons:GetAddon("Favourites")
-+		if favourites and favourites.GUI then
-+			hooksecurefunc(favourites.GUI, "Create", SkinFavourites)
- 		end
- 	end
--
--	for _, button in pairs(buttons) do
--		button:SkinButton()
--	end
--
--	SkinDropDown('AtlasLoot-DropDown-1')
--	SkinDropDown('AtlasLoot-DropDown-2')
--	T.SkinCloseButton(AtlasLootFrame.CloseButton)
--	T.SkinNextPrevButton(AtlasLootItemFrame.nextPageButton)
--	T.SkinNextPrevButton(AtlasLootItemFrame.prevPageButton)
--	AtlasLootItemFrame.prevPageButton:ClearAllPoints()
--	AtlasLootItemFrame.prevPageButton:SetPoint("BOTTOMLEFT", AtlasLootItemFrame, "BOTTOMLEFT", 3, 3)
--	AtlasLootItemFrame.nextPageButton:ClearAllPoints()
--	AtlasLootItemFrame.nextPageButton:SetPoint("BOTTOMRIGHT", AtlasLootItemFrame, "BOTTOMRIGHT", -3, 3)
- end)
---- a/ShestakUI/Modules/Skins/BigWigs.lua
-+++ b/ShestakUI/Modules/Skins/BigWigs.lua
-@@ -94,7 +94,7 @@
- 
- 	-- Create or reparent and use icon background
- 	local ibg = nil
--	if bar.candyBarIconFrame:GetTexture() then
-+	if bar:IsIconVisible() then -- the texture is set after the style
- 		if #freebg > 0 then
- 			ibg = table.remove(freebg)
- 		else
-@@ -148,15 +148,17 @@
- 	BigWigsAPI:RegisterBarStyle("ShestakUI", {
- 		apiVersion = 1,
- 		version = 10,
--		GetSpacing = function() return T.Scale(13) end,
-+		barSpacing = 13,
- 		ApplyStyle = applystyle,
- 		BarStopped = freestyle,
- 		GetStyleName = function() return "ShestakUI" end,
- 	})
- 
- 	if BigWigsLoader and myProfile and myProfile.barStyle == "ShestakUI" then
--		BigWigsLoader.RegisterMessage("BigWigs_Plugins", "BigWigs_FrameCreated", function()
--			BigWigsProximityAnchor:SetTemplate("Transparent")
-+		BigWigsLoader.RegisterMessage("BigWigs_Plugins", "BigWigs_FrameCreated", function(_, frame, name)
-+			if name == "Proximity" then
-+				frame:SetTemplate("Transparent")
-+			end
- 		end)
- 
- 		BigWigsLoader.RegisterMessage("BigWigs_Plugins", "BigWigs_BarEmphasized", function(_, _, bar)
-@@ -175,8 +177,8 @@
- 		if addon == "BigWigs_Plugins" then
- 			local myProfile
- 			if BigWigs3DB then
--				if BigWigs3DB.profileKeys and BigWigs3DB.namespaces and BigWigs3DB.namespaces.BigWigs_Plugins_Bars and BigWigs3DB.namespaces.BigWigs_Plugins_Bars.profiles then
--					myProfile = BigWigs3DB.namespaces.BigWigs_Plugins_Bars.profiles[BigWigs3DB.profileKeys[UnitName("player").." - "..GetRealmName()]]
-+				if BigWigs3DB.namespaces and BigWigs3DB.namespaces.BigWigs_Plugins_Bars and BigWigs3DB.namespaces.BigWigs_Plugins_Bars.profiles then
-+					myProfile = BigWigs3DB.namespaces.BigWigs_Plugins_Bars.profiles[BigWigsLoader.db:GetCurrentProfile()]
- 				end
- 				if not myProfile then
- 					StaticPopup_Show("SETTINGS_BIGWIGS")
-@@ -208,6 +210,7 @@
- 	local bars = BigWigs:GetPlugin("Bars", true)
- 	if bars then
- 		bars.db.profile.barStyle = "ShestakUI"
-+		bars.db.profile.spacing = 13
- 		bars.db.profile.fontName = "Hooge"
- 		--FIXME bars.db.profile.BigWigsAnchor_width = 185
- 		-- bars.db.profile.BigWigsAnchor_x = 188 / UIParent:GetEffectiveScale()
-@@ -226,7 +229,7 @@
- 			-- bars.db.profile.BigWigsEmphasizeAnchor_y = 400 * UIParent:GetEffectiveScale()
- 		-- end
- 	end
--	local mess = BigWigs:GetPlugin("Messages")
-+	local mess = BigWigs:GetPlugin("Messages", true)
- 	if mess then
- 		mess.db.profile.fontName = "Calibri"
- 		mess.db.profile.fontSize = 20
-@@ -238,12 +241,15 @@
- 		-- mess.db.profile.BWEmphasizeCountdownMessageAnchor_x = 665
- 		-- mess.db.profile.BWEmphasizeCountdownMessageAnchor_y = 477
- 	end
--	local prox = BigWigs:GetPlugin("Proximity")
-+	local prox = BigWigs:GetPlugin("Proximity", true)
- 	if prox then
- 		prox.db.profile.fontName = "Calibri"
- 		prox.db.profile.objects.ability = false
- 	end
--	BigWigs:GetPlugin("AltPower").db.profile.fontName = "Calibri"
-+	local altPower = BigWigs:GetPlugin("AltPower", true)
-+	if altPower then
-+		altPower.db.profile.fontName = "Calibri"
-+	end
- 	BigWigsIconDB.hide = true
- 	if InCombatLockdown() then
- 		print("|cffffff00"..ERR_NOT_IN_COMBAT.."|r")
-@@ -267,7 +273,7 @@
- 
- SlashCmdList.BWSKIN = function()
- 	SlashCmdList["BigWigs"]()
--	HideUIPanel(InterfaceOptionsFrame)
-+	BigWigsOptions:Close()
- 	StaticPopup_Show("SETTINGS_BIGWIGS")
- end
- SLASH_BWSKIN1 = "/bwskin"
 --- a/ShestakUI/Modules/Skins/Blizzard/Auction.lua
 +++ b/ShestakUI/Modules/Skins/Blizzard/Auction.lua
 @@ -36,6 +36,7 @@
@@ -1103,404 +629,6 @@
  	LinkButton:SetSize(17, 14)
  	LinkButton:SetPoint("LEFT", ProfessionsFrame.CraftingPage.RankBar, "RIGHT", 1, -3)
  
---- a/ShestakUI/Modules/Skins/DBM.lua
-+++ b/ShestakUI/Modules/Skins/DBM.lua
-@@ -9,11 +9,13 @@
- 	insets = {left = 0, right = 0, top = 0, bottom = 0},
- }
- 
-+local coreSkinned, guiSkinned
- local DBMSkin = CreateFrame("Frame")
- DBMSkin:RegisterEvent("PLAYER_LOGIN")
- DBMSkin:RegisterEvent("ADDON_LOADED")
--DBMSkin:SetScript("OnEvent", function()
--	if C_AddOns.IsAddOnLoaded("DBM-Core") then
-+DBMSkin:SetScript("OnEvent", function(self)
-+	if not coreSkinned and C_AddOns.IsAddOnLoaded("DBM-Core") then
-+		coreSkinned = true
- 		local function SkinBars(self)
- 			for bar in self:GetBarIterator() do
- 				if not bar.injected then
-@@ -129,6 +131,7 @@
- 						tbar:SetAlpha(1)
- 						frame:SetAlpha(1)
- 						frame:Show()
-+						bar:SetVariance()
- 						bar:Update(0)
- 						bar.injected = true
- 					end
-@@ -154,20 +157,14 @@
- 				end
- 			end)
- 		end
--		local replace = string.gsub
--		local old = RaidNotice_AddMessage
--		RaidNotice_AddMessage = function(noticeFrame, textString, colorInfo)
--			if textString:find(" |T") then
--				textString = replace(textString, "(:12:12)", ":13:13:0:0:64:64:5:59:5:59")
--			end
--			return old(noticeFrame, textString, colorInfo)
--		end
--	end
--	if C_AddOns.IsAddOnLoaded("DBM-GUI") then
-+	end
-+	if not guiSkinned and C_AddOns.IsAddOnLoaded("DBM-GUI") then
-+		guiSkinned = true
- 		tinsert(UISpecialFrames, "DBM_GUI_OptionsFrame")
- 		_G["DBM_GUI_OptionsFrame"]:StripTextures()
- 		_G["DBM_GUI_OptionsFrame"]:SetTemplate("Transparent")
- 		_G["DBM_GUI_OptionsFramePanelContainer"]:SetTemplate("Overlay")
-+		_G["DBM_GUI_OptionsFrameList"]:GetParent():StripTextures() -- border around both lists
- 
- 		_G["DBM_GUI_OptionsFrameTab1"]:ClearAllPoints()
- 		_G["DBM_GUI_OptionsFrameTab1"]:SetPoint("TOPLEFT", _G["DBM_GUI_OptionsFrameList"], "TOPLEFT", 10, 30)
-@@ -183,7 +180,9 @@
- 
- 		local buttons = {
- 			"DBM_GUI_OptionsFrameWebsiteButton",
--			"DBM_GUI_OptionsFrameOkay"
-+			"DBM_GUI_OptionsFrameOkay",
-+			"DBM_GUI_OptionsFrameCollapseButton",
-+			"DBM_GUI_OptionsFrameSearchClear"
- 		}
- 
- 		for i = 1, #buttons do
-@@ -193,19 +192,18 @@
- 			end
- 		end
- 
-+		if DBM_GUI_OptionsFrameSearchBox then
-+			T.SkinEditBox(DBM_GUI_OptionsFrameSearchBox, nil, 18)
-+		end
-+
- 		DBM_GUI_OptionsFrameTab1:SetPoint("TOPLEFT", DBM_GUI_OptionsFrameList, "TOPLEFT", 10, 38)
- 
--		local tabs = {
--			"DBM_GUI_OptionsFrameTab1",
--			"DBM_GUI_OptionsFrameTab2",
--			"DBM_GUI_OptionsFrameTab3",
--			"DBM_GUI_OptionsFrameTab4",
--			"DBM_GUI_OptionsFrameTab5"
--		}
--
--		for i = 1, #tabs do
--			local tab = _G[tabs[i]]
-+		for i = 1, 8 do
-+			local tab = _G["DBM_GUI_OptionsFrameTab"..i]
- 			if tab then
-+				tab.Left:SetAlpha(0) -- the game sets these textures again
-+				tab.Middle:SetAlpha(0)
-+				tab.Right:SetAlpha(0)
- 				T.SkinTab(tab, true)
- 			end
- 		end
-@@ -221,6 +219,9 @@
- 				T.SkinScrollBar(scrollBar)
- 			end
- 		end
-+	end
-+	if coreSkinned and guiSkinned then
-+		self:UnregisterAllEvents()
- 	end
- end)
- 
---- /dev/null
-+++ b/ShestakUI/Modules/Skins/ForeverAppearanceBrowser.lua
-@@ -0,0 +1,80 @@
-+local T, C, L = unpack(ShestakUI)
-+if C.skins.blizzard_frames ~= true or C.skins.forever_appearance_browser ~= true then return end
-+
-+----------------------------------------------------------------------------------------
-+--	Forever Appearance Browser skin
-+----------------------------------------------------------------------------------------
-+local function SkinSets(panel)
-+	panel.Bg:SetAlpha(0)
-+	panel.LeftInset:StripTextures()
-+	panel.RightInset:StripTextures()
-+	panel.RightInset:CreateBackdrop("Overlay")
-+	panel.RightInset.backdrop:SetPoint("TOPLEFT", -2, -3) -- below the buttons
-+	panel.Details:StripTextures()
-+
-+	T.SkinDropDownBox(panel.ArmorDropdown)
-+	T.SkinEditBox(panel.SearchBox, nil, 18)
-+	T.SkinFilter(panel.Filter)
-+	T.SkinScrollBar(panel.ScrollBar)
-+	panel.ViewToggle:SkinButton()
-+	panel.Details.ChestToggle:SkinButton()
-+	T.SkinNextPrevButton(panel.Grid.Prev, true)
-+	T.SkinNextPrevButton(panel.Grid.Next)
-+
-+	for _, cell in next, panel.Grid.cells do
-+		local color = C.media.border_color
-+		cell.Border:SetAlpha(0)
-+		cell.Highlight:SetAlpha(0)
-+		cell.Card:CreateBackdrop("Overlay")
-+
-+		hooksecurefunc(cell.Border, "SetAtlas", function(_, atlas)
-+			color = atlas == "transmog-wardrobe-border-uncollected" and {0.3, 0.3, 1} or C.media.border_color
-+			cell.Card.backdrop:SetBackdropBorderColor(unpack(color))
-+		end)
-+
-+		cell:HookScript("OnEnter", function()
-+			cell.Card.backdrop:SetBackdropBorderColor(unpack(C.media.classborder_color))
-+		end)
-+
-+		cell:HookScript("OnLeave", function()
-+			cell.Card.backdrop:SetBackdropBorderColor(unpack(color))
-+		end)
-+	end
-+
-+	-- Items of the selected set, they are added when they are needed
-+	hooksecurefunc(panel, "Refresh", function()
-+		for _, button in next, panel.Details.Pieces do
-+			if not button.isSkinned then
-+				button.Icon:SetTexCoord(0.1, 0.9, 0.1, 0.9)
-+				button:CreateBackdrop("Default")
-+				button:StyleButton(nil, 0)
-+				button.isSkinned = true
-+			end
-+		end
-+	end)
-+end
-+
-+local frame = CreateFrame("Frame")
-+frame:RegisterEvent("PLAYER_LOGIN")
-+frame:SetScript("OnEvent", function()
-+	if not C_AddOns.IsAddOnLoaded("ForeverAppearanceBrowser") then return end
-+
-+	EventUtil.ContinueOnAddOnLoaded("Blizzard_Collections", function()
-+		C_Timer.After(0, function() -- the addon waits for this window too
-+			-- Tab with the items
-+			Menu.ModifyMenu("MENU_FOREVER_APPEARANCE_BROWSER_ARMOR", function(dropdown)
-+				if dropdown.isSkinned then return end
-+				dropdown.isSkinned = true
-+				T.SkinDropDownBox(dropdown)
-+			end)
-+
-+			-- Tab with the sets
-+			Menu.ModifyMenu("MENU_FOREVER_APPEARANCE_BROWSER_SETS", function(filter)
-+				local panel = filter:GetParent()
-+				if panel.isSkinned then return end
-+				panel.isSkinned = true
-+				SkinSets(panel)
-+			end)
-+		end)
-+	end)
-+end)
---- /dev/null
-+++ b/ShestakUI/Modules/Skins/GlobalIgnoreList.lua
-@@ -0,0 +1,211 @@
-+local T, C, L = unpack(ShestakUI)
-+if C.skins.blizzard_frames ~= true or C.skins.global_ignore_list ~= true then return end
-+
-+----------------------------------------------------------------------------------------
-+--	Global Ignore List skin
-+----------------------------------------------------------------------------------------
-+local frame = CreateFrame("Frame")
-+frame:RegisterEvent("PLAYER_LOGIN")
-+frame:SetScript("OnEvent", function()
-+	if not C_AddOns.IsAddOnLoaded("GlobalIgnoreList") then return end
-+
-+	local pages = {
-+		GILFrame1 = 6, -- number of column headers
-+		GILFrame2 = 4,
-+		GILFrame2Block = 2,
-+		GILFrame2Edit = 0,
-+		GILFrame3 = 0,
-+		GILFrameGuild = 4,
-+		GILFrameNotes = 6,
-+		GILFrameNotesEdit = 0
-+	}
-+
-+	local scrollBars = {
-+		"GILIgnoreScrollFrameScrollBar",
-+		"GILFilterScrollFrameScrollBar",
-+		"GILBlockScrollFrameScrollBar",
-+		"GILSlate3ScrollBar",
-+		"GILGuildScrollFrameScrollBar",
-+		"GILNotesScrollFrameScrollBar"
-+	}
-+
-+	local buttons = {
-+		"GILFrame1AddButton",
-+		"GILFrame1IgnoreButton",
-+		"GILFrame1PruneButton",
-+		"GILFrame1ShareButton",
-+		"GILFrame2BlockButton",
-+		"GILFrame2BlockCloseButton",
-+		"GILFrame2BlockEdit",
-+		"GILFrame2CreateButton",
-+		"GILFrame2EditCancelButton",
-+		"GILFrame2EditFilterHelp",
-+		"GILFrame2EditLinkHelp",
-+		"GILFrame2EditSaveButton",
-+		"GILFrame2EditTestHelp",
-+		"GILFrame2EditTestTest",
-+		"GILFrame2RemoveButton",
-+		"GILFrame2ResetButton",
-+		"GILFrame2ShareButton",
-+		"GILFrameGuildAdd",
-+		"GILFrameGuildExcluded",
-+		"GILFrameGuildRemove",
-+		"GILFrameGuildScan",
-+		"GILFrameGuildShare",
-+		"GILFrameNotesAdd",
-+		"GILFrameNotesEditCancel",
-+		"GILFrameNotesEditDelete",
-+		"GILFrameNotesEditKOSHelp",
-+		"GILFrameNotesEditSave",
-+		"GILFrameNotesFilter",
-+		"GILFrameNotesRemove",
-+		"GILFrameNotesShare"
-+	}
-+
-+	local checkBoxes = {
-+		"GILFrame2Active",
-+		"GILFrame3AskNote",
-+		"GILFrame3EnableFilter",
-+		"GILFrame3GuildEnable",
-+		"GILFrame3GuildMsg",
-+		"GILFrame3HackLFG",
-+		"GILFrame3HackUnit",
-+		"GILFrame3IgnoreResponse",
-+		"GILFrame3InvertFilter",
-+		"GILFrame3KoSEnable",
-+		"GILFrame3LFGIgnored",
-+		"GILFrame3Minimap",
-+		"GILFrame3NoteGroupWarn",
-+		"GILFrame3OpenUI",
-+		"GILFrame3SameFaction",
-+		"GILFrame3SameServer",
-+		"GILFrame3ShowDeclines",
-+		"GILFrame3SkipGuild",
-+		"GILFrame3SkipParty",
-+		"GILFrame3SkipPrivate",
-+		"GILFrame3SkipYourself",
-+		"GILFrame3SyncMsgs",
-+		"GILFrame3SyncWarning",
-+		"GILFrame3TrackChanges",
-+		"GILFrame3UpdateFilter",
-+		"GILFrameNotesEditHideLFG",
-+		"GILFrameNotesEditKOS"
-+	}
-+
-+	local dropDowns = {
-+		"GILFrame3FloodMenu",
-+		"GILFrame3KoSSoundMenu",
-+		"GILFrame3StrataMenu",
-+		"GILFrameNotesEditFaction",
-+		"GILFrameNotesEditStanding"
-+	}
-+
-+	local function SkinWindow()
-+		T.SkinFrame(GIL)
-+
-+		for i = 1, 5 do
-+			local tab = _G["GILTab"..i]
-+			T.SkinTab(tab)
-+			if i > 1 then
-+				tab:ClearAllPoints()
-+				tab:SetPoint("LEFT", _G["GILTab"..i - 1], "RIGHT", 1, 0)
-+			end
-+		end
-+
-+		for name, numHeaders in next, pages do
-+			local page = _G[name]
-+			page:StripTextures()
-+			page:SetFrameLevel(page:GetFrameLevel() + 1)
-+			page:CreateBackdrop("Overlay")
-+			page.backdrop:SetAllPoints()
-+
-+			for i = 1, numHeaders do
-+				local header = _G[name.."Header"..i]
-+				header:StripTextures()
-+				header:CreateBackdrop("Overlay")
-+				header.backdrop:SetPoint("TOPLEFT", 2, 0)
-+				header.backdrop:SetPoint("BOTTOMRIGHT", -2, 0)
-+			end
-+		end
-+
-+		for i = 1, #scrollBars do
-+			T.SkinScrollBar(_G[scrollBars[i]])
-+		end
-+
-+		for i = 1, #buttons do
-+			_G[buttons[i]]:SkinButton()
-+		end
-+
-+		for i = 1, #checkBoxes do
-+			local checkBox = _G[checkBoxes[i]]
-+			if checkBox then
-+				T.SkinCheckBox(checkBox, 26)
-+			end
-+		end
-+
-+		for i = 1, #dropDowns do
-+			T.SkinDropDownBox(_G[dropDowns[i]])
-+		end
-+
-+		T.SkinEditBox(GILFrame2EditDescField)
-+		T.SkinEditBox(GILFrame2EditLinkField)
-+		T.SkinEditBox(GILFrame3Exp)
-+
-+		-- Text boxes with more than one line
-+		for _, field in next, {GILFrame2EditFilterField, GILFrame2EditTestField, GILFrameNotesEditNote} do
-+			field:StripTextures()
-+			field:CreateBackdrop("Overlay")
-+			T.SkinScrollBar(field.ScrollBar)
-+		end
-+
-+		-- Filter of the notes, its four dropdowns and the button have no name
-+		local standing, faction, kos, group, clear = GILFrameNotesFilterPanel:GetChildren()
-+		T.SkinDropDownBox(standing)
-+		T.SkinDropDownBox(faction)
-+		T.SkinDropDownBox(kos)
-+		T.SkinDropDownBox(group)
-+		clear:SkinButton()
-+		GILFrameNotesFilterPanel:SetTemplate("Overlay")
-+
-+		-- Buttons that touch each other
-+		GILFrame1IgnoreButton:SetPoint("RIGHT", GILFrame1AddButton, "LEFT", -3, 0)
-+		GILFrame1PruneButton:SetPoint("RIGHT", GILFrame1IgnoreButton, "LEFT", -3, 0)
-+		GILFrame2RemoveButton:SetPoint("RIGHT", GILFrame2CreateButton, "LEFT", -3, 0)
-+		GILFrame2BlockButton:SetPoint("RIGHT", GILFrame2RemoveButton, "LEFT", -3, 0)
-+		GILFrame2ShareButton:SetPoint("LEFT", GILFrame2ResetButton, "RIGHT", 3, 0)
-+		GILFrame2EditSaveButton:SetPoint("RIGHT", GILFrame2EditCancelButton, "LEFT", -3, 0)
-+		GILFrame2BlockEdit:SetPoint("RIGHT", GILFrame2BlockCloseButton, "LEFT", -3, 0)
-+		GILFrameGuildRemove:SetPoint("RIGHT", GILFrameGuildAdd, "LEFT", -3, 0)
-+		GILFrameNotesRemove:SetPoint("RIGHT", GILFrameNotesAdd, "LEFT", -3, 0)
-+		GILFrameNotesFilter:SetPoint("LEFT", GILFrameNotesShare, "RIGHT", 3, 0)
-+		GILFrameNotesEditSave:SetPoint("RIGHT", GILFrameNotesEditCancel, "LEFT", -3, 0)
-+	end
-+
-+	-- The window is created when it is opened for the first time
-+	hooksecurefunc("PanelTemplates_SetNumTabs", function(self)
-+		if not GIL or self ~= GIL or GIL.isSkinned then return end
-+		GIL.isSkinned = true
-+		SkinWindow()
-+	end)
-+
-+	-- Button and tooltip in the group finder, the addon creates both when they are needed
-+	local function SkinGroupFinder()
-+		if not GILLFGButton or GILLFGButton.isSkinned then return end
-+		GILLFGButton.isSkinned = true
-+		GILLFGButton:SkinButton()
-+
-+		hooksecurefunc("LFGBrowseSearchEntryTooltip_UpdateAndShow", function()
-+			if not GILLFGTooltip or GILLFGTooltip.backdrop then return end
-+			GILLFGTooltip.NineSlice:SetAlpha(0)
-+			GILLFGTooltip:CreateBackdrop("Transparent")
-+			GILLFGTooltip.backdrop:SetAllPoints()
-+		end)
-+	end
-+
-+	EventUtil.ContinueOnAddOnLoaded("Blizzard_GroupFinder_VanillaStyle", function()
-+		hooksecurefunc("LFGBrowseSearchEntry_Update", function()
-+			if GILLFGButton and GILLFGButton.isSkinned then return end
-+			C_Timer.After(0, SkinGroupFinder) -- the addon creates the button after this
-+		end)
-+	end)
-+end)
 --- /dev/null
 +++ b/ShestakUI/Modules/Skins/LayerAnarchy.lua
 @@ -0,0 +1,120 @@
@@ -1776,12 +904,123 @@
 +end)
 --- /dev/null
 +++ b/ShestakUI/Modules/Skins/Zmap.lua
-@@ -0,0 +1,219 @@
+@@ -0,0 +1,108 @@
 +local T, C, L = unpack(ShestakUI)
 +if C.skins.blizzard_frames ~= true or C.skins.zmap ~= true then return end
 +
 +----------------------------------------------------------------------------------------
 +--	Zmap skin
++----------------------------------------------------------------------------------------
++local frame = CreateFrame("Frame")
++frame:RegisterEvent("PLAYER_LOGIN")
++frame:SetScript("OnEvent", function()
++	if not C_AddOns.IsAddOnLoaded("Zmap") then return end
++
++	-- The addon colors its panels, how much you can see through them is one of its options
++	local function SkinPanel(panel)
++		local r, g, b, a = panel:GetBackdropColor()
++		panel:SetTemplate("Transparent")
++		panel:SetBackdropColor(r, g, b, a)
++	end
++
++	local function SkinButton(button)
++		button:SetTemplate("Overlay")
++		button:HookScript("OnEnter", T.SetModifiedBackdrop)
++		button:HookScript("OnLeave", T.SetOriginalBackdrop)
++	end
++
++	-- Panel on the left side
++	local function SkinLayers(panel)
++		SkinPanel(panel)
++		SkinPanel(panel.tab)
++		T.SkinNextPrevButton(panel.foldButton, true)
++
++		for _, row in next, panel.rows do
++			if row.fold then
++				T.SkinExpandTexture(row.fold)
++			end
++		end
++	end
++
++	-- Quest log on the right side
++	local function SkinQuestCheck(check)
++		check:CreateBackdrop("Overlay")
++		check.backdrop:ClearAllPoints()
++		check.backdrop:SetPoint("TOPLEFT", 6, -3) -- below the symbol of the zone
++		check.backdrop:SetSize(13, 13)
++		check.box:SetTexture(nil)
++		check.mark:SetColorTexture(1, 0.82, 0, 0.8)
++		check.mark:SetInside(check.backdrop)
++	end
++
++	local function SkinQuests(panel)
++		local _, bar, view, back, go, track, share, abandon = panel:GetChildren()
++		local list = view:GetChildren()
++
++		SkinPanel(panel)
++		SkinPanel(panel.tab)
++		T.SkinNextPrevButton(panel.foldButton)
++		T.SkinEditBox(bar.search)
++		SkinButton(bar.fold)
++		SkinButton(bar.sort)
++		SkinButton(back)
++		SkinButton(go)
++		SkinButton(track)
++		SkinButton(share)
++		SkinButton(abandon)
++
++		-- Zones and quests, the addon adds rows when they are needed
++		local function SkinRows()
++			for _, row in next, {list:GetChildren()} do
++				if not row.isSkinned then
++					row.isSkinned = true
++					if row.fold then
++						T.SkinExpandTexture(row.fold)
++					elseif row.check then
++						SkinQuestCheck(row.check)
++					end
++				end
++			end
++		end
++		hooksecurefunc(panel.title, "SetText", SkinRows) -- set each time the list is filled
++		SkinRows()
++	end
++
++	-- The window is created when it is opened for the first time
++	local function SkinWindow()
++		if not ZmapFrame or ZmapFrame.isSkinned then return end
++		ZmapFrame.isSkinned = true
++
++		local _, close, _, _, results = ZmapFrame:GetChildren()
++		local full, blizzardMap, center, pins, search = ZmapFrame.header:GetChildren()
++
++		SkinPanel(ZmapFrame)
++		T.SkinCloseButton(close)
++		SkinButton(full)
++		SkinButton(blizzardMap)
++		SkinButton(center)
++		SkinButton(pins)
++		T.SkinEditBox(search)
++		SkinPanel(results)
++		SkinLayers(ZmapFrame.layersPanel)
++		SkinQuests(ZmapFrame.questsPanel)
++	end
++
++	ZmapToggleButton:HookScript("OnClick", SkinWindow) -- key of the map
++	ZmapQuestsButton:HookScript("OnClick", SkinWindow) -- key of the quest log
++	hooksecurefunc("Zmap_Toggle", SkinWindow) -- keys of the addon
++	hooksecurefunc("Zmap_ToggleQuests", SkinWindow)
++	hooksecurefunc(SlashCmdList, "ZMAP", SkinWindow)
++	hooksecurefunc("SetItemRef", SkinWindow) -- link to a place
++end)
+--- /dev/null
++++ b/ShestakUI/Modules/Skins/ZmapPopups.lua
+@@ -0,0 +1,163 @@
++local T, C, L = unpack(ShestakUI)
++if C.skins.blizzard_frames ~= true or C.skins.zmap ~= true then return end
++
++----------------------------------------------------------------------------------------
++--	Zmap skin, menus and windows that are created when they are needed
 +----------------------------------------------------------------------------------------
 +-- Options in the game's settings, two lists of check boxes and buttons
 +local function SkinOptions(list)
@@ -1809,7 +1048,6 @@
 +frame:SetScript("OnEvent", function()
 +	if not C_AddOns.IsAddOnLoaded("Zmap") then return end
 +
-+	-- Many objects have no name and are created when they are needed
 +	local created = {}
 +	local function SkinCreated(parent, skin, first)
 +		for i = first or 1, parent:GetNumChildren() do
@@ -1831,58 +1069,12 @@
 +		button:HookScript("OnLeave", T.SetOriginalBackdrop)
 +	end
 +
-+	-- List of the quests
-+	local function SkinQuest(row)
-+		if row.fold then -- zone
-+			T.SkinExpandTexture(row.fold)
-+		elseif row.check then -- quest, the box is below the symbol of its zone
-+			local check = row.check
-+			check:CreateBackdrop("Overlay")
-+			check.backdrop:ClearAllPoints()
-+			check.backdrop:SetPoint("TOPLEFT", 6, -3)
-+			check.backdrop:SetSize(13, 13)
-+			check.box:SetTexture(nil)
-+			check.mark:SetColorTexture(1, 0.82, 0, 0.8)
-+			check.mark:SetInside(check.backdrop)
-+		end
-+	end
-+
-+	-- Panels on the map
-+	local function SkinSidePanel(panel)
-+		SkinPanel(panel)
-+		SkinPanel(panel.tab)
-+		T.SkinNextPrevButton(panel.foldButton, panel == ZmapFrame.layersPanel)
-+	end
-+
-+	local function SkinLayers(panel)
-+		SkinSidePanel(panel)
-+		for _, row in next, panel.rows do
-+			if row.fold then
-+				T.SkinExpandTexture(row.fold)
-+			end
-+		end
-+	end
-+
-+	local function SkinQuests(panel)
-+		local _, bar, view, back, go, track, share, abandon = panel:GetChildren()
-+		SkinSidePanel(panel)
-+		T.SkinEditBox(bar.search)
-+		SkinButton(bar.fold)
-+		SkinButton(bar.sort)
-+		SkinCreated(view:GetChildren(), SkinQuest)
-+		SkinButton(back)
-+		SkinButton(go)
-+		SkinButton(track)
-+		SkinButton(share)
-+		SkinButton(abandon)
-+	end
-+
++	-- Panels on the map, layers and quests are part of the main skin
 +	local function SkinMapPanel(panel)
-+		if panel == ZmapFrame.layersPanel then
-+			SkinLayers(panel)
-+		elseif panel == ZmapFrame.questsPanel then
-+			SkinQuests(panel)
-+		elseif panel.journal then -- map of a dungeon, a button for each floor comes after its list
++		local map = ZmapFrame
++		if panel == map.layersPanel or panel == map.layersButton or panel == map.questsPanel or panel == map.questsTab then return end
++
++		if panel.journal then -- map of a dungeon, a button for each floor comes after its list
 +			local _, back = panel:GetChildren()
 +			SkinButton(back)
 +			SkinButton(panel.journal)
@@ -1903,9 +1095,10 @@
 +
 +	-- Loot of a rare, the only window that the map gets later
 +	local function SkinLoot(window)
-+		local go, close = window:GetChildren()
++		if not window.go then return end
++		local _, close = window:GetChildren()
 +		SkinPanel(window)
-+		SkinButton(go)
++		SkinButton(window.go)
 +		T.SkinCloseButton(close)
 +	end
 +
@@ -1945,16 +1138,6 @@
 +
 +	local skins = {
 +		ZmapFrame = function(window)
-+			local _, close, _, _, results = window:GetChildren()
-+			local full, blizzardMap, center, pins, search = window.header:GetChildren()
-+			SkinPanel(window)
-+			T.SkinCloseButton(close)
-+			SkinButton(full)
-+			SkinButton(blizzardMap)
-+			SkinButton(center)
-+			SkinButton(pins)
-+			T.SkinEditBox(search)
-+			SkinPanel(results)
 +			created[window] = SkinLoot
 +			SkinCreated(window.viewport, SkinMapPanel, 2) -- the first one is the map with its icons
 +		end,
@@ -2202,23 +1385,7 @@
  if C.unitframe.show_boss then
 --- a/ShestakUI/ShestakUI.xml
 +++ b/ShestakUI/ShestakUI.xml
-@@ -188,6 +188,9 @@
- 
- 	<Include file="Modules\Skins\Blizzard\!LoadFrames.xml"/>
- 	<Script file="Modules\Skins\Ace3.lua"/>
-+	<Script file="Modules\Skins\AllTheThings.lua"/>
-+	<Script file="Modules\Skins\AddonPopups.lua"/>
-+	<Script file="Modules\Skins\AllTheThingsPages.lua"/>
- 	<Script file="Modules\Skins\AtlasLoot.lua"/>
- 	<Script file="Modules\Skins\Aurora.lua"/>
- 	<Script file="Modules\Skins\BaudErrorFrame.lua"/>
-@@ -197,12 +200,16 @@
- 	<Script file="Modules\Skins\DBM.lua"/>
- 	<Script file="Modules\Skins\Details.lua"/>
- 	<Script file="Modules\Skins\Dominos.lua"/>
-+	<Script file="Modules\Skins\ForeverAppearanceBrowser.lua"/>
- 	<Script file="Modules\Skins\FlyoutButtonCustom.lua"/>
-+	<Script file="Modules\Skins\GlobalIgnoreList.lua"/>
+@@ -203,8 +203,13 @@
  	<Script file="Modules\Skins\MacroToolkit.lua"/>
  	<Script file="Modules\Skins\MountJournalEnhanced.lua"/>
  	<Script file="Modules\Skins\MyRolePlay.lua"/>
@@ -2226,10 +1393,13 @@
  	<Script file="Modules\Skins\NaowhForever.lua"/>
  	<Script file="Modules\Skins\OPie.lua"/>
 +	<Script file="Modules\Skins\LayerAnarchy.lua"/>
++	<Script file="Modules\Skins\AddonPopups.lua"/>
++	<Script file="Modules\Skins\AllTheThingsPages.lua"/>
++	<Script file="Modules\Skins\ZmapPopups.lua"/>
  	<Script file="Modules\Skins\Plater.lua"/>
  	<Script file="Modules\Skins\Postal.lua"/>
  	<Script file="Modules\Skins\Questie.lua"/>
-@@ -210,6 +217,7 @@
+@@ -212,6 +217,7 @@
  	<Script file="Modules\Skins\SimpleAddonManager.lua"/>
  	<Script file="Modules\Skins\Skada.lua"/>
  	<Script file="Modules\Skins\VanasKoS.lua"/>
@@ -2239,21 +1409,7 @@
  	<Script file="Modules\Tooltip\HyperLink.lua"/>
 --- a/ShestakUI_Config/Locales/English.lua
 +++ b/ShestakUI_Config/Locales/English.lua
-@@ -93,6 +93,7 @@
- L.skins_minimap_buttons = "Enable styling addons icons on minimap"
- L.skins_subheader = "Stylization of addons"
- L.skins_ace3 = "Ace3"
-+L.skins_allthethings = "AllTheThings"
- L.skins_atlasloot = "AtlasLoot"
- L.skins_bigwigs = "BigWigs"
- L.skins_capping = "Capping"
-@@ -100,13 +101,17 @@
- L.skins_dbm = "DBM"
- L.skins_details = "Details"
- L.skins_dominos = "Dominos"
-+L.skins_forever_appearance_browser = "Forever Appearance Browser"
- L.skins_flyout_button = "FlyoutButtonCustom"
-+L.skins_global_ignore_list = "Global Ignore List"
+@@ -106,9 +106,11 @@
  L.skins_macro_toolkit = "Macro Toolkit"
  L.skins_mount_journal_enhanced = "Mount Journal Enhanced"
  L.skins_my_role_play = "MyRolePlay"
@@ -2265,7 +1421,7 @@
  L.skins_ovale = "OvaleSpellPriority"
  L.skins_plater = "Plater"
  L.skins_postal = "Postal / Posty Forever"
-@@ -115,6 +120,7 @@
+@@ -117,6 +119,7 @@
  L.skins_simple_addon_manager = "Simple Addon Manager"
  L.skins_skada = "Skada"
  L.skins_vanaskos = "VanasKoS"
@@ -2275,21 +1431,7 @@
  
 --- a/ShestakUI_Config/Options.lua
 +++ b/ShestakUI_Config/Options.lua
-@@ -1463,6 +1463,7 @@
- 	ace3:SetPoint("TOPLEFT", subheader, "BOTTOMLEFT", 0, -8)
- 
- 	local skinTable = {
-+		{"allthethings"},
- 		{"atlasloot"},
- 		{"bigwigs"},
- 		{"capping"},
-@@ -1470,12 +1471,16 @@
- 		{"dbm"},
- 		{"details"},
- 		{"dominos"},
-+		{"forever_appearance_browser"},
- 		{"flyout_button"},
-+		{"global_ignore_list"},
+@@ -1476,8 +1476,10 @@
  		{"macro_toolkit"},
  		{"mount_journal_enhanced"},
  		{"my_role_play"},
@@ -2300,7 +1442,7 @@
  		{"plater"},
  		{"postal"},
  		{"questie"},
-@@ -1483,6 +1488,7 @@
+@@ -1485,6 +1487,7 @@
  		{"simple_addon_manager"},
  		{"skada"},
  		{"vanaskos"},
